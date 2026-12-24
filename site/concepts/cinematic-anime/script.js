@@ -426,7 +426,7 @@ function edges(src, w, h, rgb, fill) {
   return out;
 }
 // Alle beelden van een strook krijgen hetzelfde formaat; `box` zegt waar het midden van de stand en de grond liggen.
-function paintFrame(canvas, img, def, f, style, hit, box, shift) {
+function paintFrame(canvas, img, def, f, style, hit, box, shift, prev) {
   const w = box.w, h = box.h, ctx = canvas.getContext('2d', { willReadFrequently: true });
   canvas.width = w; canvas.height = h;
   ctx.clearRect(0, 0, w, h);
@@ -439,7 +439,46 @@ function paintFrame(canvas, img, def, f, style, hit, box, shift) {
     ctx.globalCompositeOperation = 'source-over';
     return;
   }
-  ctx.putImageData(edges(ctx.getImageData(0, 0, w, h), w, h, INK[style], style === 'blauwdruk' ? 0.1 : style === 'blauwdruk-wit' ? 0.06 : 0), 0, 0);
+  const now = edges(ctx.getImageData(0, 0, w, h), w, h, INK[style], style === 'blauwdruk' ? 0.1 : style === 'blauwdruk-wit' ? 0.06 : 0);
+  if (style !== 'blauwdruk-wit' || !prev) { ctx.putImageData(now, 0, 0); return; }
+  // werktekening: het vorige beeld staat er dun achter, zoals bij een bewegingsstudie
+  ctx.clearRect(0, 0, w, h);
+  ctx.drawImage(prev.img, prev.f * prev.def.w, 0, prev.def.w, prev.def.h, Math.round(box.x - prev.def.ax - prev.shift), box.ground - prev.def.ay, prev.def.w, prev.def.h);
+  const ghost = edges(ctx.getImageData(0, 0, w, h), w, h, [143, 180, 255], 0);
+  const top = document.createElement('canvas'); top.width = w; top.height = h;
+  top.getContext('2d').putImageData(now, 0, 0);
+  ctx.putImageData(ghost, 0, 0);
+  ctx.globalCompositeOperation = 'destination-in';            // de schim blijft dun: 34% dekking
+  ctx.fillStyle = 'rgb(0 0 0 / .34)'; ctx.fillRect(0, 0, w, h);
+  ctx.globalCompositeOperation = 'destination-out';           // en wijkt waar de huidige figuur staat
+  ctx.drawImage(top, 0, 0);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(top, 0, 0);
+}
+// Werktekening over een beeld: raster met maatverdeling, grondlijn, middellijn van de stand en, op een raakbeeld,
+// de hoogte en het punt van de treffer. Alle maten komen uit de spritegegevens (manifest), niets is geschat.
+const NAME = { jab: 'Jab', teep: 'Teep', middlekick: 'Middle kick', highkick: 'High kick', uppercut: 'Uppercut' };
+function drawingOverlay(box, def, shift, hit, id) {
+  const { w, h, x, ground } = box, m = 7;
+  let ticks = '';
+  for (let t = x % 50; t < w; t += 50) ticks += `M${t} ${h - m}v-6M${t} ${m}v6`;
+  for (let t = ground % 50; t < h; t += 50) ticks += `M${m} ${t}h6M${w - m} ${t}h-6`;
+  let strike = '';
+  if (hit && def.hit) {
+    const hx = x - shift + def.hit[0], hy = ground + def.hit[1];
+    strike = `<g class="dw-hit"><path d="M${m} ${hy}H${w - m}" stroke-dasharray="6 5"/><circle cx="${hx}" cy="${hy}" r="9"/><path d="M${hx - 15} ${hy}h30M${hx} ${hy - 15}v30"/></g>`;
+  }
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'dw'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+  svg.innerHTML = `<defs>
+    <pattern id="${id}a" width="10" height="10" patternUnits="userSpaceOnUse" x="${x % 10}" y="${ground % 10}"><path d="M10 0H0V10" class="dw-fine"/></pattern>
+    <pattern id="${id}b" width="50" height="50" patternUnits="userSpaceOnUse" x="${x % 50}" y="${ground % 50}"><path d="M50 0H0V50" class="dw-coarse"/></pattern></defs>
+    <rect width="${w}" height="${h}" fill="url(#${id}a)"/><rect width="${w}" height="${h}" fill="url(#${id}b)"/>
+    <rect class="dw-frame" x="${m}" y="${m}" width="${w - 2 * m}" height="${h - 2 * m}"/>
+    <path class="dw-tick" d="${ticks}"/>
+    <path class="dw-ground" d="M${m} ${ground}H${w - m}"/>
+    <path class="dw-axis" d="M${x} ${m}V${h - m}" stroke-dasharray="16 4 3 4"/>${strike}`;
+  return svg;
 }
 async function buildStrip(root, sprites) {
   const list = $('[data-frames]', root), anims = sprites.manifest.animations;
@@ -470,7 +509,8 @@ async function buildStrip(root, sprites) {
     // één kader voor de hele strook: ruimte links en rechts van het midden van de stand, en de hoogste figuur
     const left = Math.max(...names.map(n => anims[n].ax + shiftOf(n))), right = Math.max(...names.map(n => anims[n].w - anims[n].ax - shiftOf(n)));
     const up = Math.max(...names.map(n => anims[n].ay)), down = Math.max(...names.map(n => anims[n].h - anims[n].ay));
-    const box = { w: Math.ceil(left + right), h: up + down, x: Math.ceil(left), ground: up };
+    // de werktekening krijgt onder de grondlijn een strook voor het titelblok
+    const box = { w: Math.ceil(left + right), h: up + down + (sel.style === 'blauwdruk-wit' ? 44 : 0), x: Math.ceil(left), ground: up };
     root.dataset.style = sel.style;
     list.textContent = '';
     list.dataset.count = frames.length;
@@ -482,8 +522,16 @@ async function buildStrip(root, sprites) {
       canvas.setAttribute('role', 'img');
       canvas.setAttribute('aria-label', `${label}: beeld ${i + 1} van ${frames.length}`);
       canvas.style.aspectRatio = `${box.w} / ${box.h}`;
-      paintFrame(canvas, imgs[name], def, f, sel.style, hit, box, shiftOf(name));
-      fig.append(canvas, n); li.append(fig); list.append(li);
+      const before = i > 0 ? frames[i - 1] : null;
+      paintFrame(canvas, imgs[name], def, f, sel.style, hit, box, shiftOf(name), before && { img: imgs[before[0]], def: anims[before[0]], f: before[1], shift: shiftOf(before[0]) });
+      fig.append(canvas, n);
+      if (sel.style === 'blauwdruk-wit') {
+        const tb = document.createElement('p');
+        tb.className = 'dw-title'; tb.setAttribute('aria-hidden', 'true');
+        [['OB Gym', 'dw-org'], [NAME[name] || name, ''], [`Blad ${i + 1}/${frames.length}`, '']].forEach(([t, c]) => { const s = document.createElement('span'); s.textContent = t; if (c) s.className = c; tb.append(s); });
+        fig.append(drawingOverlay(box, def, shiftOf(name), hit, `dw${i}`), tb);
+      }
+      li.append(fig); list.append(li);
     });
     rebuild();
   }

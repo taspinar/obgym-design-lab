@@ -219,6 +219,9 @@ test.describe('anime: testomgeving en losse intro', () => {
     await expect(page.locator('#techniek .strip')).toHaveAttribute('data-style', 'blauwdruk-wit');
     await expect(frames).toHaveCount(6);
     await expect(page.locator('#techniek .is-hit')).toHaveCount(1);
+    await expect(page.locator('#techniek svg.dw')).toHaveCount(6);
+    await expect(page.locator('#techniek .dw-title').last()).toHaveText(/Uppercut\s*Blad 6\/6/i);
+    await expect(page.locator('#techniek .dw-hit')).toHaveCount(1);
     expect(await painted()).not.toBe(before);
     expect(problems).toEqual([]);
   });

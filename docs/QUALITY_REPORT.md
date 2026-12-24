@@ -272,3 +272,9 @@ Ontwerp 14 is aangepast aan de teksten en lettertypen van de officiële website;
 - Alle opnieuw gemaakte sprites bekeken op donker: de openingen tussen arm en romp zijn
   doorzichtig, de logo's op het shirt zijn intact. In de uppercut (eerste en laatste beeld)
   blijft een klein licht vlakje bij de kin staan; dat is geen zuiver wit en valt buiten de regel.
+
+### Aanvulling: blauwdruk wit als werktekening
+
+- Playwright, lokaal in Chromium: 222 geslaagd, 0 mislukt.
+- Bekeken op 1440 en 390 px, twee combinaties: geen horizontale overloop, geen consolefouten.
+  Het titelblok staat in een strook onder de grondlijn en valt niet over de voeten.
