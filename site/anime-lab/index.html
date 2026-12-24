@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OB Gym — Anime Lab (ontwikkelomgeving)</title>
+<meta name="description" content="Ontwikkelomgeving voor de anime-ontwerpen van OB Gym: test losse sprites, animaties, combinaties en effecten.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/anime/blueprint.css">
+<link rel="stylesheet" href="./lab.css">
+<link rel="modulepreload" href="../shared/anime/engine.js">
+<link rel="modulepreload" href="../shared/anime/effects.js">
+</head>
+<body data-bg="dark">
+<a class="skip" href="#stage-title">Naar het podium</a>
+<header class="top">
+  <a class="top__back" href="../">← Terug naar de Design Gallery</a>
+  <h1>Anime Lab</h1>
+  <p class="top__sub">Ontwikkelomgeving: sprites, animaties, combinaties en effecten van Omar testen.</p>
+</header>
+
+<main class="layout">
+  <section class="stagecol" aria-labelledby="stage-title">
+    <h2 id="stage-title" class="vh">Podium</h2>
+    <div class="stage" id="stage">
+      <div class="stage__deco stage__deco--circle" data-parallax="0.35" aria-hidden="true"></div>
+      <div class="stage__deco stage__deco--lines" data-parallax="0.8" aria-hidden="true"></div>
+      <canvas class="stage__actor" id="actor" role="img" aria-label="Geanimeerd personage Omar Bouaali"></canvas>
+    </div>
+    <p class="status"><output id="status" for="scrub">Sprites laden…</output></p>
+    <noscript><p class="status">Deze ontwikkelomgeving heeft JavaScript nodig.</p></noscript>
+
+    <fieldset class="panel panel--row">
+      <legend>Podium</legend>
+      <label>Achtergrond
+        <select id="bg">
+          <option value="dark">Donker</option>
+          <option value="light">Licht</option>
+          <option value="red">Rood</option>
+        </select>
+      </label>
+      <label>Filter
+        <select id="filter">
+          <option value="none">Geen</option>
+          <option value="mono">Mono (grijs)</option>
+          <option value="ink">Ink (manga)</option>
+          <option value="silhouette">Silhouet</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="fit" checked> Schaal passend</label>
+      <label class="range">Schaal <output id="scale-out" for="scale">passend</output>
+        <input type="range" id="scale" min="0.5" max="2.6" step="0.05" value="1.6" disabled>
+      </label>
+      <label class="check"><input type="checkbox" id="flip"> Spiegelen</label>
+      <label class="check"><input type="checkbox" id="breathing" checked> Ademhaling (idle)</label>
+    </fieldset>
+
+    <fieldset class="panel panel--row">
+      <legend>Hulplijnen</legend>
+      <label class="check"><input type="checkbox" id="dbg-anchor"> Ankerpunt en grondlijn</label>
+      <label class="check"><input type="checkbox" id="dbg-hit"> Raakpunt</label>
+      <label class="check"><input type="checkbox" id="dbg-cell"> Celomtrek</label>
+      <label class="check"><input type="checkbox" id="onion"> Onion skin</label>
+    </fieldset>
+  </section>
+
+  <div class="panels">
+    <section class="panel" aria-labelledby="anim-title">
+      <h2 id="anim-title">Animaties</h2>
+      <ul class="animlist" id="animlist" aria-label="Animaties uit het manifest"></ul>
+      <div class="transport">
+        <button type="button" id="play">Speel af</button>
+        <button type="button" id="pause" aria-pressed="false">Pauze</button>
+        <button type="button" id="prev" aria-label="Vorig frame">◀ Frame</button>
+        <button type="button" id="next" aria-label="Volgend frame">Frame ▶</button>
+        <button type="button" id="to-idle">Terug naar idle</button>
+        <label class="check"><input type="checkbox" id="loop"> Herhalen</label>
+      </div>
+      <label class="range">Frame scrubben <output id="scrub-out" for="scrub">0</output>
+        <input type="range" id="scrub" min="0" max="7" step="1" value="0">
+      </label>
+      <label class="range">Frametijd <output id="ms-out" for="ms">standaard</output>
+        <input type="range" id="ms" min="0" max="400" step="10" value="0">
+      </label>
+      <label class="range">Tijdschaal <output id="ts-out" for="ts">1×</output>
+        <input type="range" id="ts" min="0.1" max="2" step="0.05" value="1">
+      </label>
+      <label class="range">Overgang tussen animaties <output id="blend-out" for="blend">80 ms</output>
+        <input type="range" id="blend" min="0" max="200" step="10" value="80">
+      </label>
+    </section>
+
+    <section class="panel" aria-labelledby="combo-title">
+      <h2 id="combo-title">Combinaties</h2>
+      <p class="hint">Klik technieken om ze aan de reeks toe te voegen.</p>
+      <div class="chips" id="combo-add" role="group" aria-label="Techniek toevoegen"></div>
+      <p class="seq" aria-live="polite"><span class="vh">Reeks: </span><span id="seq">(leeg)</span></p>
+      <div class="transport">
+        <button type="button" id="combo-play">Speel reeks</button>
+        <button type="button" id="combo-pause">+ pauze 300 ms</button>
+        <button type="button" id="combo-clear">Wis reeks</button>
+      </div>
+      <h3>Kant-en-klaar</h3>
+      <div class="chips" id="combo-ready" role="group" aria-label="Kant-en-klare combinaties"></div>
+      <div class="transport">
+        <button type="button" id="auto" aria-pressed="false">Automatisch (Director)</button>
+        <span class="hint" id="auto-out" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="fx-title">
+      <h2 id="fx-title">Effecten</h2>
+      <div class="grid2">
+        <label>Preset (gekoppeld aan keyframes)
+          <select id="preset">
+            <option value="none">Geen</option>
+            <option value="cinematic" selected>Cinematic</option>
+            <option value="manga">Manga</option>
+            <option value="minimal">Minimalistisch</option>
+          </select>
+        </label>
+        <label class="range">Globale intensiteit <output id="gi-out" for="gi">1</output>
+          <input type="range" id="gi" min="0" max="1.5" step="0.05" value="1">
+        </label>
+        <label class="check"><input type="checkbox" id="fx-enabled" checked> Effecten aan</label>
+        <label class="check"><input type="checkbox" id="reduced"> Simuleer ‘minder beweging’</label>
+      </div>
+      <h3>Los afvuren op het raakpunt</h3>
+      <div class="grid2">
+        <label class="range">Intensiteit <output id="fi-out" for="fi">1</output>
+          <input type="range" id="fi" min="0.1" max="1.5" step="0.05" value="1">
+        </label>
+        <label class="range">Duur <output id="fd-out" for="fd">standaard</output>
+          <input type="range" id="fd" min="0" max="2000" step="20" value="0">
+        </label>
+        <label class="range">Hoek <output id="fa-out" for="fa">volgt techniek</output>
+          <input type="range" id="fa" min="-180" max="180" step="5" value="0" disabled>
+        </label>
+        <label class="check"><input type="checkbox" id="fa-auto" checked> Hoek volgt de techniek</label>
+        <label>Kleur
+          <input type="color" id="fc" value="#ffffff">
+        </label>
+        <label class="check"><input type="checkbox" id="fc-auto" checked> Kleur uit het palet van de preset</label>
+        <label>Tekst voor typografie
+          <input type="text" id="ft" value="ドン" maxlength="12">
+        </label>
+      </div>
+      <div class="chips" id="fx-buttons" role="group" aria-label="Effecten"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="stills-title">
+      <h2 id="stills-title">Stilstaande beelden</h2>
+      <div class="tablewrap" tabindex="0" role="region" aria-labelledby="stills-title">
+        <table class="stills">
+          <thead><tr><th scope="col">Naam</th><th scope="col">Maat</th><th scope="col">Beeld</th></tr></thead>
+          <tbody id="stills"></tbody>
+        </table>
+      </div>
+      <h3>Halftone als CSS-achtergrond</h3>
+      <div class="swatches" id="swatches" aria-hidden="true"></div>
+    </section>
+  </div>
+</main>
+
+  <section class="bpdemo" id="blauwdruk" aria-labelledby="bp-title">
+    <h2 id="bp-title">Fight Blueprint</h2>
+    <p class="hint">Gedeeld onderdeel <code>shared/anime/blueprint.js</code>: de techniek stopt op de belangrijke momenten en toont genummerde aantekeningen met uitleg. De thema-knoppen wisselen alleen de CSS-eigenschappen (<code>--bp-*</code>); manga gebruikt daarnaast het ink-filter.</p>
+    <div class="transport">
+      <div class="chips" role="group" aria-label="Thema van de Fight Blueprint">
+        <button type="button" data-bp-theme="dark" aria-pressed="true">Donker</button>
+        <button type="button" data-bp-theme="manga" aria-pressed="false">Manga zwart-wit</button>
+        <button type="button" data-bp-theme="light" aria-pressed="false">Licht</button>
+      </div>
+      <label>Effecten op het raakmoment
+        <select id="bp-fx">
+          <option value="none">Geen</option>
+          <option value="cinematic">Cinematic</option>
+          <option value="manga">Manga</option>
+          <option value="minimal">Minimalistisch</option>
+        </select>
+      </label>
+      <span class="hint" id="bp-out" aria-live="off"></span>
+    </div>
+    <div class="bpdemo__frame" id="bp-frame" data-theme="dark">
+      <div id="bp-root">
+        <noscript>
+          <!-- gegenereerd met renderStatic() uit shared/anime/blueprint.js -->
+          <div class="bp-static"><p><strong>Jab</strong>: directe stoot met de voorste hand. De jab is een rechte stoot met je voorste hand: kort heen en meteen weer terug.</p><h3>Stap 1 van 3: Uitgangshouding</h3><ol><li>De achterste hand zit bij de kin. <span class="bp-check">Nog te controleren door Omar</span></li><li>De voorste hand staat klaar, iets voor je lichaam. <span class="bp-check">Nog te controleren door Omar</span></li><li>De voeten staan uit elkaar en de knieën zijn licht gebogen. Zo sta je stevig. <span class="bp-check">Nog te controleren door Omar</span></li></ol><h3>Stap 2 van 3: De stoot raakt</h3><ol><li>De blik gaat naar het doel, niet naar de eigen vuist. <span class="bp-check">Nog te controleren door Omar</span></li><li>De achterste hand blijft bij de kin: dekking terwijl de andere hand stoot. <span class="bp-check">Nog te controleren door Omar</span></li><li>De stotende arm gaat recht naar voren. <span class="bp-check">Nog te controleren door Omar</span></li></ol><h3>Stap 3 van 3: Terug in de dekking</h3><ol><li>De achterste hand is al die tijd bij de kin gebleven. <span class="bp-check">Nog te controleren door Omar</span></li><li>De stotende hand komt meteen terug voor je lichaam. <span class="bp-check">Nog te controleren door Omar</span></li></ol></div>
+          <div class="bp-static"><p><strong>Teep</strong>: voorwaartse trap. De teep is een voorwaartse trap: je duwt met je voet recht naar voren.</p><h3>Stap 1 van 3: Knie omhoog</h3><ol><li>De knie komt eerst omhoog. Pas daarna strekt het been. <span class="bp-check">Nog te controleren door Omar</span></li><li>Je staat op één been. Dat been heet het standbeen. <span class="bp-check">Nog te controleren door Omar</span></li></ol><h3>Stap 2 van 3: De trap raakt</h3><ol><li>De blik blijft op het doel. <span class="bp-check">Nog te controleren door Omar</span></li><li>De handen blijven hoog terwijl je trapt. <span class="bp-check">Nog te controleren door Omar</span></li><li>Het been strekt recht naar voren. De voetzool wijst naar het doel. <span class="bp-check">Nog te controleren door Omar</span></li></ol><h3>Stap 3 van 3: Terug in de uitgangshouding</h3><ol><li>De handen zijn nog steeds hoog. <span class="bp-check">Nog te controleren door Omar</span></li><li>De voet komt terug naar de grond. Je staat weer op twee voeten. <span class="bp-check">Nog te controleren door Omar</span></li></ol></div>
+          <div class="bp-static"><p><strong>Middle kick</strong>: ronde trap naar het middel. De middle kick is een ronde trap op buikhoogte: het been komt van opzij.</p><h3>Stap 1 van 3: Knie omhoog</h3><ol><li>De knie komt eerst omhoog. <span class="bp-check">Nog te controleren door Omar</span></li><li>Je gewicht staat op het standbeen: het been waarop je staat. <span class="bp-check">Nog te controleren door Omar</span></li></ol><h3>Stap 2 van 3: De trap raakt</h3><ol><li>Het been komt van opzij, ongeveer op buikhoogte. <span class="bp-check">Nog te controleren door Omar</span></li><li>De heup draait in: het bovenlichaam staat nu zijwaarts. <span class="bp-check">Nog te controleren door Omar</span></li><li>De standvoet staat naar buiten gedraaid: de tenen wijzen weg van het doel. <span class="bp-check">Nog te controleren door Omar</span></li></ol><h3>Stap 3 van 3: Terug in de uitgangshouding</h3><ol><li>De handen zijn terug in de dekking. <span class="bp-check">Nog te controleren door Omar</span></li><li>Het been komt terug. Je staat weer stevig op twee voeten. <span class="bp-check">Nog te controleren door Omar</span></li></ol></div>
+          <div class="bp-static"><p><strong>High kick</strong>: ronde trap naar het hoofd. De high kick is dezelfde ronde trap als de middle kick, maar dan op hoofdhoogte.</p><h3>Stap 1 van 3: Knie hoog</h3><ol><li>Eén hand blijft bij het gezicht. <span class="bp-check">Nog te controleren door Omar</span></li><li>De knie komt hoog op, tot boven de heup. <span class="bp-check">Nog te controleren door Omar</span></li><li>De andere arm zwaait omlaag. De armen helpen bij de balans. <span class="bp-check">Nog te controleren door Omar</span></li></ol><h3>Stap 2 van 3: De trap raakt</h3><ol><li>De voet komt tot hoofdhoogte. <span class="bp-check">Nog te controleren door Omar</span></li><li>Hier zie je Omar van achteren: de heup is helemaal doorgedraaid. <span class="bp-check">Nog te controleren door Omar</span></li><li>De standvoet is meegedraaid: Omar draait op de bal van zijn voet. <span class="bp-check">Nog te controleren door Omar</span></li></ol><h3>Stap 3 van 3: Terug in de uitgangshouding</h3><ol><li>De handen zijn terug in de dekking. <span class="bp-check">Nog te controleren door Omar</span></li><li>Het been komt terug. Beide voeten staan weer op de grond. <span class="bp-check">Nog te controleren door Omar</span></li></ol></div>
+          <div class="bp-static"><p><strong>Uppercut</strong>: stoot van onder naar boven. De uppercut is een stoot van onder naar boven. Je ziet Omar hier van opzij.</p><h3>Stap 1 van 3: Iets door de knieën</h3><ol><li>Eén hand blijft bij de kin. <span class="bp-check">Nog te controleren door Omar</span></li><li>De stotende vuist begint laag, bij de heup. <span class="bp-check">Nog te controleren door Omar</span></li><li>Je zakt iets door de knieën. <span class="bp-check">Nog te controleren door Omar</span></li></ol><h3>Stap 2 van 3: De stoot gaat omhoog</h3><ol><li>De vuist gaat van onder naar boven. De arm blijft gebogen. <span class="bp-check">Nog te controleren door Omar</span></li><li>De andere hand blijft bij de kin. <span class="bp-check">Nog te controleren door Omar</span></li><li>De benen strekken weer. De beweging komt uit de benen, niet alleen uit de arm. <span class="bp-check">Nog te controleren door Omar</span></li></ol><h3>Stap 3 van 3: Terug in de uitgangshouding</h3><ol><li>Eén hand zit nog steeds bij de kin. <span class="bp-check">Nog te controleren door Omar</span></li><li>De knieën blijven licht gebogen. <span class="bp-check">Nog te controleren door Omar</span></li></ol></div>
+          <div class="bp-static"><h3>Wat je op de foto ziet</h3><ol><li>De blik gaat naar het doel, niet naar de eigen handschoen.</li><li>De achterste handschoen blijft bij de kin: dekking terwijl de andere hand stoot.</li><li>De stotende arm gaat recht naar voren.</li></ol><p>Dit zijn de dingen waar Omar in de les op let, en die hij je rustig uitlegt.</p></div>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+
+<footer class="foot">
+  <p>Engine: <code>shared/anime/engine.js</code> · effecten: <code>shared/anime/effects.js</code> · documentatie: <code>docs/ANIME_ENGINE.md</code></p>
+</footer>
+<script type="module" src="./lab.js"></script>
+</body>
+</html>

@@ -28,7 +28,12 @@ Taspinar samen met ChatGPT (07–12), en één combineert vier daarvan (13).
 | 11 One Corner. One Family. | https://taspinar.github.io/obgym-design-lab/concepts/one-corner-one-family/ |
 | 12 Beyond Impact | https://taspinar.github.io/obgym-design-lab/concepts/beyond-impact/ |
 | 13 The Art of Fighting | https://taspinar.github.io/obgym-design-lab/concepts/art-of-fighting/ |
+| 14 Cinematic Anime | https://taspinar.github.io/obgym-design-lab/concepts/cinematic-anime/ |
+| 15 Manga | https://taspinar.github.io/obgym-design-lab/concepts/manga/ |
+| 16 Minimalistisch Anime | https://taspinar.github.io/obgym-design-lab/concepts/minimal-anime/ |
 | Twee versies naast elkaar | https://taspinar.github.io/obgym-design-lab/compare/ |
+| Anime-testomgeving | https://taspinar.github.io/obgym-design-lab/anime-lab/ |
+| Manga-intro, los | https://taspinar.github.io/obgym-design-lab/concepts/manga/intro/ |
 
 ## Documentatie
 - [Projectbrief](docs/PROJECT_BRIEF.md)

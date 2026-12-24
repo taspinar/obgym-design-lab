@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OB Gym — Cinematic Anime (experimenteel ontwerp)</title>
+<meta name="description" content="Experimenteel ontwerp voor OB Gym, kickboksschool in Nootdorp: trainer Omar Bouaali als getekend personage in een filmische website. Je eerste les is gratis.">
+<meta name="theme-color" content="#060c18">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="../../shared/anime/blueprint.css">
+<script>document.documentElement.classList.add('js'); if (window.self === window.top) document.documentElement.classList.add('has-lab');</script>
+<script src="../../shared/lab.js" defer></script>
+<script type="module" src="./script.js"></script>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="logo" href="#top"><img src="../../assets/img/obgym-logo.png" alt="OB Gym" width="377" height="320"></a>
+    <nav class="nav" id="menu" aria-label="Hoofdnavigatie">
+      <ul>
+        <li><a href="#over">Over</a></li>
+        <li><a href="#blauwdruk">Techniek</a></li>
+        <li><a href="#aanbod">Aanbod</a></li>
+        <li><a href="#rooster">Rooster</a></li>
+        <li><a href="#tarieven">Tarieven</a></li>
+        <li><a href="#omar">Omar</a></li>
+        <li><a href="#ervaringen">Ervaringen</a></li>
+        <li><a href="#proefles">Proefles</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary head-cta" href="#" data-demo="whatsapp"><span class="cta-long">Gratis proefles via WhatsApp</span><span class="cta-short">Gratis proefles</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-ico" aria-hidden="true"><i></i><i></i></span><span class="sr-only">Menu</span></button>
+  </div>
+  <!-- Voortgang als filmtijdlijn (naar Design 09): licht vult de balk, elk streepje is een scène -->
+  <div class="timeline" aria-hidden="true">
+    <div class="tl-track"><i class="tl-fill"></i><span class="tl-ticks"></span></div>
+    <p class="tl-label"><b data-tl-n>00</b><span class="tl-of">/11</span> <span data-tl-name>Opening</span></p>
+  </div>
+</header>
+
+<main id="inhoud">
+  <!-- De lichtstraal: één doorlopende lijn door de hele pagina (naar Design 07), getekend door het scrollen -->
+  <svg class="beam" aria-hidden="true" focusable="false">
+    <path class="beam-track" fill="none"/>
+    <path class="beam-glow" fill="none"/>
+    <path class="beam-line" fill="none"/>
+    <path class="beam-pulse" fill="none"/>
+    <g class="beam-nodes"></g>
+    <g class="beam-head"><circle class="bh-halo" r="16"/><circle class="bh-dot" r="3.2"/></g>
+  </svg>
+
+  <!-- ═══════════ SCÈNE 00 · OPENING ═══════════ -->
+  <section class="hero" id="top" data-scene="00" data-name="Opening">
+    <div class="hero-bg" aria-hidden="true">
+      <i class="bg-sky" data-depth="0.15"></i>
+      <i class="bg-sweep"></i>
+      <i class="bg-floor" data-depth="0.5"></i>
+    </div>
+    <div class="lbox lbox-top" aria-hidden="true"><span>OB Gym · Nootdorp</span><span>Scène 00 · Opening</span></div>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Kickboksen in Nootdorp</p>
+        <h1><span>Train Hard.</span> <span>Fight Easy.</span></h1>
+        <p class="lead">Eén trainer, één hechte groep, echte techniek. Bij OB Gym in Nootdorp traint iedereen op eigen niveau, van jeugd t/m 14 tot volwassenen. Je eerste les is gratis.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#" data-demo="whatsapp">Gratis proefles via WhatsApp</a>
+          <a class="link-arrow" href="#rooster">Bekijk het rooster</a>
+        </div>
+      </div>
+
+      <figure class="hero-fig">
+        <div class="stage" id="stage">
+          <div class="stage-in" data-stage>
+            <i class="stage-spot" aria-hidden="true"></i>
+            <i class="stage-ring" aria-hidden="true"></i>
+            <img class="stage-still" src="../../shared/anime/sprites/fullbody.webp" alt="Getekende versie van trainer Omar Bouaali" width="322" height="900" fetchpriority="high">
+            <canvas class="stage-actor" data-actor role="img" aria-label="Getekende versie van trainer Omar Bouaali die een kickbokscombinatie laat zien"></canvas>
+          </div>
+          <i class="stage-target" data-target aria-hidden="true"></i>
+        </div>
+        <figcaption class="hero-cap">
+          <p class="nowplay" aria-live="off"><span class="now-k">Nu in beeld</span> <span class="now-steps" data-now>Omar staat klaar</span></p>
+          <div class="ctrl" role="group" aria-label="Animatie">
+            <button type="button" class="chip" data-pause aria-pressed="false">Pauze</button>
+            <button type="button" class="chip" data-calm aria-pressed="false">Rustiger</button>
+            <button type="button" class="chip" data-play>Speel combinatie</button>
+          </div>
+          <p class="cap-note">Getekende versie van trainer Omar Bouaali. Elke treffer stuurt een lichtpuls de lijn op: die lijn loopt met je mee door de hele pagina.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="lbox lbox-bot" aria-hidden="true"><span>Scroll · de lijn wijst de weg</span><span>Volgende · 01 Over OB Gym</span></div>
+  </section>
+
+  <!-- ═══════════ SCÈNE 01 · OVER ═══════════ -->
+  <section class="sec" id="over" data-scene="01" data-name="Over OB Gym">
+    <div class="wrap">
+      <header class="head">
+        <p class="slate"><span class="slate-n">Scène 01</span><span class="slate-t">Over OB Gym</span></p>
+        <h2>Eén trainer, één hechte groep, echte techniek</h2>
+      </header>
+      <div class="over-grid">
+        <div class="over-text">
+          <p class="big-p">OB Gym is geen agressieve vechtsportschool. Het is een plek waar je jezelf ontwikkelt, ongeacht leeftijd, achtergrond of niveau. Professioneel én familiair.</p>
+          <p>Alle lessen worden gegeven door Omar Bouaali zelf. Jeugd t/m 14 jaar traint apart, volwassenen trainen samen, ieder op eigen niveau. Je begint met een gratis proefles, zonder verplichtingen.</p>
+          <dl class="facts">
+            <div><dt>Trainer</dt><dd>1</dd><dd class="f-note">Omar Bouaali geeft elke les</dd></div>
+            <div><dt>Trainingsdagen</dt><dd>3</dd><dd class="f-note">maandag, woensdag, zondag</dd></div>
+            <div><dt>Jeugdles</dt><dd>60<small>min</small></dd><dd class="f-note">t/m 14 jaar</dd></div>
+            <div><dt>Volwassenenles</dt><dd>90<small>min</small></dd><dd class="f-note">15 jaar en ouder</dd></div>
+          </dl>
+        </div>
+        <figure class="poster">
+          <div class="poster-frame">
+            <i class="poster-light" data-drift="-0.05" aria-hidden="true"></i>
+            <img data-drift="0.05" src="../../shared/anime/sprites/highkick-still.webp" alt="Getekende Omar Bouaali van achteren, midden in een hoge trap; op zijn shirt staat Bouaali, head coach" width="630" height="658" loading="lazy">
+          </div>
+          <figcaption><span class="cap-k">Still</span> High kick. Getekende versie van Omar; de echte Omar zie je bij scène 07.</figcaption>
+        </figure>
+      </div>
+      <div class="values">
+        <p class="values-k">Waar we op trainen</p>
+        <ul>
+          <li>Respect</li><li>Discipline</li><li>Doorzettingsvermogen</li><li>Persoonlijke groei</li><li>Technische ontwikkeling</li><li>Verbondenheid</li><li>Persoonlijke aandacht</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="cut" aria-hidden="true"><span>Einde scène 01</span><span>Volgende · 02 Filosofie</span></div>
+
+  <!-- ═══════════ SCÈNE 02 · FILOSOFIE ═══════════ -->
+  <section class="sec sec-deep" id="filosofie" data-scene="02" data-name="Filosofie">
+    <div class="wrap">
+      <header class="head">
+        <p class="slate"><span class="slate-n">Scène 02</span><span class="slate-t">Trainingsfilosofie</span></p>
+        <h2>Train Hard. <span class="red">Fight Easy.</span></h2>
+      </header>
+      <p class="big-p filo-intro">Hard trainen betekent hier: aandachtig trainen. Wie de techniek rustig leert, hoeft hem later niet te forceren. Zo zegt OB Gym het zelf:</p>
+      <ol class="takes">
+        <li><span class="take-n" aria-hidden="true">Take 1</span><blockquote>“Bij OB Gym trainen we als familie, met respect, discipline en groei.”</blockquote></li>
+        <li><span class="take-n" aria-hidden="true">Take 2</span><blockquote>“Omar gelooft dat iedereen, ongeacht niveau of achtergrond, de kracht van vechtsporten kan ervaren.”</blockquote></li>
+        <li><span class="take-n" aria-hidden="true">Take 3</span><blockquote>“Zijn missie? Mensen helpen hun grenzen te verleggen en hun doelen te bereiken in een positieve, inspirerende omgeving.”</blockquote></li>
+        <li><span class="take-n" aria-hidden="true">Take 4</span><blockquote>“Welkom bij OB Gym. Wij staan voor respect, discipline, veiligheid en ontwikkeling.”</blockquote><p class="take-src">Zo beginnen de huisregels.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="cut" aria-hidden="true"><span>Einde scène 02</span><span>Volgende · 03 De blauwdruk</span></div>
+
+  <!-- ═══════════ SCÈNE 03 · BLAUWDRUK ═══════════ -->
+  <section class="sec" id="blauwdruk" data-scene="03" data-name="De blauwdruk">
+    <div class="wrap">
+      <header class="head">
+        <p class="slate"><span class="slate-n">Scène 03</span><span class="slate-t">De blauwdruk van een techniek</span></p>
+        <h2>Beeld voor beeld: waar Omar op let</h2>
+      </header>
+      <p class="big-p bp-intro">Zet de film stil op het moment dat het ertoe doet. De cijfers wijzen aan wat je ziet; de uitleg ernaast is dezelfde die Omar je in de les rustig geeft.</p>
+      <div class="bp-mount" data-blueprint>
+        <noscript><p class="note">De interactieve uitleg werkt met JavaScript. Wat je op de foto van Omar ziet: 1. De blik gaat naar het doel, niet naar de eigen handschoen. 2. De achterste handschoen blijft bij de kin: dekking terwijl de andere hand stoot. 3. De stotende arm gaat recht naar voren. Dit zijn de dingen waar Omar in de les op let, en die hij je rustig uitlegt.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <div class="cut" aria-hidden="true"><span>Einde scène 03</span><span>Volgende · 04 Het aanbod</span></div>
+
+  <!-- ═══════════ SCÈNE 04 · AANBOD ═══════════ -->
+  <section class="sec sec-deep" id="aanbod" data-scene="04" data-name="Het aanbod">
+    <div class="wrap">
+      <header class="head head-split">
+        <div>
+          <p class="slate"><span class="slate-n">Scène 04</span><span class="slate-t">Trainingsaanbod</span></p>
+          <h2>Drie manieren om te trainen</h2>
+          <p class="head-p">Kickboksen is er voor iedereen. Jong of oud, beginner of gevorderd — je traint altijd op je eigen niveau.</p>
+        </div>
+        <figure class="mini" data-mini="middlekick">
+          <div class="mini-stage"><i class="mini-spot" aria-hidden="true"></i><img src="../../shared/anime/sprites/turn-threequarter.webp" alt="" width="206" height="637" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+          <figcaption><span class="cap-k">Shot</span> Middle kick, getekend. Hoe lang een les duurt zie je aan de balk bij elke training.</figcaption>
+        </figure>
+      </header>
+
+      <div class="shots">
+        <article class="shot" id="jeugd">
+          <p class="shot-k"><span>Shot A</span><span>Speelduur 60 min</span></p>
+          <div class="run" aria-hidden="true"><i style="--w:66.666%"></i></div>
+          <h3>Jeugd <small>t/m 14 jaar</small></h3>
+          <p>Jeugd traint apart van de volwassenen. Kinderen leren discipline, doorzettingsvermogen en respect voor anderen. Veilige trainingsomgeving, professionele begeleiding.</p>
+          <div class="fonds">
+            <img src="../../assets/img/jeugdfonds-logo.svg" alt="Jeugdfonds Sport &amp; Cultuur" width="72" height="72" loading="lazy">
+            <p>OB Gym is aangesloten bij het Jeugdfonds Sport &amp; Cultuur. Via het fonds kan de contributie van je kind (deels) betaald worden. Vraag Omar er gerust naar; hij denkt graag mee.</p>
+          </div>
+          <p class="shot-meta">Maandag en woensdag 18:00, zondag 11:00 · €35 per maand</p>
+        </article>
+
+        <article class="shot shot-main" id="volwassenen">
+          <p class="shot-k"><span>Shot B</span><span>Speelduur 90 min</span></p>
+          <div class="run" aria-hidden="true"><i style="--w:100%"></i></div>
+          <h3>Volwassenen <small>15+</small></h3>
+          <p>Volwassenen trainen samen, ieder op eigen niveau. Beginners zonder ervaring zijn welkom.</p>
+          <p>Kickboksen is méér dan alleen een vechtsport. Het is een complete full-body workout waarbij kracht, conditie, snelheid en coördinatie samenkomen.</p>
+          <p>Je leert focussen, doorzetten en grenzen verleggen. Veel sporters merken al snel dat hun zelfvertrouwen groeit, stress afneemt en ze zich energieker voelen in het dagelijks leven.</p>
+          <p class="shot-meta">Maandag en woensdag 19:00, zondag 12:00 · €45 per maand</p>
+        </article>
+
+        <article class="shot" id="personal-training">
+          <p class="shot-k"><span>Shot C</span><span>Eén op één</span></p>
+          <div class="run run-free" aria-hidden="true"><i></i></div>
+          <h3>Personal training</h3>
+          <p>Eén op één met Omar, op een moment dat jou past.</p>
+          <ul class="pt-list">
+            <li><b>100% op jou afgestemd.</b> Elke oefening en techniek afgestemd op jouw niveau en doelen.</li>
+            <li><b>Flexibel inplannen.</b> Geen vaste lestijden.</li>
+            <li><b>Snellere vooruitgang.</b> Directe feedback en gerichte correcties.</li>
+            <li><b>Veilige leeromgeving.</b> Voor beginners die rustig willen opbouwen of gevorderden die aan specifieke technieken werken.</li>
+          </ul>
+          <p class="shot-meta">Prijs op aanvraag</p>
+          <a class="btn btn-ghost" href="#" data-demo="pt">Personal training plannen</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="cut" aria-hidden="true"><span>Einde scène 04</span><span>Volgende · 05 Het rooster</span></div>
+
+  <!-- ═══════════ SCÈNE 05 · ROOSTER ═══════════ -->
+  <section class="sec" id="rooster" data-scene="05" data-name="Het rooster">
+    <div class="wrap">
+      <header class="head">
+        <p class="slate"><span class="slate-n">Scène 05</span><span class="slate-t">Rooster</span></p>
+        <h2>Drie dagen, vaste tijden</h2>
+        <p class="head-p">Alle lessen worden gegeven door Omar Bouaali. Jeugd traint 60 minuten, volwassenen 90 minuten.</p>
+      </header>
+      <ol class="week" aria-hidden="true">
+        <li class="on"><b>Ma</b><span>18:00</span><span>19:00</span></li>
+        <li><b>Di</b></li>
+        <li class="on"><b>Wo</b><span>18:00</span><span>19:00</span></li>
+        <li><b>Do</b></li>
+        <li><b>Vr</b></li>
+        <li><b>Za</b></li>
+        <li class="on"><b>Zo</b><span>11:00</span><span>12:00</span></li>
+      </ol>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption class="sr-only">Lesrooster OB Gym</caption>
+          <thead><tr><th scope="col">Dag</th><th scope="col">Jeugd <small>t/m 14 jaar</small></th><th scope="col">Volwassenen <small>15+</small></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Maandag</th><td>18:00 – 19:00</td><td>19:00 – 20:30</td></tr>
+            <tr><th scope="row">Woensdag</th><td>18:00 – 19:00</td><td>19:00 – 20:30</td></tr>
+            <tr><th scope="row">Zondag</th><td>11:00 – 12:00</td><td>12:00 – 13:30</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Personal training plan je buiten het rooster, op een moment dat jou past.</p>
+    </div>
+  </section>
+
+  <div class="cut" aria-hidden="true"><span>Einde scène 05</span><span>Volgende · 06 Tarieven</span></div>
+
+  <!-- ═══════════ SCÈNE 06 · TARIEVEN ═══════════ -->
+  <section class="sec sec-deep" id="tarieven" data-scene="06" data-name="Tarieven">
+    <div class="wrap">
+      <header class="head">
+        <p class="slate"><span class="slate-n">Scène 06</span><span class="slate-t">Tarieven</span></p>
+        <h2>Wat het kost</h2>
+        <p class="head-p">Geen inschrijfgeld. Je begint met een gratis proefles en kiest daarna wat bij je past.</p>
+      </header>
+      <table class="prices">
+        <caption class="sr-only">Tarieven OB Gym</caption>
+        <thead class="sr-only"><tr><th scope="col">Pakket</th><th scope="col">Prijs</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Proefles<span class="p-note">Kennismaking met Omar, geen verplichtingen, handschoenen aanwezig</span></th><td><b>Gratis</b><span class="p-unit">eenmalig</span></td></tr>
+          <tr><th scope="row">Jeugd <small>t/m 14 jaar</small><span class="p-note">Onbeperkt jeugdtrainingen</span></th><td><b>€35</b><span class="p-unit">per maand</span></td></tr>
+          <tr class="is-pick"><th scope="row">Volwassenen <small>15+</small> <span class="badge">Meest gekozen</span><span class="p-note">Onbeperkt lessen</span></th><td><b>€45</b><span class="p-unit">per maand</span></td></tr>
+          <tr><th scope="row">Strippenkaart<span class="p-note">1 jaar geldig, persoonlijk</span></th><td><b>€100</b><span class="p-unit">voor 10 lessen</span></td></tr>
+          <tr><th scope="row">Personal training<span class="p-note">Eén op één met Omar</span></th><td><b class="p-ask">Op aanvraag</b></td></tr>
+        </tbody>
+      </table>
+      <div class="row-cta">
+        <a class="btn btn-primary" href="#" data-demo="whatsapp">Gratis proefles via WhatsApp</a>
+        <a class="btn btn-ghost" href="#" data-demo="aanmelden">Online aanmelden</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="cut" aria-hidden="true"><span>Einde scène 06</span><span>Volgende · 07 De trainer</span></div>
+
+  <!-- ═══════════ SCÈNE 07 · OMAR ═══════════ -->
+  <section class="sec" id="omar" data-scene="07" data-name="De trainer">
+    <div class="wrap">
+      <header class="head">
+        <p class="slate"><span class="slate-n">Scène 07</span><span class="slate-t">De trainer</span></p>
+        <h2>Omar Bouaali</h2>
+      </header>
+      <div class="omar-grid">
+        <figure class="portrait">
+          <div class="portrait-frame">
+            <img data-drift="0.06" src="../../assets/img/omar-bw.jpg" alt="Omar Bouaali, trainer en eigenaar van OB Gym" width="1066" height="1600" loading="lazy">
+          </div>
+          <figcaption><span class="cap-k">Foto</span> De echte Omar. Het getekende personage op deze pagina is naar hem gemaakt.</figcaption>
+        </figure>
+        <div class="omar-text">
+          <p class="big-p">Omar Bouaali, de man achter OB Gym, is een gepassioneerde vechtsporter met meer dan 15 jaar ervaring in kickboksen.</p>
+          <p>Zijn reis begon op jonge leeftijd, gedreven door discipline, doorzettingsvermogen en een onuitputtelijke passie voor de sport. Omar heeft zich ontwikkeld tot een ervaren trainer die bekend staat om zijn unieke trainingsmethoden en persoonlijke benadering.</p>
+          <p>Bij OB Gym trainen we als familie, met respect, discipline en groei. Omar gelooft dat iedereen, ongeacht niveau of achtergrond, de kracht van vechtsporten kan ervaren. Zijn missie? Mensen helpen hun grenzen te verleggen en hun doelen te bereiken in een positieve, inspirerende omgeving.</p>
+          <p class="years"><b>15+</b><span>jaar ervaring in kickboksen</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cut" aria-hidden="true"><span>Einde scène 07</span><span>Volgende · 08 Ervaringen</span></div>
+
+  <!-- ═══════════ SCÈNE 08 · ERVARINGEN ═══════════ -->
+  <section class="sec sec-deep" id="ervaringen" data-scene="08" data-name="Ervaringen">
+    <div class="wrap">
+      <header class="head">
+        <p class="slate"><span class="slate-n">Scène 08</span><span class="slate-t">Ervaringen</span></p>
+        <h2>Wat leden zeggen</h2>
+      </header>
+      <ul class="quotes">
+        <li><figure><blockquote>“Sinds ik hier train, merk ik echt verschil — niet alleen fysiek, maar ook mentaal. De trainer neemt de tijd voor je en zorgt ervoor dat je techniek én conditie vooruitgaan.”</blockquote><figcaption>Kamali Abali</figcaption></figure></li>
+        <li><figure><blockquote>“Wat deze plek bijzonder maakt, is dat iedereen zich hier welkom voelt, ongeacht leeftijd of niveau. Mijn kinderen van 5 en 11 trainen hier en leren discipline, doorzettingsvermogen en respect voor anderen.”</blockquote><figcaption>Taoufik El Bojaddaini</figcaption></figure></li>
+        <li><figure><blockquote>“Een perfecte mix van een training waar je veel leert en tot het gaatje gaat. Kortom, je gaat voldaan naar huis!”</blockquote><figcaption>Joesefien S.</figcaption></figure></li>
+        <li><figure><blockquote>“Wat hem onderscheidt, is de persoonlijke aandacht en de toewijding waarmee hij zijn sporters begeleidt. Hij focust sterk op techniek.”</blockquote><figcaption>Sander Blom</figcaption></figure></li>
+        <li><figure><blockquote>“Voor elk niveau een uitdaging, zowel op techniek als doorzettingsvermogen. De lessen van Omar zijn motiverend en inspirerend.”</blockquote><figcaption>Boaz</figcaption></figure></li>
+        <li><figure><blockquote>“Wat je tegenwoordig weinig meer ziet: echt persoonlijke aandacht. Omar staat stil bij hoe je je techniek uitvoert en corrigeert waar nodig.”</blockquote><figcaption>Ahmet Taspinar</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="cut" aria-hidden="true"><span>Einde scène 08</span><span>Volgende · 09 Jouw proefles</span></div>
+
+  <!-- ═══════════ SCÈNE 09 · PROEFLES ═══════════ -->
+  <section class="sec sec-ring" id="proefles" data-scene="09" data-name="Jouw proefles">
+    <!-- De ringtouwen (naar Design 11): ze spannen zich bij het scrollen en wijken voor wie instapt -->
+    <svg class="ropes" data-ropes viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 14L100 14"/><path d="M0 38L100 38"/><path d="M0 62L100 62"/><path d="M0 86L100 86"/></svg>
+    <div class="wrap">
+      <header class="head">
+        <p class="slate"><span class="slate-n">Scène 09</span><span class="slate-t">Jouw proefles</span></p>
+        <h2>Stap de ring in. De eerste les is gratis.</h2>
+      </header>
+      <div class="trial-grid">
+        <div class="trial-text">
+          <p class="big-p">De eerste les is gratis en zonder verplichtingen. Proefles plannen gaat via WhatsApp; Omar plant hem met je in.</p>
+          <p class="bring-k">Meenemen</p>
+          <ul class="bring">
+            <li>Sportkleding</li><li>Een handdoek</li><li>Een waterfles</li>
+          </ul>
+          <p class="note">Bokshandschoenen en andere materialen zijn in de gym aanwezig.</p>
+          <div class="row-cta">
+            <a class="btn btn-primary btn-lg" href="#" data-demo="whatsapp">Gratis proefles via WhatsApp</a>
+            <a class="btn btn-ghost btn-lg" href="#" data-demo="aanmelden">Online aanmelden</a>
+          </div>
+        </div>
+        <figure class="mini mini-welcome" data-mini="welcome">
+          <div class="mini-stage"><i class="mini-spot" aria-hidden="true"></i><img src="../../shared/anime/sprites/turn-front.webp" alt="" width="240" height="633" loading="lazy"><canvas aria-hidden="true"></canvas></div>
+          <figcaption><span class="cap-k">Shot</span> De getekende Omar wenkt je binnen. De echte doet dat ook.</figcaption>
+        </figure>
+        <form class="form" data-demo-form>
+          <p class="form-k">Liever eerst een berichtje achterlaten?</p>
+          <label for="f-naam">Je naam</label>
+          <input id="f-naam" name="naam" type="text" autocomplete="name" required>
+          <label for="f-voor">Voor wie is de proefles?</label>
+          <select id="f-voor" name="voor">
+            <option>Voor mezelf (volwassenen 15+)</option>
+            <option>Voor mijn kind (jeugd t/m 14 jaar)</option>
+            <option>Personal training</option>
+          </select>
+          <fieldset>
+            <legend>Welke dag past je het best?</legend>
+            <label class="radio"><input type="radio" name="dag" value="maandag" checked> Maandag</label>
+            <label class="radio"><input type="radio" name="dag" value="woensdag"> Woensdag</label>
+            <label class="radio"><input type="radio" name="dag" value="zondag"> Zondag</label>
+          </fieldset>
+          <button class="btn btn-ghost" type="submit">Verstuur (demo)</button>
+          <p class="note">Demonstratieformulier: er wordt niets verstuurd.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="cut" aria-hidden="true"><span>Einde scène 09</span><span>Volgende · 10 Aftiteling</span></div>
+
+  <!-- ═══════════ SCÈNE 10 · SPONSOREN (aftiteling) ═══════════ -->
+  <section class="sec sec-credits" id="sponsoren" data-scene="10" data-name="Aftiteling">
+    <div class="wrap">
+      <header class="head">
+        <p class="slate"><span class="slate-n">Scène 10</span><span class="slate-t">Aftiteling · sponsoren</span></p>
+        <h2>Met dank aan</h2>
+      </header>
+      <div class="credits">
+        <p class="credits-p">OB Gym is een sportschool waar respect en groei centraal staan. We trainen jong en oud, van beginner tot gevorderd, en bouwen aan een plek waar iedereen zich thuis voelt.</p>
+        <ul class="credits-list">
+          <li>JIDAI</li><li>HB Telecom</li><li>BNS Service en Onderhoud</li><li>AHAMI IT Consulting</li><li>Sander Blom</li>
+        </ul>
+        <p class="credits-p">Interesse om sponsor te worden? Omar bespreekt de mogelijkheden graag in een vrijblijvend gesprek.</p>
+        <a class="link-arrow" href="#" data-demo="whatsapp">Sponsor worden: stuur Omar een bericht via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="cut" aria-hidden="true"><span>Einde scène 10</span><span>Volgende · 11 Contact</span></div>
+
+  <!-- ═══════════ SCÈNE 11 · CONTACT ═══════════ -->
+  <section class="sec sec-deep sec-last" id="contact" data-scene="11" data-name="Contact">
+    <div class="wrap">
+      <header class="head">
+        <p class="slate"><span class="slate-n">Scène 11</span><span class="slate-t">Contact</span></p>
+        <h2>Kom langs in Nootdorp</h2>
+      </header>
+      <div class="contact-grid">
+        <div class="c-block">
+          <p class="c-k">Locatie</p>
+          <address>Bewegingscentrum Ipse de Bruggen<br>Achterom 1<br>2631 KE Nootdorp</address>
+          <p class="note">OB Gym traint in de sportzaal van het bewegingscentrum.</p>
+          <a class="link-arrow" href="#" data-demo="route">Route bekijken</a>
+        </div>
+        <div class="c-block">
+          <p class="c-k">Bellen of appen</p>
+          <p class="c-phone">06 43966286</p>
+          <p class="note">Appen is het snelst.</p>
+          <div class="row-cta">
+            <a class="btn btn-primary" href="#" data-demo="whatsapp">Gratis proefles via WhatsApp</a>
+            <a class="btn btn-ghost" href="#" data-demo="bellen">Bellen</a>
+          </div>
+        </div>
+        <div class="c-block">
+          <p class="c-k">Instagram</p>
+          <a class="link-arrow" href="#" data-demo="instagram">@obgym.official</a>
+          <p class="note">E-mailen kan via de officiële website.</p>
+        </div>
+      </div>
+      <p class="fin" aria-hidden="true">Einde van de lijn. Het begin van je eerste les.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="#top"><img src="../../assets/img/obgym-logo.png" alt="OB Gym, terug naar boven" width="377" height="320" loading="lazy"></a>
+    <p class="foot-motto">Train Hard. Fight Easy.</p>
+    <nav aria-label="Voetnavigatie">
+      <ul>
+        <li><a href="#aanbod">Aanbod</a></li><li><a href="#rooster">Rooster</a></li><li><a href="#tarieven">Tarieven</a></li><li><a href="#proefles">Proefles</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <p class="foot-note">OB Gym · kickboksschool in Nootdorp · Achterom 1, 2631 KE Nootdorp. Experimenteel ontwerp “Cinematic Anime”: dit is niet de officiële website van OB Gym.</p>
+  </div>
+</footer>
+</body>
+</html>
