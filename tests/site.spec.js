@@ -203,7 +203,7 @@ for (const c of CONCEPTS) {
 }
 
 test.describe('anime: testomgeving en losse intro', () => {
-  test('ontwerp 14: beeld voor beeld toont acht frames en wisselt van techniek en stijl', async ({ page }) => {
+  test('ontwerp 14: beeld voor beeld toont een combinatie in losse beelden en wisselt van combinatie en stijl', async ({ page }) => {
     const problems = watch(page);
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('concepts/cinematic-anime/');
@@ -211,14 +211,14 @@ test.describe('anime: testomgeving en losse intro', () => {
     await page.locator('#techniek').scrollIntoViewIfNeeded();
     const frames = page.locator('#techniek .frames > li');
     await expect(frames).toHaveCount(8);
-    await expect(page.locator('#techniek')).toContainText('Nog te controleren door Omar');
+    await expect(page.locator('#techniek figcaption')).toHaveCount(0);
     const painted = () => page.locator('#techniek canvas').first().evaluate(c => c.toDataURL().length);
     const before = await painted();
-    await page.getByRole('button', { name: 'High kick', exact: true }).click();
-    await page.getByRole('button', { name: 'Lijn', exact: true }).click();
-    await expect(page.locator('#techniek .strip')).toHaveAttribute('data-style', 'lijn');
-    await expect(frames).toHaveCount(8);
-    await expect(page.locator('#techniek')).toContainText('De trap raakt');
+    await page.getByRole('button', { name: 'Uppercut', exact: true }).click();
+    await page.getByRole('button', { name: 'Blauwdruk wit', exact: true }).click();
+    await expect(page.locator('#techniek .strip')).toHaveAttribute('data-style', 'blauwdruk-wit');
+    await expect(frames).toHaveCount(6);
+    await expect(page.locator('#techniek .is-hit')).toHaveCount(1);
     expect(await painted()).not.toBe(before);
     expect(problems).toEqual([]);
   });

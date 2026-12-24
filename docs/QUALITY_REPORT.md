@@ -263,3 +263,12 @@ Ontwerp 14 is aangepast aan de teksten en lettertypen van de officiële website;
 - "Beeld voor beeld" bekeken op 1440 en 390 px in alle vier de tekenstijlen; geen
   horizontaal scrollen op 1280 px met elf menu-items.
 - De high kick-still bekeken op donker: de witte openingen tussen arm en romp zijn weg.
+
+### Aanvulling: combinaties in "Beeld voor beeld", blauwdruk wit, witte openingen
+
+- Playwright, lokaal in Chromium: 222 geslaagd, 0 mislukt.
+- "Beeld voor beeld" bekeken op 1440 en 390 px: de eerste combinatie in kleur, en op 1440 px
+  drie andere combinaties in lijn en blauwdruk wit.
+- Alle opnieuw gemaakte sprites bekeken op donker: de openingen tussen arm en romp zijn
+  doorzichtig, de logo's op het shirt zijn intact. In de uppercut (eerste en laatste beeld)
+  blijft een klein licht vlakje bij de kin staan; dat is geen zuiver wit en valt buiten de regel.

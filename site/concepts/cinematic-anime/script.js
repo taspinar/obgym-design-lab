@@ -397,9 +397,18 @@ function mini(fig, sprites) {
   return m;
 }
 
-/* ───────── beeld voor beeld: de acht frames van een techniek naast elkaar, in vier tekenstijlen ───────── */
-const STYLES = [['kleur', 'Kleur'], ['lijn', 'Lijn'], ['silhouet', 'Silhouet'], ['blauwdruk', 'Blauwdruk']];
-const INK = { lijn: [238, 241, 245], blauwdruk: [143, 180, 255], silhouet: [220, 232, 255], hit: [255, 93, 104] };
+/* ───────── beeld voor beeld: een combinatie in losse beelden, zoals een pagina uit een techniekboek ─────────
+   Per combinatie alleen de beelden die iets nieuws laten zien, uit meerdere spritesheets achter elkaar:
+   [animatie, frame]. Beelden die (bijna) gelijk zijn aan hun buur zijn weggelaten. */
+const STRIPS = [
+  ['Jab, jab, high kick', [['jab', 0], ['jab', 2], ['jab', 5], ['jab', 2], ['highkick', 3], ['highkick', 4], ['highkick', 5], ['highkick', 7]]],
+  ['Teep, jab, middle kick', [['teep', 0], ['teep', 1], ['teep', 2], ['jab', 2], ['middlekick', 2], ['middlekick', 4], ['middlekick', 6], ['jab', 7]]],
+  ['Jab, middle kick, high kick', [['jab', 0], ['jab', 2], ['middlekick', 3], ['middlekick', 4], ['highkick', 3], ['highkick', 4], ['highkick', 5], ['highkick', 7]]],
+  ['Jab, teep, jab, high kick', [['jab', 0], ['jab', 2], ['teep', 1], ['teep', 2], ['jab', 2], ['highkick', 3], ['highkick', 4], ['highkick', 7]]],
+  ['Uppercut', [['uppercut', 0], ['uppercut', 1], ['uppercut', 2], ['uppercut', 3], ['uppercut', 4], ['uppercut', 6]]],
+];
+const STYLES = [['kleur', 'Kleur'], ['lijn', 'Lijn'], ['silhouet', 'Silhouet'], ['blauwdruk', 'Blauwdruk'], ['blauwdruk-wit', 'Blauwdruk wit']];
+const INK = { lijn: [238, 241, 245], blauwdruk: [143, 180, 255], 'blauwdruk-wit': [244, 247, 252], silhouet: [220, 232, 255], hit: [255, 93, 104] };
 // contouren: verschil met de buren, per kleurkanaal en in de vorm zelf
 function edges(src, w, h, rgb, fill) {
   const d = src.data, out = new ImageData(w, h), o = out.data;
@@ -416,11 +425,12 @@ function edges(src, w, h, rgb, fill) {
   }
   return out;
 }
-function paintFrame(canvas, img, def, f, style, hit) {
-  const w = def.w, h = def.h, ctx = canvas.getContext('2d', { willReadFrequently: true });
+// Alle beelden van een strook krijgen hetzelfde formaat; `box` zegt waar het midden van de stand en de grond liggen.
+function paintFrame(canvas, img, def, f, style, hit, box, shift) {
+  const w = box.w, h = box.h, ctx = canvas.getContext('2d', { willReadFrequently: true });
   canvas.width = w; canvas.height = h;
   ctx.clearRect(0, 0, w, h);
-  ctx.drawImage(img, f * w, 0, w, h, 0, 0, w, h);
+  ctx.drawImage(img, f * def.w, 0, def.w, def.h, Math.round(box.x - def.ax - shift), box.ground - def.ay, def.w, def.h);
   if (style === 'kleur') return;
   if (style === 'silhouet') {
     ctx.globalCompositeOperation = 'source-in';
@@ -429,55 +439,52 @@ function paintFrame(canvas, img, def, f, style, hit) {
     ctx.globalCompositeOperation = 'source-over';
     return;
   }
-  ctx.putImageData(edges(ctx.getImageData(0, 0, w, h), w, h, INK[style], style === 'blauwdruk' ? 0.1 : 0), 0, 0);
+  ctx.putImageData(edges(ctx.getImageData(0, 0, w, h), w, h, INK[style], style === 'blauwdruk' ? 0.1 : style === 'blauwdruk-wit' ? 0.06 : 0), 0, 0);
 }
 async function buildStrip(root, sprites) {
-  const { TECHNIQUES, TECHNIQUE_ORDER, CHECK_LABEL } = await import('../../shared/anime/blueprint-data.js');
-  const list = $('[data-frames]', root), intro = $('[data-strip-intro]', root), note = $('[data-strip-note]', root);
-  const sel = { tech: TECHNIQUE_ORDER[0], style: 'kleur' };
+  const list = $('[data-frames]', root), anims = sprites.manifest.animations;
+  const sel = { tech: 0, style: 'kleur' };
   const sheets = {};
   const sheet = name => sheets[name] || (sheets[name] = new Promise((ok, no) => {
     const im = new Image(); im.onload = () => ok(im); im.onerror = no;
-    im.src = new URL(sprites.manifest.animations[name].src, new URL('../../shared/anime/sprites/', import.meta.url)).href;
+    im.src = new URL(anims[name].src, new URL('../../shared/anime/sprites/', import.meta.url)).href;
   }));
-  const picks = { tech: TECHNIQUE_ORDER.map(k => [k, TECHNIQUES[k].title]), style: STYLES };
+  const shiftOf = name => (sprites.align && sprites.align[name]) || 0;   // van anker naar het midden van de stand
+  const picks = { tech: STRIPS.map(([label], i) => [String(i), label]), style: STYLES };
   for (const [group, items] of Object.entries(picks)) {
     const box = $(`[data-pick="${group}"]`, root);
     items.forEach(([key, label]) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'chip'; b.textContent = label; b.dataset.key = key;
-      b.addEventListener('click', () => { sel[group] = key; render(); });
+      b.addEventListener('click', () => { sel[group] = group === 'tech' ? Number(key) : key; render(); });
       box.append(b);
     });
   }
   let token = 0;
   async function render() {
-    const mine = ++token, t = TECHNIQUES[sel.tech], def = sprites.manifest.animations[t.anim];
-    for (const [group] of Object.entries(picks)) $$(`[data-pick="${group}"] .chip`, root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === sel[group])));
-    const img = await sheet(t.anim);
+    const mine = ++token, [label, frames] = STRIPS[sel.tech];
+    for (const group of Object.keys(picks)) $$(`[data-pick="${group}"] .chip`, root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === String(sel[group]))));
+    const names = [...new Set(frames.map(f => f[0]))];
+    const imgs = Object.fromEntries(await Promise.all(names.map(async n => [n, await sheet(n)])));
     if (mine !== token) return;
-    intro.textContent = t.intro;
+    // één kader voor de hele strook: ruimte links en rechts van het midden van de stand, en de hoogste figuur
+    const left = Math.max(...names.map(n => anims[n].ax + shiftOf(n))), right = Math.max(...names.map(n => anims[n].w - anims[n].ax - shiftOf(n)));
+    const up = Math.max(...names.map(n => anims[n].ay)), down = Math.max(...names.map(n => anims[n].h - anims[n].ay));
+    const box = { w: Math.ceil(left + right), h: up + down, x: Math.ceil(left), ground: up };
     root.dataset.style = sel.style;
     list.textContent = '';
-    for (let f = 0; f < def.frames; f++) {
-      const step = t.steps.find(s => s.frame === f), hit = f === def.impact;
-      const li = document.createElement('li'), fig = document.createElement('figure'), box = document.createElement('div'), canvas = document.createElement('canvas'), n = document.createElement('span');
-      li.className = 'frame' + (step ? ' is-key' : '') + (hit ? ' is-hit' : '');
-      box.className = 'frame-box'; n.className = 'frame-n'; n.textContent = f + 1; n.setAttribute('aria-hidden', 'true');
+    list.dataset.count = frames.length;
+    frames.forEach(([name, f], i) => {
+      const def = anims[name], hit = f === def.impact;
+      const li = document.createElement('li'), fig = document.createElement('div'), canvas = document.createElement('canvas'), n = document.createElement('span');
+      li.className = 'frame' + (hit ? ' is-hit' : '');
+      fig.className = 'frame-box'; n.className = 'frame-n'; n.textContent = i + 1; n.setAttribute('aria-hidden', 'true');
       canvas.setAttribute('role', 'img');
-      canvas.setAttribute('aria-label', `${t.title}, beeld ${f + 1} van ${def.frames}${step ? ': ' + step.title.toLowerCase() : ''}`);
-      canvas.style.aspectRatio = `${def.w} / ${def.h}`;
-      paintFrame(canvas, img, def, f, sel.style, hit);
-      box.append(canvas, n); fig.append(box);
-      if (step) {
-        const cap = document.createElement('figcaption'), b = document.createElement('b'), ul = document.createElement('ul');
-        b.textContent = step.title;
-        step.notes.forEach(x => { const i = document.createElement('li'); i.textContent = x.text; ul.append(i); });
-        cap.append(b, ul); fig.append(cap);
-      }
-      li.append(fig); list.append(li);
-    }
-    note.textContent = `De uitleg bij de beelden is nieuw. ${CHECK_LABEL}.`;
+      canvas.setAttribute('aria-label', `${label}: beeld ${i + 1} van ${frames.length}`);
+      canvas.style.aspectRatio = `${box.w} / ${box.h}`;
+      paintFrame(canvas, imgs[name], def, f, sel.style, hit, box, shiftOf(name));
+      fig.append(canvas, n); li.append(fig); list.append(li);
+    });
     rebuild();
   }
   root.hidden = false;
