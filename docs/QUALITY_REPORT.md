@@ -164,3 +164,13 @@ op 360 en 390 px).
 | 12 | Achter de grote koppen lopen ringen op 15–30% dekking. Het Jeugdfonds-logo is zwart-wit gemaakt om bij één accentkleur te blijven. Twee ledencitaten zijn in het impactveld samengevat (met naam); onder Ervaringen staan ze letterlijk. |
 | 13 | Het raster en de ritmebalk zijn op telefoon nauwelijks zichtbaar. De grafiek met ledenverhalen bestaat pas vanaf 1180 px; daaronder is het een lijst. Stijl B en C zijn minder uitgewerkt dan A. |
 | Inhoud | De uitleg bij technieken, afstanden en combinaties is algemene kickbokskennis en zo benoemd. Omar moet die nalezen. |
+
+## Publicatie, ronde 2
+Gecontroleerd op 24 december 2026 tegen https://taspinar.github.io/obgym-design-lab/:
+
+- De gallery, de vergelijkingspagina en alle dertien concept-URL's geven HTTP 200.
+- Dezelfde 179 Playwright-controles slagen tegen de live site.
+- Alle pagina's dragen `noindex, nofollow`.
+- De zes versies van ronde 1 zijn ongewijzigd op twee punten na: de gedeelde
+  Design Lab-strook telt nu dertien versies en verspringt niet meer bij het laden.
+- Lighthouse is alleen lokaal gedraaid, niet tegen de live URL.
