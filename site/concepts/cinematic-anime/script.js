@@ -1,9 +1,9 @@
 /* OB Gym — Cinematic Anime
    1. De lichtstraal: één doorlopende lijn (naar Design 07) die door het scrollen getekend wordt,
       langs elk scènenummer loopt, bij elke snede oversteekt en een puls doorgeeft als Omar raakt.
-   2. De filmtijdlijn bovenaan (naar Design 09): voortgang met een streepje per scène.
-   3. Omar: automatische combinaties met effecten op de raakframes, pauze en "rustiger".
-   4. Kleine rollen verderop: de blauwdruk, een middle kick, het welkomstgebaar, de ringtouwen (naar Design 11).
+   2. De voortgangsbalk bovenaan (naar Design 09): een streepje per onderdeel.
+   3. Omar: automatische combinaties, kort en lang, met effecten op de raakframes.
+   4. Kleine rollen verderop: een middle kick, het welkomstgebaar, de ringtouwen (naar Design 11).
    Alles is progressieve verbetering: zonder JavaScript is de hele pagina leesbaar. */
 import { loadSprites, Actor, Director, prefersReducedMotion, onReducedMotionChange } from '../../shared/anime/engine.js';
 import { Effects, PRESET_CINEMATIC } from '../../shared/anime/effects.js';
@@ -12,11 +12,8 @@ const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const store = {
-  get: k => { try { return sessionStorage.getItem('ob-cine-' + k) === '1'; } catch { return false; } },
-  set: (k, v) => { try { sessionStorage.setItem('ob-cine-' + k, v ? '1' : '0'); } catch { /* geen opslag: prima */ } },
-};
-const state = { paused: store.get('paused'), calm: store.get('calm') };
+// Er zijn geen bedieningsknoppen meer; wie minder beweging wil, krijgt die via de systeeminstelling.
+const state = { paused: false, calm: false };
 let reduce = prefersReducedMotion();
 root.classList.toggle('is-paused', state.paused);
 
@@ -29,7 +26,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuBtn.ge
 
 /* ───────── titelkaarten en opkomende blokken ───────── */
 $$('.shots, .quotes, .takes, .facts, .contact-grid, .credits-list').forEach(group => [...group.children].forEach((el, i) => { el.dataset.rise = ''; el.style.setProperty('--i', i % 3); }));
-$$('.poster, .portrait, .mini, .form, .week, .tbl-wrap, .prices, .values').forEach(el => { el.dataset.rise = ''; });
+$$('.poster, .portrait, .mini, .week, .tbl-wrap, .prices, .faq, .values, .why').forEach(el => { el.dataset.rise = ''; });
 const seen = $$('.head, [data-rise]');
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
@@ -296,12 +293,21 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
 setTimeout(() => { armed = true; paintBeam(false); }, reduce ? 0 : 900);
 
 /* ───────── Omar ───────── */
-const LABEL = { idle: 'Omar staat klaar', welcome: 'Welkomstgebaar', jab: 'Jab', uppercut: 'Uppercut', teep: 'Teep', middlekick: 'Middle kick', highkick: 'High kick' };
+// Korte en lange combinaties door elkaar. Alleen de vier technieken die van voren getekend zijn;
+// de uppercut is van opzij getekend en zou Omar halverwege laten omdraaien.
 const COMBOS = [
   { name: 'Jab, jab, high kick', steps: ['jab', 'jab', 'highkick'] },
   { name: 'Teep, jab', steps: ['teep', 'jab'] },
+  { name: 'Jab, jab, teep, middle kick', steps: ['jab', 'jab', 'teep', 'middlekick'] },
   { name: 'Jab, middle kick', steps: ['jab', 'middlekick'] },
+  { name: 'Jab, middle kick, jab, teep, high kick', steps: ['jab', 'middlekick', 'jab', 'teep', 'highkick'] },
+  { name: 'Middle kick, jab, jab', steps: ['middlekick', 'jab', 'jab'] },
+  { name: 'Teep, jab, jab, high kick', steps: ['teep', 'jab', 'jab', 'highkick'] },
   { name: 'Jab, teep, high kick', steps: ['jab', 'teep', 'highkick'] },
+  { name: 'Jab, jab, middle kick, teep, jab, high kick', steps: ['jab', 'jab', 'middlekick', 'teep', 'jab', 'highkick'] },
+  { name: 'Teep, teep, jab, middle kick', steps: ['teep', 'teep', 'jab', 'middlekick'] },
+  { name: 'Jab, jab, jab, teep, middle kick, jab, high kick', steps: ['jab', 'jab', 'jab', 'teep', 'middlekick', 'jab', 'highkick'] },
+  { name: 'Middle kick, teep, jab, high kick', steps: ['middlekick', 'teep', 'jab', 'highkick'] },
 ];
 const PALETTE = { primary: '#e11d2e', secondary: '#5c94ff', accent: '#ff5d68', light: '#eaf1ff', dark: '#050a15', ink: '#050a15', paper: '#ffffff' };
 // Vol: de gedeelde cinematic-preset, met een kleinere flits en minder schudden op de high kick.
@@ -328,25 +334,11 @@ const FX_CALM = {
     { fx: 'speedLines', mode: 'parallel', angle: 'dir', color: 'light', count: 6, duration: 180, alpha: 0.4, band: 80 },
   ] },
 };
-// In de blauwdruk mag niets de aantekeningen overstemmen.
-const FX_BLUEPRINT = {
-  palette: PALETTE,
-  '*strike': { impact: [
-    { fx: 'shockwave', color: 'light', radius: 80, rings: 2, width: 3, duration: 420 },
-    { fx: 'speedLines', mode: 'parallel', angle: 'dir', color: 'light', count: 10, duration: 220, alpha: 0.5, band: 110 },
-    { fx: 'lighting', color: 'primary', radius: 200, alpha: 0.45, duration: 420 },
-  ] },
-};
 
 const stage = $('#stage'), stageIn = $('[data-stage]'), targetEl = $('[data-target]');
-const nowEl = $('[data-now]'), btnPause = $('[data-pause]'), btnCalm = $('[data-calm]'), btnPlay = $('[data-play]');
 const minis = [];
 let actor = null, fx = null, director = null, ambient = [];
 
-function setNow(steps, at = -1) {
-  nowEl.textContent = '';
-  steps.forEach((s, i) => { const b = document.createElement('b'); b.textContent = LABEL[s] || s; if (i === at) b.className = 'on'; nowEl.append(b); });
-}
 function placeTarget() {
   if (!actor) return;
   const p = actor.pointFor('jab', 'hit'), s = actor.scale;
@@ -363,29 +355,10 @@ function startAmbient() {
   ];
 }
 function applyCalm() {
-  btnCalm.setAttribute('aria-pressed', String(state.calm));
-  root.classList.toggle('is-calm', state.calm);
   if (!fx) return;
   fx.intensity = state.calm ? 0.6 : 1;
   fx.bind(actor, state.calm ? FX_CALM : FX_FULL);
 }
-function applyPause() {
-  btnPause.setAttribute('aria-pressed', String(state.paused));
-  btnPause.textContent = state.paused ? 'Verder' : 'Pauze';
-  root.classList.toggle('is-paused', state.paused);
-  if (!actor) return;
-  if (state.paused) { director.stop(); actor.pause(); minis.forEach(m => m.actor.pause()); }
-  else { actor.resume(); minis.forEach(m => { m.actor.resume(); m.kick(); }); if (!reduce) director.start(); }
-}
-btnPause.addEventListener('click', () => { state.paused = !state.paused; store.set('paused', state.paused); applyPause(); });
-btnCalm.addEventListener('click', () => { state.calm = !state.calm; store.set('calm', state.calm); applyCalm(); });
-btnPlay.addEventListener('click', () => {
-  if (!director) return;
-  if (state.paused) { state.paused = false; store.set('paused', false); applyPause(); }
-  director.playNow(COMBOS[0]);
-});
-btnPause.setAttribute('aria-pressed', String(state.paused)); btnCalm.setAttribute('aria-pressed', String(state.calm));
-if (state.paused) btnPause.textContent = 'Verder';
 
 /* een kleine rol: een eigen canvas dat alleen speelt als het in beeld is */
 function mini(fig, sprites) {
@@ -422,20 +395,13 @@ async function startOmar() {
 
   actor = new Actor($('[data-actor]'), sprites, { scale: 'fit', anchor: { x: 0.36, y: 0.9 } });
   fx = new Effects(stageIn, { actor, palette: PALETTE, shakeTarget: stageIn, maxDpr: 1.5 });
-  director = new Director(actor, { combos: COMBOS, idle: 'idle', gestures: ['welcome'], idleMs: [1300, 2400], gestureEvery: 2, startDelayMs: 1500 });
+  director = new Director(actor, { combos: COMBOS, order: 'shuffle', idle: 'idle', gestures: ['welcome'], idleMs: [1100, 2200], gestureEvery: 3, startDelayMs: 1500 });
   if (reduce) actor.pose('idle', 0);
   stage.classList.add('ready');
   placeTarget();
   actor.on('resize', placeTarget);
 
-  let combo = null, at = -1, hitT = 0;
-  director.on('combo', c => { combo = c.steps.map(s => (typeof s === 'string' ? s : s.anim)).filter(Boolean); at = -1; setNow(combo); });
-  director.on('gesture', () => { combo = null; setNow(['welcome'], 0); });
-  director.on('comboend', () => { combo = null; });
-  actor.on('start', e => {
-    if (e.kind === 'strike' && combo) { at++; setNow(combo, at); }
-    else if (e.idle && !combo) setNow(['idle']);
-  });
+  let hitT = 0;
   actor.on('impact', e => {
     beamPulse(e.anim === 'highkick' ? 1 : state.calm ? 0.35 : 0.65);
     if (state.calm || reduce) return;
@@ -446,12 +412,12 @@ async function startOmar() {
 
   startAmbient();
   applyCalm();
-  if (state.paused) applyPause(); else director.start();
+  if (!reduce) director.start();
 
   // achtergrond: diepte bij scrollen en bewegen
   fx.parallax({ layers: $$('.hero-bg [data-depth]').map(el => ({ el, depth: parseFloat(el.dataset.depth) })), strength: 26, scroll: 0.1 });
 
-  // kleine rollen en de blauwdruk worden pas opgebouwd als ze bijna in beeld zijn
+  // kleine rollen worden pas opgebouwd als ze bijna in beeld zijn
   const lazy = (el, fn) => {
     if (!('IntersectionObserver' in window)) { fn(); return; }
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: '60% 0px' });
@@ -459,18 +425,6 @@ async function startOmar() {
   };
   $$('[data-mini]').forEach(fig => lazy(fig, () => mini(fig, sprites)));
 
-  // de blauwdruk: het gedeelde onderdeel, in het donker gezet
-  const mount = $('[data-blueprint]');
-  if (mount) lazy(mount, async () => {
-    try {
-      const { FightBlueprint, TECHNIQUE_ORDER } = await import('../../shared/anime/blueprint.js');
-      const holder = document.createElement('div');
-      mount.append(holder);
-      const bp = new FightBlueprint(holder, { sprites, technique: 'jab', techniques: TECHNIQUE_ORDER, modes: ['anime', 'photo'], headingLevel: 3, effects: { preset: FX_BLUEPRINT, intensity: 0.8 } });
-      bp.on('step', d => { if (d.mode === 'anime' && bp.status === 'playing') beamPulse(0.55, true); });
-      window.obCinematic.blueprint = bp;
-    } catch (err) { console.warn('[cinematic] blauwdruk niet geladen', err); }
-  });
   window.obCinematic.actor = actor; window.obCinematic.director = director; window.obCinematic.effects = fx;
 }
 window.obCinematic = { state, beamPulse };   // voor de console en voor tests

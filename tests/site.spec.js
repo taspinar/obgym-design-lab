@@ -5,6 +5,7 @@ import { test, expect } from '@playwright/test';
 const ROUND1 = ['concept-01', 'concept-02', 'concept-03', 'concept-04', 'concept-05', 'concept-06'];
 const ROUND2 = ['art-of-movement', 'fight-blueprint', 'evolution-of-a-fighter', 'rhythm-of-the-fight', 'one-corner-one-family', 'beyond-impact', 'art-of-fighting'];
 const ROUND3 = ['cinematic-anime', 'manga', 'minimal-anime'];
+const BLUEPRINT = ['manga', 'minimal-anime']; // ontwerp 14 heeft de blauwdruk op verzoek niet meer
 const CONCEPTS = [...ROUND1, ...ROUND2, ...ROUND3];
 const IDS = ['top', 'over', 'omar', 'aanbod', 'jeugd', 'volwassenen', 'personal-training', 'rooster', 'tarieven', 'ervaringen', 'proefles', 'contact'];
 const FACTS = ['Omar Bouaali', 'Train Hard. Fight Easy.', '18:00', '19:00', '20:30', '11:00', '12:00', '13:30', '€35', '€45', '€100', 'Achterom 1', '2631 KE', 'Jeugdfonds', 'Kamali Abali', 'Taoufik El Bojaddaini', 'Joesefien S.', 'Sander Blom', 'Boaz', 'Ahmet Taspinar'];
@@ -96,7 +97,7 @@ for (const c of CONCEPTS) {
       await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
       await expect(page.locator('h1')).toHaveCount(1);
-      for (const id of [...IDS, ...(ROUND1.includes(c) ? [] : ['filosofie', 'sponsoren']), ...(ROUND3.includes(c) ? ['blauwdruk'] : [])]) await expect(page.locator(`#${id}`), `#${id}`).toHaveCount(1);
+      for (const id of [...IDS, ...(ROUND1.includes(c) ? [] : ['filosofie', 'sponsoren']), ...(BLUEPRINT.includes(c) ? ['blauwdruk'] : [])]) await expect(page.locator(`#${id}`), `#${id}`).toHaveCount(1);
       await expect(page.locator('footer')).not.toHaveCount(0);
       const text = (await page.locator('body').innerText()).replace(/\s+/g, ' ').toLowerCase();
       for (const f of FACTS) expect(text, `feit ontbreekt: ${f}`).toContain(f.toLowerCase());

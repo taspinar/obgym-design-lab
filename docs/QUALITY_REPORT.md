@@ -239,3 +239,18 @@ Lighthouse gemeten.
 - Minimalistisch: bij trappen stapt Omar ongeveer 80 pixels opzij (zo zijn de bladen
   getekend); op mobiel valt bij de hoge trap een stukje rug buiten beeld.
 - Zie `docs/DESIGN_CONCEPTS_ROUND3.md` voor de fouten in de tekeningen zelf.
+
+## Ontwerp 14, versie 2 (25 december 2026)
+
+Ontwerp 14 is aangepast aan de teksten en lettertypen van de officiële website; zie
+`docs/DESIGN_CONCEPTS_ROUND3.md` voor de lijst.
+
+- Playwright, lokaal in Chromium: 221 geslaagd, 0 mislukt.
+- Bekeken op 1440, 1280, 900 en 390 px breed: eerste scherm en acht secties; geen
+  horizontaal scrollen, geen fouten in de console.
+- De animatie 45 seconden gevolgd: combinaties van drie tot zeven technieken wisselen
+  elkaar af, met het welkomstgebaar ertussen.
+- Lighthouse is op deze versie niet opnieuw gemeten.
+- De knoppen Pauze en Rustiger zijn op verzoek verwijderd. De animatie stopt nog wel
+  bij de systeeminstelling voor minder beweging, maar een bezoeker kan haar op de
+  pagina zelf niet meer stilzetten (WCAG 2.2.2).
