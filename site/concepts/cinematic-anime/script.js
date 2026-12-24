@@ -1,9 +1,9 @@
 /* OB Gym — Cinematic Anime
    1. De lichtstraal: één doorlopende lijn (naar Design 07) die door het scrollen getekend wordt,
       langs elk scènenummer loopt, bij elke snede oversteekt en een puls doorgeeft als Omar raakt.
-   2. De filmtijdlijn bovenaan (naar Design 09): voortgang met een streepje per scène.
-   3. Omar: automatische combinaties met effecten op de raakframes, pauze en "rustiger".
-   4. Kleine rollen verderop: de blauwdruk, een middle kick, het welkomstgebaar, de ringtouwen (naar Design 11).
+   2. De voortgangsbalk bovenaan (naar Design 09): een streepje per onderdeel.
+   3. Omar: automatische combinaties, kort en lang, met effecten op de raakframes.
+   4. Kleine rollen verderop: een middle kick, het welkomstgebaar, de ringtouwen (naar Design 11).
    Alles is progressieve verbetering: zonder JavaScript is de hele pagina leesbaar. */
 import { loadSprites, Actor, Director, prefersReducedMotion, onReducedMotionChange } from '../../shared/anime/engine.js';
 import { Effects, PRESET_CINEMATIC } from '../../shared/anime/effects.js';
@@ -12,11 +12,8 @@ const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const store = {
-  get: k => { try { return sessionStorage.getItem('ob-cine-' + k) === '1'; } catch { return false; } },
-  set: (k, v) => { try { sessionStorage.setItem('ob-cine-' + k, v ? '1' : '0'); } catch { /* geen opslag: prima */ } },
-};
-const state = { paused: store.get('paused'), calm: store.get('calm') };
+// Er zijn geen bedieningsknoppen meer; wie minder beweging wil, krijgt die via de systeeminstelling.
+const state = { paused: false, calm: false };
 let reduce = prefersReducedMotion();
 root.classList.toggle('is-paused', state.paused);
 
@@ -29,7 +26,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuBtn.ge
 
 /* ───────── titelkaarten en opkomende blokken ───────── */
 $$('.shots, .quotes, .takes, .facts, .contact-grid, .credits-list').forEach(group => [...group.children].forEach((el, i) => { el.dataset.rise = ''; el.style.setProperty('--i', i % 3); }));
-$$('.poster, .portrait, .mini, .form, .week, .tbl-wrap, .prices, .values').forEach(el => { el.dataset.rise = ''; });
+$$('.poster, .portrait, .mini, .week, .tbl-wrap, .prices, .faq, .values, .why').forEach(el => { el.dataset.rise = ''; });
 const seen = $$('.head, [data-rise]');
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
@@ -296,12 +293,30 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
 setTimeout(() => { armed = true; paintBeam(false); }, reduce ? 0 : 900);
 
 /* ───────── Omar ───────── */
-const LABEL = { idle: 'Omar staat klaar', welcome: 'Welkomstgebaar', jab: 'Jab', uppercut: 'Uppercut', teep: 'Teep', middlekick: 'Middle kick', highkick: 'High kick' };
+// Korte en lange combinaties door elkaar, met een eigen tempo per techniek: de jab is snel,
+// de teep en de middle kick iets vlotter dan getekend, de high kick krijgt de tijd.
+// Een tweede of derde jab op rij gaat nog iets sneller. Alleen de vier technieken die van voren
+// getekend zijn; de uppercut is van opzij getekend en zou Omar halverwege laten omdraaien.
+const TEMPO = { jab: 1.6, teep: 1.3, middlekick: 1.2, highkick: 0.92 };
+const combo = (...names) => ({
+  name: names.join(', '),
+  steps: names.map((anim, i) => ({ anim, speed: TEMPO[anim] * (anim === 'jab' && names[i - 1] === 'jab' ? 1.15 : 1) })),
+});
 const COMBOS = [
-  { name: 'Jab, jab, high kick', steps: ['jab', 'jab', 'highkick'] },
-  { name: 'Teep, jab', steps: ['teep', 'jab'] },
-  { name: 'Jab, middle kick', steps: ['jab', 'middlekick'] },
-  { name: 'Jab, teep, high kick', steps: ['jab', 'teep', 'highkick'] },
+  combo('jab', 'jab', 'highkick'),
+  combo('teep', 'jab', 'jab', 'middlekick'),
+  combo('jab', 'jab', 'teep', 'middlekick', 'jab', 'highkick'),
+  combo('jab', 'middlekick'),
+  combo('jab', 'middlekick', 'jab', 'teep', 'jab', 'jab', 'highkick'),
+  combo('middlekick', 'jab', 'jab', 'teep'),
+  combo('teep', 'jab', 'jab', 'highkick'),
+  combo('jab', 'jab', 'jab', 'teep', 'middlekick', 'jab', 'jab', 'highkick'),
+  combo('jab', 'teep', 'highkick'),
+  combo('teep', 'teep', 'jab', 'middlekick', 'jab', 'jab', 'teep', 'highkick'),
+  combo('jab', 'jab', 'middlekick', 'teep', 'jab', 'jab', 'middlekick', 'jab', 'highkick'),
+  combo('middlekick', 'teep', 'jab', 'jab', 'jab', 'highkick'),
+  combo('jab', 'jab', 'teep', 'jab', 'jab', 'middlekick', 'teep', 'jab', 'jab', 'highkick'),
+  combo('teep', 'jab', 'middlekick', 'jab', 'jab', 'teep', 'middlekick', 'highkick'),
 ];
 const PALETTE = { primary: '#e11d2e', secondary: '#5c94ff', accent: '#ff5d68', light: '#eaf1ff', dark: '#050a15', ink: '#050a15', paper: '#ffffff' };
 // Vol: de gedeelde cinematic-preset, met een kleinere flits en minder schudden op de high kick.
@@ -328,25 +343,11 @@ const FX_CALM = {
     { fx: 'speedLines', mode: 'parallel', angle: 'dir', color: 'light', count: 6, duration: 180, alpha: 0.4, band: 80 },
   ] },
 };
-// In de blauwdruk mag niets de aantekeningen overstemmen.
-const FX_BLUEPRINT = {
-  palette: PALETTE,
-  '*strike': { impact: [
-    { fx: 'shockwave', color: 'light', radius: 80, rings: 2, width: 3, duration: 420 },
-    { fx: 'speedLines', mode: 'parallel', angle: 'dir', color: 'light', count: 10, duration: 220, alpha: 0.5, band: 110 },
-    { fx: 'lighting', color: 'primary', radius: 200, alpha: 0.45, duration: 420 },
-  ] },
-};
 
 const stage = $('#stage'), stageIn = $('[data-stage]'), targetEl = $('[data-target]');
-const nowEl = $('[data-now]'), btnPause = $('[data-pause]'), btnCalm = $('[data-calm]'), btnPlay = $('[data-play]');
 const minis = [];
 let actor = null, fx = null, director = null, ambient = [];
 
-function setNow(steps, at = -1) {
-  nowEl.textContent = '';
-  steps.forEach((s, i) => { const b = document.createElement('b'); b.textContent = LABEL[s] || s; if (i === at) b.className = 'on'; nowEl.append(b); });
-}
 function placeTarget() {
   if (!actor) return;
   const p = actor.pointFor('jab', 'hit'), s = actor.scale;
@@ -363,29 +364,10 @@ function startAmbient() {
   ];
 }
 function applyCalm() {
-  btnCalm.setAttribute('aria-pressed', String(state.calm));
-  root.classList.toggle('is-calm', state.calm);
   if (!fx) return;
   fx.intensity = state.calm ? 0.6 : 1;
   fx.bind(actor, state.calm ? FX_CALM : FX_FULL);
 }
-function applyPause() {
-  btnPause.setAttribute('aria-pressed', String(state.paused));
-  btnPause.textContent = state.paused ? 'Verder' : 'Pauze';
-  root.classList.toggle('is-paused', state.paused);
-  if (!actor) return;
-  if (state.paused) { director.stop(); actor.pause(); minis.forEach(m => m.actor.pause()); }
-  else { actor.resume(); minis.forEach(m => { m.actor.resume(); m.kick(); }); if (!reduce) director.start(); }
-}
-btnPause.addEventListener('click', () => { state.paused = !state.paused; store.set('paused', state.paused); applyPause(); });
-btnCalm.addEventListener('click', () => { state.calm = !state.calm; store.set('calm', state.calm); applyCalm(); });
-btnPlay.addEventListener('click', () => {
-  if (!director) return;
-  if (state.paused) { state.paused = false; store.set('paused', false); applyPause(); }
-  director.playNow(COMBOS[0]);
-});
-btnPause.setAttribute('aria-pressed', String(state.paused)); btnCalm.setAttribute('aria-pressed', String(state.calm));
-if (state.paused) btnPause.textContent = 'Verder';
 
 /* een kleine rol: een eigen canvas dat alleen speelt als het in beeld is */
 function mini(fig, sprites) {
@@ -415,6 +397,202 @@ function mini(fig, sprites) {
   return m;
 }
 
+/* ───────── beeld voor beeld: een combinatie in losse beelden, zoals een pagina uit een techniekboek ─────────
+   Per combinatie alleen de beelden die iets nieuws laten zien, uit meerdere spritesheets achter elkaar:
+   [animatie, frame]. Beelden die (bijna) gelijk zijn aan hun buur zijn weggelaten. */
+const STRIPS = [
+  ['Jab, jab, high kick', [['jab', 0], ['jab', 2], ['jab', 5], ['jab', 2], ['highkick', 3], ['highkick', 4], ['highkick', 5], ['highkick', 7]]],
+  ['Teep, jab, middle kick', [['teep', 0], ['teep', 1], ['teep', 2], ['jab', 2], ['middlekick', 2], ['middlekick', 4], ['middlekick', 6], ['jab', 7]]],
+  ['Jab, middle kick, high kick', [['jab', 0], ['jab', 2], ['middlekick', 3], ['middlekick', 4], ['highkick', 3], ['highkick', 4], ['highkick', 5], ['highkick', 7]]],
+  ['Jab, teep, jab, high kick', [['jab', 0], ['jab', 2], ['teep', 1], ['teep', 2], ['jab', 2], ['highkick', 3], ['highkick', 4], ['highkick', 7]]],
+  ['Uppercut', [['uppercut', 0], ['uppercut', 1], ['uppercut', 2], ['uppercut', 3], ['uppercut', 4], ['uppercut', 6]]],
+];
+const STYLES = [['kleur', 'Kleur'], ['lijn', 'Lijn'], ['silhouet', 'Silhouet'], ['blauwdruk', 'Blauwdruk'], ['blauwdruk-wit', 'Blauwdruk wit'], ['blauwdruk-pen', 'Blauwdruk pen']];
+const INK = { lijn: [238, 241, 245], blauwdruk: [143, 180, 255], 'blauwdruk-wit': [244, 247, 252], 'blauwdruk-pen': [244, 247, 252], silhouet: [220, 232, 255], hit: [255, 93, 104] };
+// contouren: verschil met de buren, per kleurkanaal en in de vorm zelf
+function edges(src, w, h, rgb, fill) {
+  const d = src.data, out = new ImageData(w, h), o = out.data;
+  const v = (x, y, c) => { const i = (y * w + x) * 4, a = d[i + 3] / 255; return c === 3 ? d[i + 3] : d[i + c] * a; };
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+    let m = 0;
+    for (let c = 0; c < 4; c++) {
+      const gx = v(x + 1, y - 1, c) + 2 * v(x + 1, y, c) + v(x + 1, y + 1, c) - v(x - 1, y - 1, c) - 2 * v(x - 1, y, c) - v(x - 1, y + 1, c);
+      const gy = v(x - 1, y + 1, c) + 2 * v(x, y + 1, c) + v(x + 1, y + 1, c) - v(x - 1, y - 1, c) - 2 * v(x, y - 1, c) - v(x + 1, y - 1, c);
+      m = Math.max(m, Math.abs(gx) + Math.abs(gy));
+    }
+    const i = (y * w + x) * 4, line = clamp((m - 90) / 260), body = d[i + 3] / 255 * fill;
+    o[i] = rgb[0]; o[i + 1] = rgb[1]; o[i + 2] = rgb[2]; o[i + 3] = Math.max(line, body) * 255;
+  }
+  return out;
+}
+// Beide werktekeningen delen raster, kader, hulplijnen en titelblok.
+const DRAWING = new Set(['blauwdruk-wit', 'blauwdruk-pen']);
+// De baan van vuist of voet tot aan de treffer: per frame het punt in het frame (x, y in sprite-pixels),
+// met de hand gemeten in de tekeningen. De boog ertussen is een vloeiende lijn door die punten, dus een benadering.
+const TRACK = {
+  jab: [[153, 72], [146, 72], [207, 61]],
+  teep: [[190, 297], [153, 203], [204, 88]],
+  middlekick: [[228, 298], [154, 283], [162, 187], [182, 148], [245, 95]],
+  highkick: [[217, 298], [171, 287], [113, 201], [104, 170], [288, 19]],
+  uppercut: [[150, 143], [132, 160], [151, 112], [170, 27], [157, 13]],
+};
+// Pentekening: dunne contouren op dubbele resolutie en arcering in de donkere vlakken van de tekening.
+function pen(src, w, h, rgb) {
+  const d = src.data, out = new ImageData(w, h), o = out.data;
+  const v = (x, y, c) => { const i = (y * w + x) * 4, a = d[i + 3] / 255; return c === 3 ? d[i + 3] : d[i + c] * a; };
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+    let m = 0;
+    for (let c = 0; c < 4; c++) {
+      const gx = v(x + 1, y - 1, c) + 2 * v(x + 1, y, c) + v(x + 1, y + 1, c) - v(x - 1, y - 1, c) - 2 * v(x - 1, y, c) - v(x - 1, y + 1, c);
+      const gy = v(x - 1, y + 1, c) + 2 * v(x, y + 1, c) + v(x + 1, y + 1, c) - v(x - 1, y - 1, c) - 2 * v(x, y - 1, c) - v(x + 1, y - 1, c);
+      m = Math.max(m, Math.abs(gx) + Math.abs(gy));
+    }
+    const i = (y * w + x) * 4, a = d[i + 3] / 255;
+    let ink = clamp((m - 95) / 110);
+    if (a > 0.9) {
+      const lum = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2];
+      if (lum < 118 && (x + y) % 7 === 0) ink = Math.max(ink, lum < 66 ? 0.5 : 0.36);
+      if (lum < 66 && (x - y + 4096) % 7 === 0) ink = Math.max(ink, 0.5);
+    }
+    o[i] = rgb[0]; o[i + 1] = rgb[1]; o[i + 2] = rgb[2]; o[i + 3] = Math.max(ink, a * 0.04) * 255;
+  }
+  return out;
+}
+// Alle beelden van een strook krijgen hetzelfde formaat; `box` zegt waar het midden van de stand en de grond liggen.
+function paintFrame(canvas, img, def, f, style, hit, box, shift, prev) {
+  const w = box.w, h = box.h, ctx = canvas.getContext('2d', { willReadFrequently: true });
+  canvas.width = w; canvas.height = h;
+  if (style === 'blauwdruk-pen') {
+    canvas.width = w * 2; canvas.height = h * 2;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, f * def.w, 0, def.w, def.h, Math.round(box.x - def.ax - shift) * 2, (box.ground - def.ay) * 2, def.w * 2, def.h * 2);
+    ctx.putImageData(pen(ctx.getImageData(0, 0, w * 2, h * 2), w * 2, h * 2, INK[style]), 0, 0);
+    return;
+  }
+  ctx.clearRect(0, 0, w, h);
+  ctx.drawImage(img, f * def.w, 0, def.w, def.h, Math.round(box.x - def.ax - shift), box.ground - def.ay, def.w, def.h);
+  if (style === 'kleur') return;
+  if (style === 'silhouet') {
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.fillStyle = `rgb(${(hit ? INK.hit : INK.silhouet).join(' ')})`;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+    return;
+  }
+  const now = edges(ctx.getImageData(0, 0, w, h), w, h, INK[style], style === 'blauwdruk' ? 0.1 : style === 'blauwdruk-wit' ? 0.06 : 0);
+  if (style !== 'blauwdruk-wit' || !prev) { ctx.putImageData(now, 0, 0); return; }
+  // werktekening: het vorige beeld staat er dun achter, zoals bij een bewegingsstudie
+  ctx.clearRect(0, 0, w, h);
+  ctx.drawImage(prev.img, prev.f * prev.def.w, 0, prev.def.w, prev.def.h, Math.round(box.x - prev.def.ax - prev.shift), box.ground - prev.def.ay, prev.def.w, prev.def.h);
+  const ghost = edges(ctx.getImageData(0, 0, w, h), w, h, [143, 180, 255], 0);
+  const top = document.createElement('canvas'); top.width = w; top.height = h;
+  top.getContext('2d').putImageData(now, 0, 0);
+  ctx.putImageData(ghost, 0, 0);
+  ctx.globalCompositeOperation = 'destination-in';            // de schim blijft dun: 34% dekking
+  ctx.fillStyle = 'rgb(0 0 0 / .34)'; ctx.fillRect(0, 0, w, h);
+  ctx.globalCompositeOperation = 'destination-out';           // en wijkt waar de huidige figuur staat
+  ctx.drawImage(top, 0, 0);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.drawImage(top, 0, 0);
+}
+// Werktekening over een beeld: raster met maatverdeling, grondlijn, middellijn van de stand en, op een raakbeeld,
+// de hoogte en het punt van de treffer. Alle maten komen uit de spritegegevens (manifest), niets is geschat.
+const NAME = { jab: 'Jab', teep: 'Teep', middlekick: 'Middle kick', highkick: 'High kick', uppercut: 'Uppercut' };
+function drawingOverlay(box, def, shift, hit, id, track, at) {
+  const { w, h, x, ground } = box, m = 7;
+  let ticks = '';
+  for (let t = x % 50; t < w; t += 50) ticks += `M${t} ${h - m}v-6M${t} ${m}v6`;
+  for (let t = ground % 50; t < h; t += 50) ticks += `M${m} ${t}h6M${w - m} ${t}h-6`;
+  let strike = '';
+  if (hit && (at || def.hit)) {
+    // het raakpunt: het gemeten punt uit TRACK, anders dat uit het manifest
+    const hx = x - shift + (at ? at[0] - def.ax : def.hit[0]), hy = ground + (at ? at[1] - def.ay : def.hit[1]);
+    strike = `<g class="dw-hit"><path d="M${m} ${hy}H${w - m}" stroke-dasharray="6 5"/><circle cx="${hx}" cy="${hy}" r="9"/><path d="M${hx - 15} ${hy}h30M${hx} ${hy - 15}v30"/></g>`;
+  }
+  const span = track ? track.slice(1).reduce((sum, q, k) => sum + Math.hypot(q[0] - track[k][0], q[1] - track[k][1]), 0) : 0;
+  if (span >= 40) {       // een korter stuk is kleiner dan de pijlpunt
+    // vloeiende lijn (Catmull-Rom) door de gemeten punten, met een pijlpunt in de richting van het laatste stuk
+    const p = track.map(([px, py]) => [x - def.ax - shift + px, ground - def.ay + py]);
+    let dd = `M${p[0][0]} ${p[0][1]}`;
+    for (let k = 0; k < p.length - 1; k++) {
+      const a = p[Math.max(k - 1, 0)], b = p[k], c = p[k + 1], e = p[Math.min(k + 2, p.length - 1)];
+      dd += `C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)} ${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)} ${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0]} ${c[1]}`;
+    }
+    const end = p[p.length - 1], from = p[p.length - 2], ang = Math.atan2(end[1] - from[1], end[0] - from[0]) * 180 / Math.PI;
+    strike += `<g class="dw-arc"><path d="${dd}" stroke-dasharray="7 5"/><circle cx="${p[0][0]}" cy="${p[0][1]}" r="4"/>${p.slice(1, -1).map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="2.2"/>`).join('')}<path class="dw-head" transform="translate(${end[0]} ${end[1]}) rotate(${ang.toFixed(1)})" d="M-13 -6L0 0L-13 6"/></g>`;
+  }
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'dw'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+  svg.innerHTML = `<defs>
+    <pattern id="${id}a" width="10" height="10" patternUnits="userSpaceOnUse" x="${x % 10}" y="${ground % 10}"><path d="M10 0H0V10" class="dw-fine"/></pattern>
+    <pattern id="${id}b" width="50" height="50" patternUnits="userSpaceOnUse" x="${x % 50}" y="${ground % 50}"><path d="M50 0H0V50" class="dw-coarse"/></pattern></defs>
+    <rect width="${w}" height="${h}" fill="url(#${id}a)"/><rect width="${w}" height="${h}" fill="url(#${id}b)"/>
+    <rect class="dw-frame" x="${m}" y="${m}" width="${w - 2 * m}" height="${h - 2 * m}"/>
+    <path class="dw-tick" d="${ticks}"/>
+    <path class="dw-ground" d="M${m} ${ground}H${w - m}"/>
+    <path class="dw-axis" d="M${x} ${m}V${h - m}" stroke-dasharray="16 4 3 4"/>${strike}`;
+  return svg;
+}
+async function buildStrip(root, sprites) {
+  const list = $('[data-frames]', root), anims = sprites.manifest.animations;
+  const sel = { tech: 0, style: 'kleur' };
+  const sheets = {};
+  const sheet = name => sheets[name] || (sheets[name] = new Promise((ok, no) => {
+    const im = new Image(); im.onload = () => ok(im); im.onerror = no;
+    im.src = new URL(anims[name].src, new URL('../../shared/anime/sprites/', import.meta.url)).href;
+  }));
+  const shiftOf = name => (sprites.align && sprites.align[name]) || 0;   // van anker naar het midden van de stand
+  const picks = { tech: STRIPS.map(([label], i) => [String(i), label]), style: STYLES };
+  for (const [group, items] of Object.entries(picks)) {
+    const box = $(`[data-pick="${group}"]`, root);
+    items.forEach(([key, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = label; b.dataset.key = key;
+      b.addEventListener('click', () => { sel[group] = group === 'tech' ? Number(key) : key; render(); });
+      box.append(b);
+    });
+  }
+  let token = 0;
+  async function render() {
+    const mine = ++token, [label, frames] = STRIPS[sel.tech];
+    for (const group of Object.keys(picks)) $$(`[data-pick="${group}"] .chip`, root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === String(sel[group]))));
+    const names = [...new Set(frames.map(f => f[0]))];
+    const imgs = Object.fromEntries(await Promise.all(names.map(async n => [n, await sheet(n)])));
+    if (mine !== token) return;
+    // één kader voor de hele strook: ruimte links en rechts van het midden van de stand, en de hoogste figuur
+    const left = Math.max(...names.map(n => anims[n].ax + shiftOf(n))), right = Math.max(...names.map(n => anims[n].w - anims[n].ax - shiftOf(n)));
+    const up = Math.max(...names.map(n => anims[n].ay)), down = Math.max(...names.map(n => anims[n].h - anims[n].ay));
+    // de werktekening krijgt onder de grondlijn een strook voor het titelblok
+    const box = { w: Math.ceil(left + right), h: up + down + (DRAWING.has(sel.style) ? 44 : 0), x: Math.ceil(left), ground: up };
+    root.dataset.style = sel.style;
+    list.textContent = '';
+    list.dataset.count = frames.length;
+    frames.forEach(([name, f], i) => {
+      const def = anims[name], hit = f === def.impact;
+      const li = document.createElement('li'), fig = document.createElement('div'), canvas = document.createElement('canvas'), n = document.createElement('span');
+      li.className = 'frame' + (hit ? ' is-hit' : '');
+      fig.className = 'frame-box'; n.className = 'frame-n'; n.textContent = i + 1; n.setAttribute('aria-hidden', 'true');
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', `${label}: beeld ${i + 1} van ${frames.length}`);
+      canvas.style.aspectRatio = `${box.w} / ${box.h}`;
+      const before = i > 0 ? frames[i - 1] : null;
+      paintFrame(canvas, imgs[name], def, f, sel.style, hit, box, shiftOf(name), before && { img: imgs[before[0]], def: anims[before[0]], f: before[1], shift: shiftOf(before[0]) });
+      fig.append(canvas, n);
+      if (DRAWING.has(sel.style)) {
+        const tb = document.createElement('p');
+        tb.className = 'dw-title'; tb.setAttribute('aria-hidden', 'true');
+        [['OB Gym', 'dw-org'], [NAME[name] || name, ''], [`Blad ${i + 1}/${frames.length}`, '']].forEach(([t, c]) => { const s = document.createElement('span'); s.textContent = t; if (c) s.className = c; tb.append(s); });
+        const track = sel.style === 'blauwdruk-pen' && f > 0 && f <= def.impact && TRACK[name] ? TRACK[name].slice(0, f + 1) : null;
+        fig.append(drawingOverlay(box, def, shiftOf(name), hit, `dw${i}`, track, TRACK[name] && TRACK[name][def.impact]), tb);
+      }
+      li.append(fig); list.append(li);
+    });
+    rebuild();
+  }
+  root.hidden = false;
+  await render();
+}
+
 async function startOmar() {
   let sprites;
   try { sprites = await loadSprites(new URL('../../shared/anime/sprites/', import.meta.url)); }
@@ -422,20 +600,13 @@ async function startOmar() {
 
   actor = new Actor($('[data-actor]'), sprites, { scale: 'fit', anchor: { x: 0.36, y: 0.9 } });
   fx = new Effects(stageIn, { actor, palette: PALETTE, shakeTarget: stageIn, maxDpr: 1.5 });
-  director = new Director(actor, { combos: COMBOS, idle: 'idle', gestures: ['welcome'], idleMs: [1300, 2400], gestureEvery: 2, startDelayMs: 1500 });
+  director = new Director(actor, { combos: COMBOS, order: 'shuffle', idle: 'idle', gestures: ['welcome'], idleMs: [600, 1300], gestureEvery: 4, startDelayMs: 1500 });
   if (reduce) actor.pose('idle', 0);
   stage.classList.add('ready');
   placeTarget();
   actor.on('resize', placeTarget);
 
-  let combo = null, at = -1, hitT = 0;
-  director.on('combo', c => { combo = c.steps.map(s => (typeof s === 'string' ? s : s.anim)).filter(Boolean); at = -1; setNow(combo); });
-  director.on('gesture', () => { combo = null; setNow(['welcome'], 0); });
-  director.on('comboend', () => { combo = null; });
-  actor.on('start', e => {
-    if (e.kind === 'strike' && combo) { at++; setNow(combo, at); }
-    else if (e.idle && !combo) setNow(['idle']);
-  });
+  let hitT = 0;
   actor.on('impact', e => {
     beamPulse(e.anim === 'highkick' ? 1 : state.calm ? 0.35 : 0.65);
     if (state.calm || reduce) return;
@@ -446,31 +617,22 @@ async function startOmar() {
 
   startAmbient();
   applyCalm();
-  if (state.paused) applyPause(); else director.start();
+  if (!reduce) director.start();
 
   // achtergrond: diepte bij scrollen en bewegen
   fx.parallax({ layers: $$('.hero-bg [data-depth]').map(el => ({ el, depth: parseFloat(el.dataset.depth) })), strength: 26, scroll: 0.1 });
 
-  // kleine rollen en de blauwdruk worden pas opgebouwd als ze bijna in beeld zijn
+  // kleine rollen worden pas opgebouwd als ze bijna in beeld zijn
   const lazy = (el, fn) => {
     if (!('IntersectionObserver' in window)) { fn(); return; }
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: '60% 0px' });
     io.observe(el);
   };
   $$('[data-mini]').forEach(fig => lazy(fig, () => mini(fig, sprites)));
+  const strip = $('[data-strip]');
+  if (strip) lazy(strip.closest('section'), () =>   // het blok zelf is nog verborgen en zou nooit in beeld komen
+    buildStrip(strip, sprites).catch(err => console.warn('[cinematic] beeld voor beeld niet geladen', err)));
 
-  // de blauwdruk: het gedeelde onderdeel, in het donker gezet
-  const mount = $('[data-blueprint]');
-  if (mount) lazy(mount, async () => {
-    try {
-      const { FightBlueprint, TECHNIQUE_ORDER } = await import('../../shared/anime/blueprint.js');
-      const holder = document.createElement('div');
-      mount.append(holder);
-      const bp = new FightBlueprint(holder, { sprites, technique: 'jab', techniques: TECHNIQUE_ORDER, modes: ['anime', 'photo'], headingLevel: 3, effects: { preset: FX_BLUEPRINT, intensity: 0.8 } });
-      bp.on('step', d => { if (d.mode === 'anime' && bp.status === 'playing') beamPulse(0.55, true); });
-      window.obCinematic.blueprint = bp;
-    } catch (err) { console.warn('[cinematic] blauwdruk niet geladen', err); }
-  });
   window.obCinematic.actor = actor; window.obCinematic.director = director; window.obCinematic.effects = fx;
 }
 window.obCinematic = { state, beamPulse };   // voor de console en voor tests

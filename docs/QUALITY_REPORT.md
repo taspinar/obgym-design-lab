@@ -239,3 +239,50 @@ Lighthouse gemeten.
 - Minimalistisch: bij trappen stapt Omar ongeveer 80 pixels opzij (zo zijn de bladen
   getekend); op mobiel valt bij de hoge trap een stukje rug buiten beeld.
 - Zie `docs/DESIGN_CONCEPTS_ROUND3.md` voor de fouten in de tekeningen zelf.
+
+## Ontwerp 14, versie 2 (25 december 2026)
+
+Ontwerp 14 is aangepast aan de teksten en lettertypen van de officiële website; zie
+`docs/DESIGN_CONCEPTS_ROUND3.md` voor de lijst.
+
+- Playwright, lokaal in Chromium: 221 geslaagd, 0 mislukt.
+- Bekeken op 1440, 1280, 900 en 390 px breed: eerste scherm en acht secties; geen
+  horizontaal scrollen, geen fouten in de console.
+- De animatie 45 seconden gevolgd: combinaties van drie tot zeven technieken wisselen
+  elkaar af, met het welkomstgebaar ertussen.
+- Lighthouse is op deze versie niet opnieuw gemeten.
+- De knoppen Pauze en Rustiger zijn op verzoek verwijderd. De animatie stopt nog wel
+  bij de systeeminstelling voor minder beweging, maar een bezoeker kan haar op de
+  pagina zelf niet meer stilzetten (WCAG 2.2.2).
+
+### Aanvulling: langere combinaties en "Beeld voor beeld"
+
+- Playwright, lokaal in Chromium: 222 geslaagd, 0 mislukt (één test erbij voor de nieuwe sectie).
+- Combinaties 40 seconden gevolgd: acht combinaties, waaronder reeksen van acht, negen en
+  tien technieken; een reeks van acht duurt ongeveer vijf en een halve seconde.
+- "Beeld voor beeld" bekeken op 1440 en 390 px in alle vier de tekenstijlen; geen
+  horizontaal scrollen op 1280 px met elf menu-items.
+- De high kick-still bekeken op donker: de witte openingen tussen arm en romp zijn weg.
+
+### Aanvulling: combinaties in "Beeld voor beeld", blauwdruk wit, witte openingen
+
+- Playwright, lokaal in Chromium: 222 geslaagd, 0 mislukt.
+- "Beeld voor beeld" bekeken op 1440 en 390 px: de eerste combinatie in kleur, en op 1440 px
+  drie andere combinaties in lijn en blauwdruk wit.
+- Alle opnieuw gemaakte sprites bekeken op donker: de openingen tussen arm en romp zijn
+  doorzichtig, de logo's op het shirt zijn intact. In de uppercut (eerste en laatste beeld)
+  blijft een klein licht vlakje bij de kin staan; dat is geen zuiver wit en valt buiten de regel.
+
+### Aanvulling: blauwdruk wit als werktekening
+
+- Playwright, lokaal in Chromium: 222 geslaagd, 0 mislukt.
+- Bekeken op 1440 en 390 px, twee combinaties: geen horizontale overloop, geen consolefouten.
+  Het titelblok staat in een strook onder de grondlijn en valt niet over de voeten.
+
+### Aanvulling: blauwdruk pen
+
+- Playwright, lokaal in Chromium: 222 geslaagd, 0 mislukt.
+- Bekeken op 1440 en 390 px, twee combinaties: geen horizontale overloop, geen consolefouten.
+- Bekend: het raakpunt van de uppercut in `manifest.json` ligt boven het hoofd in plaats van op
+  de vuist. De werktekeningen van ontwerp 14 gebruiken daarom het gemeten punt uit `TRACK`;
+  het manifest zelf, dat ook de effecten van 15 en 16 voedt, is niet aangepast.

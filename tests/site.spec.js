@@ -5,6 +5,7 @@ import { test, expect } from '@playwright/test';
 const ROUND1 = ['concept-01', 'concept-02', 'concept-03', 'concept-04', 'concept-05', 'concept-06'];
 const ROUND2 = ['art-of-movement', 'fight-blueprint', 'evolution-of-a-fighter', 'rhythm-of-the-fight', 'one-corner-one-family', 'beyond-impact', 'art-of-fighting'];
 const ROUND3 = ['cinematic-anime', 'manga', 'minimal-anime'];
+const BLUEPRINT = ['manga', 'minimal-anime']; // ontwerp 14 heeft de blauwdruk op verzoek niet meer
 const CONCEPTS = [...ROUND1, ...ROUND2, ...ROUND3];
 const IDS = ['top', 'over', 'omar', 'aanbod', 'jeugd', 'volwassenen', 'personal-training', 'rooster', 'tarieven', 'ervaringen', 'proefles', 'contact'];
 const FACTS = ['Omar Bouaali', 'Train Hard. Fight Easy.', '18:00', '19:00', '20:30', '11:00', '12:00', '13:30', '€35', '€45', '€100', 'Achterom 1', '2631 KE', 'Jeugdfonds', 'Kamali Abali', 'Taoufik El Bojaddaini', 'Joesefien S.', 'Sander Blom', 'Boaz', 'Ahmet Taspinar'];
@@ -96,7 +97,7 @@ for (const c of CONCEPTS) {
       await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
       await expect(page.locator('h1')).toHaveCount(1);
-      for (const id of [...IDS, ...(ROUND1.includes(c) ? [] : ['filosofie', 'sponsoren']), ...(ROUND3.includes(c) ? ['blauwdruk'] : [])]) await expect(page.locator(`#${id}`), `#${id}`).toHaveCount(1);
+      for (const id of [...IDS, ...(ROUND1.includes(c) ? [] : ['filosofie', 'sponsoren']), ...(BLUEPRINT.includes(c) ? ['blauwdruk'] : [])]) await expect(page.locator(`#${id}`), `#${id}`).toHaveCount(1);
       await expect(page.locator('footer')).not.toHaveCount(0);
       const text = (await page.locator('body').innerText()).replace(/\s+/g, ' ').toLowerCase();
       for (const f of FACTS) expect(text, `feit ontbreekt: ${f}`).toContain(f.toLowerCase());
@@ -202,6 +203,34 @@ for (const c of CONCEPTS) {
 }
 
 test.describe('anime: testomgeving en losse intro', () => {
+  test('ontwerp 14: beeld voor beeld toont een combinatie in losse beelden en wisselt van combinatie en stijl', async ({ page }) => {
+    const problems = watch(page);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('concepts/cinematic-anime/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    await page.locator('#techniek').scrollIntoViewIfNeeded();
+    const frames = page.locator('#techniek .frames > li');
+    await expect(frames).toHaveCount(8);
+    await expect(page.locator('#techniek figcaption')).toHaveCount(0);
+    const painted = () => page.locator('#techniek canvas').first().evaluate(c => c.toDataURL().length);
+    const before = await painted();
+    await page.getByRole('button', { name: 'Uppercut', exact: true }).click();
+    await page.getByRole('button', { name: 'Blauwdruk wit', exact: true }).click();
+    await expect(page.locator('#techniek .strip')).toHaveAttribute('data-style', 'blauwdruk-wit');
+    await expect(frames).toHaveCount(6);
+    await expect(page.locator('#techniek .is-hit')).toHaveCount(1);
+    await expect(page.locator('#techniek svg.dw')).toHaveCount(6);
+    await expect(page.locator('#techniek .dw-title').last()).toHaveText(/Uppercut\s*Blad 6\/6/i);
+    await expect(page.locator('#techniek .dw-hit')).toHaveCount(1);
+    await expect(page.locator('#techniek .dw-arc')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Blauwdruk pen', exact: true }).click();
+    await expect(page.locator('#techniek .strip')).toHaveAttribute('data-style', 'blauwdruk-pen');
+    await expect(page.locator('#techniek svg.dw')).toHaveCount(6);
+    await expect(page.locator('#techniek .dw-arc')).toHaveCount(3);
+    expect(await painted()).not.toBe(before);
+    expect(problems).toEqual([]);
+  });
+
   for (const [name, path, heading] of [['testomgeving', 'anime-lab/', 'Anime Lab'], ['losse Manga-intro', 'concepts/manga/intro/', null]]) {
     test(`${name} laadt zonder fouten, noindex, alleen eigen bronnen`, async ({ page, baseURL }) => {
       const errors = []; const foreign = [];

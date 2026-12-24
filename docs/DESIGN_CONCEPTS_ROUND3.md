@@ -5,7 +5,7 @@ repository en gallery als de eerste dertien, als vierde groep.
 
 | Nr. | Naam | Map | In één zin |
 |---|---|---|---|
-| 14 | Cinematic Anime | `site/concepts/cinematic-anime/` | Een filmtitel die een website wordt: donker, belicht, met een lichtbaan door alle scènes. |
+| 14 | Cinematic Anime | `site/concepts/cinematic-anime/` | Donker en belicht: Omar speelt combinaties, een lichtbaan loopt door de hele pagina. |
 | 15 | Manga | `site/concepts/manga/` | Je eerste les als hoofdstuk van een manga, met een intro van zes seconden. |
 | 16 | Minimalistisch Anime | `site/concepts/minimal-anime/` | Eén lijn brengt je van de eerste kennismaking naar je eerste les. |
 
@@ -30,12 +30,28 @@ De opdrachtgever noemde elementen uit zes bestaande ontwerpen. Per variant is be
 
 | Bron | Wat ermee gedaan is |
 |---|---|
-| 01 De Ronde | **Hergebruikt:** de lettertypen (Barlow Condensed, Manrope, JetBrains Mono), de smalle kapitalen in koppen, de staalwitte knop, het donkerblauw `#071322`, de prijsregels met grote cijfers. **Aangepast:** het tijdcode-label werd het scènebordje. |
+| 01 De Ronde | **Hergebruikt:** de smalle kapitalen in koppen, de staalwitte knop, het donkerblauw `#071322`, de prijsregels met grote cijfers. **Aangepast:** het tijdcode-label werd een genummerd label per onderdeel. **Vervangen (versie 2):** de lettertypen zijn nu die van de officiële website (Oswald, Inter). |
 | 07 The Art of Movement | **Aangepast:** de lijn die met scrollen wordt getekend werd een lichtbaan. Nieuw: hij steekt bij elke overgang naar de andere kant over, heeft een genummerd punt per scène en krijgt een rode puls bij elke treffer van Omar. **Gecombineerd** met de kantlijn en rondenummers van 13. |
-| 08 The Fight Blueprint | **Hergebruikt** via het gedeelde onderdeel, in het donker, met de drie foto-aantekeningen letterlijk. **Uitgebreid** met vijf geanimeerde technieken. |
-| 09 The Evolution of a Fighter | **Aangepast:** de voortgangsbalk werd een filmtijdlijn met een streepje per scène. Niet gebruikt: de kleur per fase. |
+| 08 The Fight Blueprint | **Aangepast (versie 2):** de geanimeerde blauwdruk is vervangen door "Beeld voor beeld": een combinatie in losse beelden naast elkaar, zoals een pagina uit een techniekboek, zonder tekst. Het geanimeerde onderdeel blijft beschikbaar in 15, 16 en de testomgeving. |
+| 09 The Evolution of a Fighter | **Aangepast:** de voortgangsbalk met een streepje per onderdeel. Niet gebruikt: de kleur per fase. |
 | 11 One Corner. One Family. | **Aangepast, één keer gebruikt:** vier ringtouwen boven de proefles, die uiteenwijken bij het scrollen. Elders niet: meer touwen zouden concurreren met de lichtbaan. |
-| 13 The Art of Fighting | **Hergebruikt:** de grond `#0b1320`, de kleine labels, genummerde onderdelen, de balk die aankondigt wat volgt, bijschriften die een beeld uitleggen. Niet gebruikt: de schreefletter en het beige accent (rood is hier het accent). |
+| 13 The Art of Fighting | **Hergebruikt:** de grond `#0b1320`, de kleine labels, genummerde onderdelen, de balk tussen twee onderdelen (sinds versie 2 zonder tekst). Niet gebruikt: bijschriften bij beelden (in versie 2 verwijderd), de schreefletter en het beige accent (rood is hier het accent). |
+
+#### Versie 2 van ontwerp 14 (na vergelijking met de officiële website)
+
+Op verzoek van de opdrachtgever aangepast aan de teksten en lettertypen van de officiële website:
+
+- **Hero:** "OB GYM" is het grootste woord, de slogan staat er kleiner onder. Onder de animatie staan geen teksten of knoppen meer (dus ook geen Pauze en Rustiger; wie minder beweging wil, krijgt die via de systeeminstelling).
+- **Combinaties:** veertien in plaats van vier, in willekeurige volgorde, van twee tot tien technieken, met 0,6 tot 1,3 seconde rust ertussen. Tempo per techniek: jab 1,6×, teep 1,3×, middle kick 1,2×, high kick 0,92×; een jab direct na een jab gaat nog 15% sneller. Alleen jab, teep, middle kick en high kick; de uppercut is van opzij getekend.
+- **Filmtaal weg:** geen "Scène", "Take", "Shot", "Still", "Aftiteling", "Einde scène … Volgende …" en geen bijschriften bij beelden. De nummers per onderdeel en de voortgangsbalk zijn gebleven.
+- **Fight Blueprint vervangen door "Beeld voor beeld"** (`#techniek`): vijf combinaties, elk opgebouwd uit zes of acht geselecteerde beelden uit meerdere spritesheets (`STRIPS` in `script.js`); beelden die bijna gelijk zijn aan hun buur zijn weggelaten. Zes tekenstijlen, in de browser uit dezelfde sprites berekend: kleur, lijn (alleen contouren), silhouet, blauwdruk (lichtblauwe contouren op ruitjespapier) en blauwdruk wit (witte contouren als werktekening: raster met fijne en grove lijnen en maatstreepjes, kader, grondlijn, middellijn van de stand, op een raakbeeld de hoogte en het punt van de treffer, het vorige beeld als dunne schim en een titelblok met techniek en bladnummer; alle lijnen komen uit de spritegegevens, er staan geen maten of hoeken bij) en blauwdruk pen (dezelfde werktekening zonder schim, met dunne contouren op dubbele resolutie, arcering in de donkere vlakken en een gestippelde boog die de baan van vuist of voet tot aan de treffer laat zien; de punten van die baan zijn met de hand gemeten in de tekeningen, `TRACK` in `script.js`, de boog ertussen is een benadering). Een raakbeeld heeft een rood kader. Er staat geen uitleg bij de beelden, dus hier hoeft Omar geen tekst te controleren.
+- **Berichtformulier bij de proefles verwijderd** (een proefles loopt alleen via WhatsApp).
+- **Witte openingen tussen arm en romp** zijn weggehaald in de high kick-still, de high kick, de teep, de uppercut, het welkomstgebaar en twee aanzichten van de turnaround. `tools/sprites/normalize.py` herkent ze nu aan de donkere, niet-blauwe contourlijn eromheen; het logo op het shirt blijft staan. Dit raakt de gedeelde sprites, dus ook 15, 16 en de testomgeving.
+- **Lettertypen:** Oswald en Inter. Kleuren, knoppen, hoofdletters, vormen, gloed en effecten zijn ongewijzigd.
+- **Logo:** het nieuwe ronde logo (`site/assets/img/obgym-logo-2026.png`). De andere vijftien ontwerpen gebruiken nog het oude.
+- **Foto's:** beide foto's van Omar naast elkaar.
+- **Teksten van de site overgenomen:** "5 t/m 14", "Jeugd Abonnement", "Maandabonnement", "Online lid worden", "Proefles voor je kind?", "Lukt €35 per maand thuis niet?", de welkomstzin bij het aanbod, drie veelgestelde vragen, drie redenen om sponsor te worden, en Personal training en Sponsoren in het menu.
+- **Bewust niet overgenomen:** "maandelijks opzegbaar" (ook niet in het antwoord op "Is er inschrijfgeld?"), zolang de opzegtermijn op de site en in de algemene voorwaarden niet gelijk zijn.
 
 ### 15 Manga
 
