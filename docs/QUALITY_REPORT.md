@@ -174,3 +174,68 @@ Gecontroleerd op 24 december 2026 tegen https://taspinar.github.io/obgym-design-
 - De zes versies van ronde 1 zijn ongewijzigd op twee punten na: de gedeelde
   Design Lab-strook telt nu dertien versies en verspringt niet meer bij het laden.
 - Lighthouse is alleen lokaal gedraaid, niet tegen de live URL.
+
+# Ronde 3: drie animeversies
+
+Gecontroleerd op de branch `anime-design-expansion`, lokaal (`tools/serve.mjs`).
+De GitHub-workflow draait alleen op `main`, dus niet op deze branch.
+
+## Playwright
+
+`npm test`: **221 geslaagd, 0 mislukt** (Chromium). Dat zijn de 179 bestaande tests,
+13 per nieuw ontwerp (39), en 3 nieuwe: de testomgeving, de losse intro en het
+overslaan van de intro met Escape. De nieuwe ontwerpen moeten daarbij ook de
+onderdelen `#filosofie`, `#sponsoren` en `#blauwdruk` hebben.
+
+## Lighthouse (mobiel, lokaal)
+
+Gemeten door de bouwer van elk ontwerp, kort voor de laatste kleine aanpassingen;
+niet opnieuw gemeten op de eindstand.
+
+| Pagina | Prestaties | Toegankelijkheid | Best practices | CLS |
+|---|---|---|---|---|
+| 14 Cinematic Anime | 98–99 | 100 | 100 | 0 |
+| 15 Manga | 100 | 100 | 100 | 0 |
+| 16 Minimalistisch Anime | 100 | 100 | 100 | 0 |
+
+De gallery, de vergelijkingspagina en de testomgeving zijn in deze ronde niet met
+Lighthouse gemeten.
+
+## Visuele controle
+
+- Sprites: alle 56 frames na normalisatie bekeken op donker en licht, plus een beeld
+  met alle frames over elkaar om de voetpositie te controleren.
+- Elk ontwerp: eerste scherm op 1440 en 390 breed en meerdere scrollposities, door
+  de bouwer (drie of vier rondes van kijken en herstellen, ook op 768) en daarna
+  steekproefsgewijs nog eens los daarvan.
+- Reeksen van 12 tot 14 beelden met 100 ms ertussen tijdens een combinatie: het
+  ankerpunt blijft op zijn plaats.
+- Manga-intro: beelden op zeven momenten, desktop en mobiel. Alle vijf fasen zijn
+  aanwezig; de bewegende beelden zitten binnen de letters.
+- Fight Blueprint: alle 15 stappen op 1440 en 390 bekeken op plaatsing van de
+  markeringen; een script controleert dat lijnen aan markering en uitleg vastzitten.
+
+## Gedrag
+
+- `prefers-reduced-motion`: Omar staat stil, geen automatische combinaties, geen
+  schudden, flitsen of deeltjes, geen intro; één knop speelt op verzoek een techniek.
+- Zonder JavaScript: stilstaand beeld van Omar en alle inhoud.
+- Intro: één keer per browsersessie, over te slaan met knop, Escape, klik of scrollen,
+  opnieuw af te spelen; speelt niet in de vergelijkingspagina.
+
+## Bekende beperkingen, ronde 3
+
+- Alleen Chromium, zonder beeld (headless). Niet getest: Safari, Firefox, echte
+  telefoons, schermlezer. De condensed letters van het intro-logo gebruiken een
+  canvasfunctie die buiten Chromium anders kan uitvallen.
+- Vloeiendheid is alleen op een desktop gemeten (ongeveer 16,7 ms per beeld), niet
+  op een telefoon.
+- Alle zeven spritebladen (samen ongeveer 2,3 MB) worden in één keer geladen. Op een
+  trage verbinding slaat de Manga-intro zichzelf daardoor bij het eerste bezoek
+  meestal over.
+- Cinematic: de jab reikt niet tot het doelwit waar de lichtbaan begint; met "Pauze"
+  blijven de deeltjes zweven.
+- Manga: de zwart-witbewerking maakt dunne lijnen van de kleine sprites rafelig.
+- Minimalistisch: bij trappen stapt Omar ongeveer 80 pixels opzij (zo zijn de bladen
+  getekend); op mobiel valt bij de hoge trap een stukje rug buiten beeld.
+- Zie `docs/DESIGN_CONCEPTS_ROUND3.md` voor de fouten in de tekeningen zelf.

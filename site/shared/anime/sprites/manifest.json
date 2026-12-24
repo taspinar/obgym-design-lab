@@ -1,0 +1,164 @@
+{
+ "note": "Gegenereerd door tools/sprites/normalize.py. Niet met de hand bewerken.",
+ "animations": {
+  "idle": {
+   "src": "idle.webp",
+   "frames": 8,
+   "w": 167,
+   "h": 312,
+   "ax": 80,
+   "ay": 306,
+   "kind": "idle",
+   "frameMs": 170,
+   "loop": true
+  },
+  "welcome": {
+   "src": "welcome.webp",
+   "frames": 8,
+   "w": 158,
+   "h": 347,
+   "ax": 92,
+   "ay": 341,
+   "kind": "gesture",
+   "frameMs": 170,
+   "loop": false
+  },
+  "jab": {
+   "src": "jab.webp",
+   "frames": 8,
+   "w": 222,
+   "h": 313,
+   "ax": 85,
+   "ay": 307,
+   "kind": "strike",
+   "frameMs": 100,
+   "loop": false,
+   "impact": 2,
+   "hold": [
+    2,
+    3,
+    4
+   ],
+   "dir": 0,
+   "reach": "hand",
+   "hit": [
+    121.8,
+    -246.3
+   ]
+  },
+  "uppercut": {
+   "src": "uppercut.webp",
+   "frames": 8,
+   "w": 188,
+   "h": 312,
+   "ax": 84,
+   "ay": 306,
+   "kind": "strike",
+   "frameMs": 100,
+   "loop": false,
+   "impact": 4,
+   "dir": -70,
+   "reach": "hand",
+   "view": "side",
+   "hit": [
+    37.1,
+    -291.0
+   ]
+  },
+  "teep": {
+   "src": "teep.webp",
+   "frames": 8,
+   "w": 230,
+   "h": 313,
+   "ax": 57,
+   "ay": 307,
+   "kind": "strike",
+   "frameMs": 100,
+   "loop": false,
+   "impact": 2,
+   "hold": [
+    2,
+    3
+   ],
+   "dir": 0,
+   "reach": "foot",
+   "hit": [
+    149.0,
+    -218.6
+   ]
+  },
+  "middlekick": {
+   "src": "middlekick.webp",
+   "frames": 8,
+   "w": 259,
+   "h": 312,
+   "ax": 91,
+   "ay": 306,
+   "kind": "strike",
+   "frameMs": 100,
+   "loop": false,
+   "impact": 4,
+   "dir": 0,
+   "reach": "foot",
+   "hit": [
+    154.5,
+    -210.7
+   ]
+  },
+  "highkick": {
+   "src": "highkick.webp",
+   "frames": 8,
+   "w": 302,
+   "h": 312,
+   "ax": 90,
+   "ay": 306,
+   "kind": "strike",
+   "frameMs": 100,
+   "loop": false,
+   "impact": 4,
+   "dir": -25,
+   "reach": "foot",
+   "hit": [
+    199.0,
+    -286.8
+   ]
+  }
+ },
+ "stills": {
+  "face": {
+   "src": "face.webp",
+   "w": 685,
+   "h": 900
+  },
+  "fullbody": {
+   "src": "fullbody.webp",
+   "w": 322,
+   "h": 900
+  },
+  "highkick-still": {
+   "src": "highkick-still.webp",
+   "w": 630,
+   "h": 658
+  },
+  "turn-front": {
+   "src": "turn-front.webp",
+   "w": 240,
+   "h": 633
+  },
+  "turn-threequarter": {
+   "src": "turn-threequarter.webp",
+   "w": 206,
+   "h": 637
+  },
+  "turn-side": {
+   "src": "turn-side.webp",
+   "w": 117,
+   "h": 632
+  },
+  "turn-back": {
+   "src": "turn-back.webp",
+   "w": 232,
+   "h": 628
+  }
+ }
+}

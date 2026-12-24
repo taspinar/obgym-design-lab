@@ -16,6 +16,9 @@
     ['one-corner-one-family', 'One Corner. One Family.'],
     ['beyond-impact', 'Beyond Impact'],
     ['art-of-fighting', 'The Art of Fighting'],
+    ['cinematic-anime', 'Cinematic Anime'],
+    ['manga', 'Manga'],
+    ['minimal-anime', 'Minimalistisch Anime'],
   ];
   const DEMO = {
     whatsapp: ['WhatsApp', 'Op de echte website opent deze knop WhatsApp met een vooraf ingevuld bericht aan OB Gym. Omar plant daarna je gratis proefles in.'],

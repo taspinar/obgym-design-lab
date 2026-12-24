@@ -5,7 +5,7 @@ import { chromium } from '@playwright/test';
 const args = process.argv.slice(2);
 const BASE = args.find(a => !a.startsWith('--')) || 'http://localhost:4173/obgym-design-lab/';
 const only = (args.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
-const SLUGS = ['concept-01', 'concept-02', 'concept-03', 'concept-04', 'concept-05', 'concept-06', 'art-of-movement', 'fight-blueprint', 'evolution-of-a-fighter', 'rhythm-of-the-fight', 'one-corner-one-family', 'beyond-impact', 'art-of-fighting'];
+const SLUGS = ['concept-01', 'concept-02', 'concept-03', 'concept-04', 'concept-05', 'concept-06', 'art-of-movement', 'fight-blueprint', 'evolution-of-a-fighter', 'rhythm-of-the-fight', 'one-corner-one-family', 'beyond-impact', 'art-of-fighting', 'cinematic-anime', 'manga', 'minimal-anime'];
 const pages = [['gallery', ''], ['compare', 'compare/'], ...SLUGS.map(s => [s, `concepts/${s}/`])].filter(p => !only.length || only.includes(p[0]));
 const browser = await chromium.launch();
 

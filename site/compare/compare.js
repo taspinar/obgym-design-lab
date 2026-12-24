@@ -9,6 +9,8 @@
       ['evolution-of-a-fighter', 'The Evolution of a Fighter'], ['rhythm-of-the-fight', 'Rhythm of the Fight'],
       ['one-corner-one-family', 'One Corner. One Family.'], ['beyond-impact', 'Beyond Impact']]],
     ['Gecombineerde verkenning', [['art-of-fighting', 'The Art of Fighting']]],
+    ['Anime — geanimeerde verkenning', [
+      ['cinematic-anime', 'Cinematic Anime'], ['manga', 'Manga'], ['minimal-anime', 'Minimalistisch Anime']]],
   ];
   const NAMES = Object.fromEntries(GROUPS.flatMap(g => g[1]));
   const $ = id => document.getElementById(id);

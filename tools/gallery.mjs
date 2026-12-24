@@ -35,7 +35,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>OB Gym Design Lab — dertien experimentele ontwerprichtingen</title>
+<title>OB Gym Design Lab — zestien experimentele ontwerprichtingen</title>
 <meta name="description" content="Dertien experimentele websiteversies voor OB Gym, om samen een ontwerprichting te kiezen. Niet de officiële website.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="gallery/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -58,7 +58,7 @@ const html = `<!doctype html>
   <section class="intro">
     <p class="notice" role="note"><b>Experimenteel.</b> Dit zijn ontwerpstudies, niet de officiële website van OB Gym. Knoppen en formulieren zijn demonstraties: er wordt niets verstuurd.</p>
     <h1>Dertien manieren om OB Gym te laten zien.</h1>
-    <p class="lead">Geen dertien kleurvarianten van dezelfde sportschoolsite, maar dertien verschillende ideeën over wat OB Gym ís. Elke versie is een werkende website: je kunt erin scrollen, klikken en de onderdelen uitproberen.</p>
+    <p class="lead">Geen zestien kleurvarianten van dezelfde sportschoolsite, maar zestien verschillende ideeën over wat OB Gym ís. Elke versie is een werkende website: je kunt erin scrollen, klikken en de onderdelen uitproberen.</p>
     <p class="lead small">Alle versies gebruiken dezelfde teksten, hetzelfde rooster en dezelfde tarieven. Zo vergelijk je het ontwerp, niet de inhoud. De volgorde zegt niets over de kwaliteit.</p>
     <div class="groups-index">
 ${GROUPS.map(g => `      <div>
@@ -114,7 +114,8 @@ ${all.map(c => `          <tr><th scope="row"><a href="concepts/${c.slug}/">${c.
       </div>
       <div>
         <h3>Waar de ideeën vandaan komen</h3>
-        <p>De eerste zes richtingen zijn zelfstandig door Claude bedacht. De volgende zes zijn bedacht door Ahmet samen met ChatGPT, en The Art of Fighting combineert vier daarvan. Alle dertien zijn op dezelfde manier gebouwd en getest.</p>
+        <p>De eerste zes richtingen zijn zelfstandig door Claude bedacht. De volgende zes zijn bedacht door Ahmet samen met ChatGPT, en The Art of Fighting combineert vier daarvan. De laatste drie zijn de animeversies: daarin beweegt een getekende Omar, en ze bouwen voort op wat in de eerdere versies goed viel. Alle zestien zijn op dezelfde manier gebouwd en getest.</p>
+        <p>Voor de animeversies is er een <a href="anime-lab/">testomgeving</a> waarin je losse animaties, combinaties en effecten kunt uitproberen, en de <a href="concepts/manga/intro/">Manga-intro</a> is ook los af te spelen.</p>
       </div>
       <div>
         <h3>Wat dit niet is</h3>

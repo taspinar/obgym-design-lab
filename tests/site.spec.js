@@ -1,10 +1,11 @@
-// Kwaliteitscontrole voor de gallery, de vergelijkingspagina en alle dertien concepten.
+// Kwaliteitscontrole voor de gallery, de vergelijkingspagina en alle zestien concepten.
 // Lokaal: npm test — tegen GitHub Pages: BASE_URL=https://taspinar.github.io/obgym-design-lab/ npm test
 import { test, expect } from '@playwright/test';
 
 const ROUND1 = ['concept-01', 'concept-02', 'concept-03', 'concept-04', 'concept-05', 'concept-06'];
 const ROUND2 = ['art-of-movement', 'fight-blueprint', 'evolution-of-a-fighter', 'rhythm-of-the-fight', 'one-corner-one-family', 'beyond-impact', 'art-of-fighting'];
-const CONCEPTS = [...ROUND1, ...ROUND2];
+const ROUND3 = ['cinematic-anime', 'manga', 'minimal-anime'];
+const CONCEPTS = [...ROUND1, ...ROUND2, ...ROUND3];
 const IDS = ['top', 'over', 'omar', 'aanbod', 'jeugd', 'volwassenen', 'personal-training', 'rooster', 'tarieven', 'ervaringen', 'proefles', 'contact'];
 const FACTS = ['Omar Bouaali', 'Train Hard. Fight Easy.', '18:00', '19:00', '20:30', '11:00', '12:00', '13:30', '€35', '€45', '€100', 'Achterom 1', '2631 KE', 'Jeugdfonds', 'Kamali Abali', 'Taoufik El Bojaddaini', 'Joesefien S.', 'Sander Blom', 'Boaz', 'Ahmet Taspinar'];
 const VIEWPORTS = { mobiel: { width: 390, height: 844 }, klein: { width: 360, height: 740 }, tablet: { width: 768, height: 1024 }, desktop: { width: 1440, height: 900 } };
@@ -95,7 +96,7 @@ for (const c of CONCEPTS) {
       await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
       await expect(page.locator('h1')).toHaveCount(1);
-      for (const id of [...IDS, ...(ROUND2.includes(c) ? ['filosofie', 'sponsoren'] : [])]) await expect(page.locator(`#${id}`), `#${id}`).toHaveCount(1);
+      for (const id of [...IDS, ...(ROUND1.includes(c) ? [] : ['filosofie', 'sponsoren']), ...(ROUND3.includes(c) ? ['blauwdruk'] : [])]) await expect(page.locator(`#${id}`), `#${id}`).toHaveCount(1);
       await expect(page.locator('footer')).not.toHaveCount(0);
       const text = (await page.locator('body').innerText()).replace(/\s+/g, ' ').toLowerCase();
       for (const f of FACTS) expect(text, `feit ontbreekt: ${f}`).toContain(f.toLowerCase());
@@ -199,3 +200,31 @@ for (const c of CONCEPTS) {
     });
   });
 }
+
+test.describe('anime: testomgeving en losse intro', () => {
+  for (const [name, path, heading] of [['testomgeving', 'anime-lab/', 'Anime Lab'], ['losse Manga-intro', 'concepts/manga/intro/', null]]) {
+    test(`${name} laadt zonder fouten, noindex, alleen eigen bronnen`, async ({ page, baseURL }) => {
+      const errors = []; const foreign = [];
+      page.on('pageerror', (e) => errors.push(String(e)));
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+      page.on('request', (r) => { if (/^https?:/.test(r.url()) && !r.url().startsWith(new URL(baseURL).origin)) foreign.push(r.url()); });
+      const res = await page.goto(path);
+      expect(res.status()).toBe(200);
+      await page.waitForTimeout(1500);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+      await expect(page.locator('h1')).toHaveCount(1);
+      if (heading) await expect(page.locator('h1')).toContainText(heading);
+      expect(errors, errors.join('\n')).toEqual([]);
+      expect(foreign, foreign.join('\n')).toEqual([]);
+    });
+  }
+
+  test('Manga-intro: geforceerd afspelen is over te slaan met Escape', async ({ page }) => {
+    await page.goto('concepts/manga/?intro=1');
+    const skip = page.getByRole('button', { name: /sla intro over/i });
+    await expect(skip).toBeVisible({ timeout: 8000 });
+    await page.keyboard.press('Escape');
+    await expect(skip).toBeHidden({ timeout: 3000 });
+    await expect(page.locator('h1')).toBeVisible();
+  });
+});

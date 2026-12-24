@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OB Gym — Manga Cinematic Intro (experimenteel ontwerp)</title>
+<meta name="description" content="De intro van het Manga-ontwerp voor OB Gym, los af te spelen: bladzijden slaan om, Omar verschijnt in panelen en de beelden blijken in de letters OB GYM te zitten.">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../intro.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #0d0d0d; font: 400 1.0625rem/1.6 "Archivo", system-ui, sans-serif; }
+  main { min-height: calc(100vh - 36px); display: grid; place-items: center; padding: 32px 22px; background: radial-gradient(circle, #0d0d0d .8px, transparent 1.2px) 0 0 / 9px 9px, radial-gradient(circle, #0d0d0d .8px, transparent 1.2px) 4.5px 4.5px / 9px 9px; }
+  .card { width: min(100%, 620px); border: 4px solid #0d0d0d; background: #fff; padding: clamp(22px, 5vw, 44px); box-shadow: 10px 10px 0 #0d0d0d; }
+  .cap { display: inline-block; background: #0d0d0d; color: #fff; font: 600 .75rem/1 "JetBrains Mono", ui-monospace, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; padding: 7px 10px; margin: 0 0 18px; }
+  h1 { margin: 0; font-stretch: 62%; font-weight: 900; text-transform: uppercase; font-size: clamp(3.2rem, 13vw, 6rem); line-height: .86; }
+  h1 em { font-style: normal; color: #e60012; }
+  p { margin: 18px 0 0; max-width: 52ch; }
+  ol { margin: 14px 0 0; padding-left: 1.3em; font-size: .9375rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 26px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 22px; border: 4px solid #0d0d0d; background: #e60012; color: #fff; box-shadow: 5px 5px 0 #0d0d0d; font: 800 1rem/1.15 "Archivo", system-ui, sans-serif; font-stretch: 88%; letter-spacing: .03em; text-transform: uppercase; cursor: pointer; }
+  a.link { display: inline-flex; align-items: center; min-height: 48px; color: inherit; font-weight: 800; font-stretch: 88%; text-transform: uppercase; letter-spacing: .03em; font-size: .9375rem; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  :focus-visible { outline: 3px solid #e60012; outline-offset: 3px; }
+  .note { font: 500 .75rem/1.5 "JetBrains Mono", ui-monospace, Menlo, monospace; }
+</style>
+<script src="../../../shared/lab.js" defer></script>
+</head>
+<body>
+<main>
+  <div class="card">
+    <p class="cap">Manga Cinematic Intro · zes seconden</p>
+    <h1>OB Gym <em>Manga</em></h1>
+    <p>De intro van het Manga-ontwerp, los af te spelen. Alles is eigen materiaal van OB Gym: de getekende versie van trainer Omar Bouaali, in zwart, wit en rood.</p>
+    <ol>
+      <li>Bladzijden slaan om.</li>
+      <li>Omar verschijnt: ogen, gezicht, vuist.</li>
+      <li>Jab, teep en trappen in snelle sneden.</li>
+      <li>De camera zoomt uit: de beelden zitten in de letters OB GYM.</li>
+      <li>De titelpagina slaat om naar de website.</li>
+    </ol>
+    <div class="row">
+      <button class="btn" type="button" id="play">Intro afspelen</button>
+      <a class="link" href="../">Naar het Manga-ontwerp →</a>
+    </div>
+    <p class="note" id="note">Overslaan kan altijd: knop, Escape, klik of tik. Zonder geluid.</p>
+  </div>
+</main>
+<script type="module">
+  import { runIntro } from '../intro.js';
+  const btn = document.getElementById('play'), note = document.getElementById('note');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches) note.textContent = 'Je apparaat vraagt om minder beweging: de knop toont een stilstaande titelkaart in plaats van de film.';
+  const play = async () => {
+    const r = await runIntro({ mode: 'replay', focusAfter: btn });
+    btn.textContent = 'Intro opnieuw afspelen';
+    if (r === 'unavailable') note.textContent = 'De beelden konden niet op tijd geladen worden. Probeer het opnieuw.';
+  };
+  btn.addEventListener('click', play);
+  let q = null; try { q = new URLSearchParams(location.search).get('intro'); } catch (e) {}
+  if (q !== '0' && !reduce.matches) play();
+</script>
+</body>
+</html>
