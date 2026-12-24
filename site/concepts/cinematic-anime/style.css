@@ -302,26 +302,13 @@ html:not(.js) .stage-target { display: none; }
 
 
 /* ═══════════ TECHNIEK: beeld voor beeld ═══════════ */
-.chip { min-height: 44px; padding: 8px 16px; background: rgb(6 12 24 / .6); border: 1px solid var(--line-hi); border-radius: 999px; color: var(--hi); cursor: pointer;
-  font: 600 .75rem/1.4 var(--f-body); letter-spacing: .09em; text-transform: uppercase; }
-.chip:hover { border-color: var(--hi); }
-.chip[aria-pressed="true"] { background: var(--hi); color: var(--bg); border-color: var(--hi); }
-.strip-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 32px; margin-bottom: 22px; }
-.pick { display: flex; flex-wrap: wrap; gap: 8px; }
+/* twaalf beelden: 2 kolommen op een telefoon, daarboven 4 kolommen en 3 rijen die samen in één scherm passen */
 .frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.frame-box { position: relative; background: #050a15; border: 1px solid var(--line); overflow: hidden; }
-.frame-box::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 70% at 45% 55%, rgb(92 148 255 / .2), transparent 75%); }
+.frame-box { position: relative; background: #061a38; border: 1px solid var(--line-hi); overflow: hidden; }
 .frame-box canvas { position: relative; width: 100%; height: auto; }
 .frame-n { position: absolute; left: 0; top: 0; min-width: 30px; padding: 4px 8px; background: var(--black); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
   font: 700 1rem/1.2 var(--f-head); color: var(--mute); text-align: center; }
-.is-hit .frame-box { border-color: var(--red); box-shadow: 0 0 26px -8px var(--red); }
 .is-hit .frame-n { color: #fff; background: var(--red); border-color: var(--red); }
-.strip[data-style^="blauwdruk"] .frame-box { background:
-  repeating-linear-gradient(90deg, rgb(92 148 255 / .16) 0 1px, transparent 1px 22px),
-  repeating-linear-gradient(0deg, rgb(92 148 255 / .16) 0 1px, transparent 1px 22px), #071a36; }
-.strip[data-style^="blauwdruk"] .frame-box::before, .strip[data-style="lijn"] .frame-box::before { display: none; }
-/* blauwdruk wit als werktekening: raster met maatverdeling, kader, hulplijnen en een titelblok */
-.strip[data-style^="blauwdruk-"] .frame-box { background: #061a38; }
 .dw { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: rgb(170 200 255 / .5); }
 .dw path, .dw rect, .dw circle { vector-effect: non-scaling-stroke; stroke-width: 1; }
 .dw .dw-fine { stroke: rgb(120 165 255 / .13); }
@@ -331,17 +318,19 @@ html:not(.js) .stage-target { display: none; }
 .dw .dw-ground { stroke: rgb(200 220 255 / .55); stroke-dasharray: 2 4; }
 .dw .dw-axis { stroke: rgb(200 220 255 / .5); }
 .dw-hit { stroke: var(--red-hi); }
-.dw .dw-arc { stroke: #ffd166; }
-.dw .dw-arc path { stroke-width: 1.5; }
-.dw .dw-arc .dw-head { stroke-width: 2; }
 .dw-title { position: absolute; right: 2.2%; bottom: 2.4%; display: flex; margin: 0; border: 1px solid rgb(200 220 255 / .7); background: #061a38;
   font: 600 .5625rem/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: #dce8ff; white-space: nowrap; }
 .dw-title span { padding: 5px 7px; }
 .dw-title span + span { border-left: 1px solid rgb(200 220 255 / .7); }
-.strip[data-style^="blauwdruk-"] .is-hit .frame-box { border-color: var(--line-hi); box-shadow: none; }
-@media (max-width: 719px) { .dw-title .dw-org { display: none; } .dw-title span { padding: 4px 5px; } }
+/* in een smal kader valt "OB Gym" uit het titelblok weg */
+.frame-box { container-type: inline-size; }
+@container (max-width: 215px) { .dw-title .dw-org { display: none; } .dw-title span { padding: 4px 5px; } }
 .strip-sheet { width: 100%; background: #050a15; border: 1px solid var(--line); }
-@media (min-width: 720px) { .frames { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } .frames[data-count="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 720px) {
+  .frames { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-inline: auto;
+    max-width: max(560px, calc((100svh - 96px - 20px) / 3 * var(--ratio, .9) * 4 + 30px)); }
+  .dw-title { font-size: .5rem; }
+}
 
 /* ═══════════ AANBOD ═══════════ */
 .head-split { display: grid; gap: 28px; }

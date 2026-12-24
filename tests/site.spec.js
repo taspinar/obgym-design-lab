@@ -203,31 +203,27 @@ for (const c of CONCEPTS) {
 }
 
 test.describe('anime: testomgeving en losse intro', () => {
-  test('ontwerp 14: beeld voor beeld toont een combinatie in losse beelden en wisselt van combinatie en stijl', async ({ page }) => {
+  test('ontwerp 14: beeld voor beeld toont één combinatie in twaalf beelden, die samen in één scherm passen', async ({ page }) => {
     const problems = watch(page);
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('concepts/cinematic-anime/');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
     await page.locator('#techniek').scrollIntoViewIfNeeded();
     const frames = page.locator('#techniek .frames > li');
-    await expect(frames).toHaveCount(8);
+    await expect(frames).toHaveCount(12);
     await expect(page.locator('#techniek figcaption')).toHaveCount(0);
-    const painted = () => page.locator('#techniek canvas').first().evaluate(c => c.toDataURL().length);
-    const before = await painted();
-    await page.getByRole('button', { name: 'Uppercut', exact: true }).click();
-    await page.getByRole('button', { name: 'Blauwdruk wit', exact: true }).click();
-    await expect(page.locator('#techniek .strip')).toHaveAttribute('data-style', 'blauwdruk-wit');
-    await expect(frames).toHaveCount(6);
-    await expect(page.locator('#techniek .is-hit')).toHaveCount(1);
-    await expect(page.locator('#techniek svg.dw')).toHaveCount(6);
-    await expect(page.locator('#techniek .dw-title').last()).toHaveText(/Uppercut\s*Blad 6\/6/i);
-    await expect(page.locator('#techniek .dw-hit')).toHaveCount(1);
-    await expect(page.locator('#techniek .dw-arc')).toHaveCount(0);
-    await page.getByRole('button', { name: 'Blauwdruk pen', exact: true }).click();
-    await expect(page.locator('#techniek .strip')).toHaveAttribute('data-style', 'blauwdruk-pen');
-    await expect(page.locator('#techniek svg.dw')).toHaveCount(6);
-    await expect(page.locator('#techniek .dw-arc')).toHaveCount(3);
-    expect(await painted()).not.toBe(before);
+    await expect(page.locator('#techniek button')).toHaveCount(0);
+    await expect(page.locator('#techniek svg.dw')).toHaveCount(12);
+    await expect(page.locator('#techniek .is-hit')).toHaveCount(5);
+    await expect(page.locator('#techniek .dw-hit')).toHaveCount(5);
+    await expect(page.locator('#techniek .dw-title').last()).toHaveText(/High kick\s*Blad 12\/12/i);
+    const grid = await page.locator('#techniek .frames').evaluate(el => {
+      const r = el.getBoundingClientRect();
+      return { h: r.height, cols: getComputedStyle(el).gridTemplateColumns.split(' ').length };
+    });
+    expect(grid.cols).toBe(4);
+    expect(grid.h).toBeLessThanOrEqual(800 - 96);
+    expect(await page.locator('#techniek canvas').first().evaluate(c => c.toDataURL().length)).toBeGreaterThan(2000);
     expect(problems).toEqual([]);
   });
 
