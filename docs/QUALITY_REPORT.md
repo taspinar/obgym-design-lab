@@ -80,4 +80,13 @@ Volledige screenshots van elke pagina op drie breedtes staan in
 | Inhoud | Verbindende zinnen zijn nieuw geschreven in de toon van elk concept. Feiten komen van de huidige website; de uitleg bij technieken, het wikkelen en het voetenwerk is algemene praktijk en zo benoemd. Omar moet die teksten nog nalezen. |
 
 ## Publicatie
-<!-- wordt aangevuld na de controle van de live URL's -->
+Gecontroleerd op 24 december 2026 tegen https://taspinar.github.io/obgym-design-lab/:
+
+- De gallery en alle zes concept-URL's geven HTTP 200, net als de gedeelde
+  scripts, afbeeldingen, previews en fonts.
+- Dezelfde 83 Playwright-controles slagen tegen de live site
+  (`BASE_URL=https://taspinar.github.io/obgym-design-lab/ npm test`).
+- Alle pagina's dragen `noindex, nofollow`.
+- De deploy loopt via GitHub Actions: eerst de tests, daarna publicatie. Bij een
+  falende test wordt er niet gepubliceerd.
+- Lighthouse is alleen lokaal gedraaid, niet tegen de live URL.
