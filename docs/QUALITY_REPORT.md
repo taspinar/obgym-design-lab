@@ -286,3 +286,10 @@ Ontwerp 14 is aangepast aan de teksten en lettertypen van de officiële website;
 - Bekend: het raakpunt van de uppercut in `manifest.json` ligt boven het hoofd in plaats van op
   de vuist. De werktekeningen van ontwerp 14 gebruiken daarom het gemeten punt uit `TRACK`;
   het manifest zelf, dat ook de effecten van 15 en 16 voedt, is niet aangepast.
+
+### Aanvulling: Beeld voor beeld als één werktekening van twaalf beelden
+
+- Playwright, lokaal in Chromium: 222 geslaagd, 0 mislukt.
+- Bekeken op 1440x900, 1280x720, 900x1100 en 390x844: geen horizontale overloop, geen
+  consolefouten. Vanaf 720 px breed passen de drie rijen onder de vaste kop in één scherm;
+  op een telefoon staan de beelden in twee kolommen en zes rijen en moet je scrollen.
