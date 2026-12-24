@@ -301,6 +301,35 @@ html:not(.js) .stage-target { display: none; }
 @media (min-width: 800px) { .takes li { padding-left: 28px; border-left-color: var(--red); } }
 
 
+/* ═══════════ TECHNIEK: beeld voor beeld ═══════════ */
+.chip { min-height: 44px; padding: 8px 16px; background: rgb(6 12 24 / .6); border: 1px solid var(--line-hi); border-radius: 999px; color: var(--hi); cursor: pointer;
+  font: 600 .75rem/1.4 var(--f-body); letter-spacing: .09em; text-transform: uppercase; }
+.chip:hover { border-color: var(--hi); }
+.chip[aria-pressed="true"] { background: var(--hi); color: var(--bg); border-color: var(--hi); }
+.strip-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 32px; margin-bottom: 22px; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.strip-intro { color: var(--hi); font-size: 1.0625rem; margin-bottom: 20px; max-width: 40em; min-height: 1.65em; }
+.frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+.frame-box { position: relative; background: #050a15; border: 1px solid var(--line); overflow: hidden; }
+.frame-box::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 70% at 45% 55%, rgb(92 148 255 / .2), transparent 75%); }
+.frame-box canvas { position: relative; width: 100%; height: auto; }
+.frame-n { position: absolute; left: 0; top: 0; min-width: 30px; padding: 4px 8px; background: var(--black); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  font: 700 1rem/1.2 var(--f-head); color: var(--mute); text-align: center; }
+.is-key .frame-box { border-color: var(--line-hi); }
+.is-key .frame-n { color: var(--bg); background: var(--beam); border-color: var(--beam); }
+.is-hit .frame-box { border-color: var(--red); box-shadow: 0 0 26px -8px var(--red); }
+.is-hit .frame-n { color: #fff; background: var(--red); border-color: var(--red); }
+.frame figcaption { margin-top: 10px; font-size: .9375rem; line-height: 1.5; color: var(--text); }
+.frame figcaption b { display: block; font: 700 1.15rem/1.2 var(--f-head); text-transform: uppercase; color: var(--hi); margin-bottom: 4px; }
+.frame figcaption li + li { margin-top: 4px; }
+.strip[data-style="blauwdruk"] .frame-box { background:
+  repeating-linear-gradient(90deg, rgb(92 148 255 / .16) 0 1px, transparent 1px 22px),
+  repeating-linear-gradient(0deg, rgb(92 148 255 / .16) 0 1px, transparent 1px 22px), #071a36; }
+.strip[data-style="blauwdruk"] .frame-box::before, .strip[data-style="lijn"] .frame-box::before { display: none; }
+.strip .note { margin-top: 22px; }
+.strip-sheet { width: 100%; background: #050a15; border: 1px solid var(--line); }
+@media (min-width: 720px) { .frames { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 14px; } }
+
 /* ═══════════ AANBOD ═══════════ */
 .head-split { display: grid; gap: 28px; }
 .mini { max-width: 300px; }

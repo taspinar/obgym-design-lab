@@ -41,12 +41,14 @@ SHEETS = [
 STILLS = [
     dict(name='face', file='master-face.png', maxh=900),
     dict(name='fullbody', file='master-fullbody.png', maxh=900),
-    dict(name='highkick-still', file='highkick-impact-still.png', maxh=700),
+    # clear: punten (x, y in de bron) in ingesloten wit dat de vaste regel laat staan omdat de rand
+    # eromheen vooral donkere contourlijn is: de openingen tussen arm en romp.
+    dict(name='highkick-still', file='highkick-impact-still.png', maxh=700, clear=[(430, 210), (275, 257)]),
 ]
 TURNAROUND = dict(file='master-turnaround.png', names=['turn-front', 'turn-threequarter', 'turn-side', 'turn-back'], maxh=700)
 
 
-def cutout(path):
+def cutout(path, clear=()):
     """Geeft RGBA als float-array (0..1) met de witte achtergrond transparant."""
     im = Image.open(path).convert('RGBA')
     a = np.asarray(im).astype(np.float32)
@@ -77,6 +79,11 @@ def cutout(path):
         ring = ndi.binary_dilation(big, iterations=3) & ~big
         if skin[y0:y1, x0:x1][ring].mean() > 0.10:       # het logo ligt alleen in donkerblauw en wit
             bg[sl] |= reg
+    for x, y in clear:                                   # met de hand aangewezen openingen
+        i = hl[y, x]
+        if not i:
+            raise SystemExit(f'{path.name}: geen ingesloten wit op ({x}, {y})')
+        bg |= hl == i
     # 3. zachte rand: pixels naast de achtergrond krijgen een alfa naar hun helderheid
     near = ndi.binary_dilation(bg, iterations=2) & ~bg
     al = np.where(bg, 0.0, 1.0).astype(np.float32)
@@ -189,7 +196,7 @@ def main():
         print(f'{name:18s} {crop.shape[1]}x{crop.shape[0]}')
 
     for cfg in STILLS:
-        still(cfg['name'], figures(cutout(SRC / cfg['file']), 1)[0], cfg['maxh'])
+        still(cfg['name'], figures(cutout(SRC / cfg['file'], cfg.get('clear', ())), 1)[0], cfg['maxh'])
     for name, crop in zip(TURNAROUND['names'], figures(cutout(SRC / TURNAROUND['file']), 4)):
         still(name, crop, TURNAROUND['maxh'])
     (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')

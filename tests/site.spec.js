@@ -203,6 +203,26 @@ for (const c of CONCEPTS) {
 }
 
 test.describe('anime: testomgeving en losse intro', () => {
+  test('ontwerp 14: beeld voor beeld toont acht frames en wisselt van techniek en stijl', async ({ page }) => {
+    const problems = watch(page);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('concepts/cinematic-anime/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    await page.locator('#techniek').scrollIntoViewIfNeeded();
+    const frames = page.locator('#techniek .frames > li');
+    await expect(frames).toHaveCount(8);
+    await expect(page.locator('#techniek')).toContainText('Nog te controleren door Omar');
+    const painted = () => page.locator('#techniek canvas').first().evaluate(c => c.toDataURL().length);
+    const before = await painted();
+    await page.getByRole('button', { name: 'High kick', exact: true }).click();
+    await page.getByRole('button', { name: 'Lijn', exact: true }).click();
+    await expect(page.locator('#techniek .strip')).toHaveAttribute('data-style', 'lijn');
+    await expect(frames).toHaveCount(8);
+    await expect(page.locator('#techniek')).toContainText('De trap raakt');
+    expect(await painted()).not.toBe(before);
+    expect(problems).toEqual([]);
+  });
+
   for (const [name, path, heading] of [['testomgeving', 'anime-lab/', 'Anime Lab'], ['losse Manga-intro', 'concepts/manga/intro/', null]]) {
     test(`${name} laadt zonder fouten, noindex, alleen eigen bronnen`, async ({ page, baseURL }) => {
       const errors = []; const foreign = [];

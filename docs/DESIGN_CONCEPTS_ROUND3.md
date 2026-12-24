@@ -32,7 +32,7 @@ De opdrachtgever noemde elementen uit zes bestaande ontwerpen. Per variant is be
 |---|---|
 | 01 De Ronde | **Hergebruikt:** de smalle kapitalen in koppen, de staalwitte knop, het donkerblauw `#071322`, de prijsregels met grote cijfers. **Aangepast:** het tijdcode-label werd een genummerd label per onderdeel. **Vervangen (versie 2):** de lettertypen zijn nu die van de officiële website (Oswald, Inter). |
 | 07 The Art of Movement | **Aangepast:** de lijn die met scrollen wordt getekend werd een lichtbaan. Nieuw: hij steekt bij elke overgang naar de andere kant over, heeft een genummerd punt per scène en krijgt een rode puls bij elke treffer van Omar. **Gecombineerd** met de kantlijn en rondenummers van 13. |
-| 08 The Fight Blueprint | **Niet meer gebruikt (versie 2):** de sectie is op verzoek verwijderd. Het gedeelde onderdeel blijft beschikbaar in 15, 16 en de testomgeving. |
+| 08 The Fight Blueprint | **Aangepast (versie 2):** de geanimeerde blauwdruk is vervangen door "Beeld voor beeld": de acht frames van een techniek naast elkaar, zoals een pagina uit een techniekboek, met de uitleg van de gedeelde blauwdruk onder de drie sleutelbeelden. Het geanimeerde onderdeel blijft beschikbaar in 15, 16 en de testomgeving. |
 | 09 The Evolution of a Fighter | **Aangepast:** de voortgangsbalk met een streepje per onderdeel. Niet gebruikt: de kleur per fase. |
 | 11 One Corner. One Family. | **Aangepast, één keer gebruikt:** vier ringtouwen boven de proefles, die uiteenwijken bij het scrollen. Elders niet: meer touwen zouden concurreren met de lichtbaan. |
 | 13 The Art of Fighting | **Hergebruikt:** de grond `#0b1320`, de kleine labels, genummerde onderdelen, de balk tussen twee onderdelen (sinds versie 2 zonder tekst). Niet gebruikt: bijschriften bij beelden (in versie 2 verwijderd), de schreefletter en het beige accent (rood is hier het accent). |
@@ -42,9 +42,11 @@ De opdrachtgever noemde elementen uit zes bestaande ontwerpen. Per variant is be
 Op verzoek van de opdrachtgever aangepast aan de teksten en lettertypen van de officiële website:
 
 - **Hero:** "OB GYM" is het grootste woord, de slogan staat er kleiner onder. Onder de animatie staan geen teksten of knoppen meer (dus ook geen Pauze en Rustiger; wie minder beweging wil, krijgt die via de systeeminstelling).
-- **Combinaties:** twaalf in plaats van vier, in willekeurige volgorde, van twee tot zeven technieken. Alleen jab, teep, middle kick en high kick; de uppercut is van opzij getekend.
+- **Combinaties:** veertien in plaats van vier, in willekeurige volgorde, van twee tot tien technieken, met 0,6 tot 1,3 seconde rust ertussen. Tempo per techniek: jab 1,6×, teep 1,3×, middle kick 1,2×, high kick 0,92×; een jab direct na een jab gaat nog 15% sneller. Alleen jab, teep, middle kick en high kick; de uppercut is van opzij getekend.
 - **Filmtaal weg:** geen "Scène", "Take", "Shot", "Still", "Aftiteling", "Einde scène … Volgende …" en geen bijschriften bij beelden. De nummers per onderdeel en de voortgangsbalk zijn gebleven.
-- **Fight Blueprint verwijderd**, net als het berichtformulier bij de proefles (een proefles loopt alleen via WhatsApp).
+- **Fight Blueprint vervangen door "Beeld voor beeld"** (`#techniek`): vijf technieken, elk in acht beelden, in vier tekenstijlen die in de browser uit dezelfde sprites worden berekend: kleur, lijn (alleen contouren), silhouet en blauwdruk (contouren op ruitjespapier). Het raakbeeld heeft een rood kader. De uitleg komt uit `blueprint-data.js` en draagt het label "Nog te controleren door Omar".
+- **Berichtformulier bij de proefles verwijderd** (een proefles loopt alleen via WhatsApp).
+- **High kick-still:** de twee witte openingen tussen arm en romp zijn weggehaald (`clear` in `tools/sprites/normalize.py`).
 - **Lettertypen:** Oswald en Inter. Kleuren, knoppen, hoofdletters, vormen, gloed en effecten zijn ongewijzigd.
 - **Logo:** het nieuwe ronde logo (`site/assets/img/obgym-logo-2026.png`). De andere vijftien ontwerpen gebruiken nog het oude.
 - **Foto's:** beide foto's van Omar naast elkaar.

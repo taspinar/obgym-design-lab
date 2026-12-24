@@ -293,21 +293,30 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
 setTimeout(() => { armed = true; paintBeam(false); }, reduce ? 0 : 900);
 
 /* ───────── Omar ───────── */
-// Korte en lange combinaties door elkaar. Alleen de vier technieken die van voren getekend zijn;
-// de uppercut is van opzij getekend en zou Omar halverwege laten omdraaien.
+// Korte en lange combinaties door elkaar, met een eigen tempo per techniek: de jab is snel,
+// de teep en de middle kick iets vlotter dan getekend, de high kick krijgt de tijd.
+// Een tweede of derde jab op rij gaat nog iets sneller. Alleen de vier technieken die van voren
+// getekend zijn; de uppercut is van opzij getekend en zou Omar halverwege laten omdraaien.
+const TEMPO = { jab: 1.6, teep: 1.3, middlekick: 1.2, highkick: 0.92 };
+const combo = (...names) => ({
+  name: names.join(', '),
+  steps: names.map((anim, i) => ({ anim, speed: TEMPO[anim] * (anim === 'jab' && names[i - 1] === 'jab' ? 1.15 : 1) })),
+});
 const COMBOS = [
-  { name: 'Jab, jab, high kick', steps: ['jab', 'jab', 'highkick'] },
-  { name: 'Teep, jab', steps: ['teep', 'jab'] },
-  { name: 'Jab, jab, teep, middle kick', steps: ['jab', 'jab', 'teep', 'middlekick'] },
-  { name: 'Jab, middle kick', steps: ['jab', 'middlekick'] },
-  { name: 'Jab, middle kick, jab, teep, high kick', steps: ['jab', 'middlekick', 'jab', 'teep', 'highkick'] },
-  { name: 'Middle kick, jab, jab', steps: ['middlekick', 'jab', 'jab'] },
-  { name: 'Teep, jab, jab, high kick', steps: ['teep', 'jab', 'jab', 'highkick'] },
-  { name: 'Jab, teep, high kick', steps: ['jab', 'teep', 'highkick'] },
-  { name: 'Jab, jab, middle kick, teep, jab, high kick', steps: ['jab', 'jab', 'middlekick', 'teep', 'jab', 'highkick'] },
-  { name: 'Teep, teep, jab, middle kick', steps: ['teep', 'teep', 'jab', 'middlekick'] },
-  { name: 'Jab, jab, jab, teep, middle kick, jab, high kick', steps: ['jab', 'jab', 'jab', 'teep', 'middlekick', 'jab', 'highkick'] },
-  { name: 'Middle kick, teep, jab, high kick', steps: ['middlekick', 'teep', 'jab', 'highkick'] },
+  combo('jab', 'jab', 'highkick'),
+  combo('teep', 'jab', 'jab', 'middlekick'),
+  combo('jab', 'jab', 'teep', 'middlekick', 'jab', 'highkick'),
+  combo('jab', 'middlekick'),
+  combo('jab', 'middlekick', 'jab', 'teep', 'jab', 'jab', 'highkick'),
+  combo('middlekick', 'jab', 'jab', 'teep'),
+  combo('teep', 'jab', 'jab', 'highkick'),
+  combo('jab', 'jab', 'jab', 'teep', 'middlekick', 'jab', 'jab', 'highkick'),
+  combo('jab', 'teep', 'highkick'),
+  combo('teep', 'teep', 'jab', 'middlekick', 'jab', 'jab', 'teep', 'highkick'),
+  combo('jab', 'jab', 'middlekick', 'teep', 'jab', 'jab', 'middlekick', 'jab', 'highkick'),
+  combo('middlekick', 'teep', 'jab', 'jab', 'jab', 'highkick'),
+  combo('jab', 'jab', 'teep', 'jab', 'jab', 'middlekick', 'teep', 'jab', 'jab', 'highkick'),
+  combo('teep', 'jab', 'middlekick', 'jab', 'jab', 'teep', 'middlekick', 'highkick'),
 ];
 const PALETTE = { primary: '#e11d2e', secondary: '#5c94ff', accent: '#ff5d68', light: '#eaf1ff', dark: '#050a15', ink: '#050a15', paper: '#ffffff' };
 // Vol: de gedeelde cinematic-preset, met een kleinere flits en minder schudden op de high kick.
@@ -388,6 +397,93 @@ function mini(fig, sprites) {
   return m;
 }
 
+/* ───────── beeld voor beeld: de acht frames van een techniek naast elkaar, in vier tekenstijlen ───────── */
+const STYLES = [['kleur', 'Kleur'], ['lijn', 'Lijn'], ['silhouet', 'Silhouet'], ['blauwdruk', 'Blauwdruk']];
+const INK = { lijn: [238, 241, 245], blauwdruk: [143, 180, 255], silhouet: [220, 232, 255], hit: [255, 93, 104] };
+// contouren: verschil met de buren, per kleurkanaal en in de vorm zelf
+function edges(src, w, h, rgb, fill) {
+  const d = src.data, out = new ImageData(w, h), o = out.data;
+  const v = (x, y, c) => { const i = (y * w + x) * 4, a = d[i + 3] / 255; return c === 3 ? d[i + 3] : d[i + c] * a; };
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+    let m = 0;
+    for (let c = 0; c < 4; c++) {
+      const gx = v(x + 1, y - 1, c) + 2 * v(x + 1, y, c) + v(x + 1, y + 1, c) - v(x - 1, y - 1, c) - 2 * v(x - 1, y, c) - v(x - 1, y + 1, c);
+      const gy = v(x - 1, y + 1, c) + 2 * v(x, y + 1, c) + v(x + 1, y + 1, c) - v(x - 1, y - 1, c) - 2 * v(x, y - 1, c) - v(x + 1, y - 1, c);
+      m = Math.max(m, Math.abs(gx) + Math.abs(gy));
+    }
+    const i = (y * w + x) * 4, line = clamp((m - 90) / 260), body = d[i + 3] / 255 * fill;
+    o[i] = rgb[0]; o[i + 1] = rgb[1]; o[i + 2] = rgb[2]; o[i + 3] = Math.max(line, body) * 255;
+  }
+  return out;
+}
+function paintFrame(canvas, img, def, f, style, hit) {
+  const w = def.w, h = def.h, ctx = canvas.getContext('2d', { willReadFrequently: true });
+  canvas.width = w; canvas.height = h;
+  ctx.clearRect(0, 0, w, h);
+  ctx.drawImage(img, f * w, 0, w, h, 0, 0, w, h);
+  if (style === 'kleur') return;
+  if (style === 'silhouet') {
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.fillStyle = `rgb(${(hit ? INK.hit : INK.silhouet).join(' ')})`;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+    return;
+  }
+  ctx.putImageData(edges(ctx.getImageData(0, 0, w, h), w, h, INK[style], style === 'blauwdruk' ? 0.1 : 0), 0, 0);
+}
+async function buildStrip(root, sprites) {
+  const { TECHNIQUES, TECHNIQUE_ORDER, CHECK_LABEL } = await import('../../shared/anime/blueprint-data.js');
+  const list = $('[data-frames]', root), intro = $('[data-strip-intro]', root), note = $('[data-strip-note]', root);
+  const sel = { tech: TECHNIQUE_ORDER[0], style: 'kleur' };
+  const sheets = {};
+  const sheet = name => sheets[name] || (sheets[name] = new Promise((ok, no) => {
+    const im = new Image(); im.onload = () => ok(im); im.onerror = no;
+    im.src = new URL(sprites.manifest.animations[name].src, new URL('../../shared/anime/sprites/', import.meta.url)).href;
+  }));
+  const picks = { tech: TECHNIQUE_ORDER.map(k => [k, TECHNIQUES[k].title]), style: STYLES };
+  for (const [group, items] of Object.entries(picks)) {
+    const box = $(`[data-pick="${group}"]`, root);
+    items.forEach(([key, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = label; b.dataset.key = key;
+      b.addEventListener('click', () => { sel[group] = key; render(); });
+      box.append(b);
+    });
+  }
+  let token = 0;
+  async function render() {
+    const mine = ++token, t = TECHNIQUES[sel.tech], def = sprites.manifest.animations[t.anim];
+    for (const [group] of Object.entries(picks)) $$(`[data-pick="${group}"] .chip`, root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === sel[group])));
+    const img = await sheet(t.anim);
+    if (mine !== token) return;
+    intro.textContent = t.intro;
+    root.dataset.style = sel.style;
+    list.textContent = '';
+    for (let f = 0; f < def.frames; f++) {
+      const step = t.steps.find(s => s.frame === f), hit = f === def.impact;
+      const li = document.createElement('li'), fig = document.createElement('figure'), box = document.createElement('div'), canvas = document.createElement('canvas'), n = document.createElement('span');
+      li.className = 'frame' + (step ? ' is-key' : '') + (hit ? ' is-hit' : '');
+      box.className = 'frame-box'; n.className = 'frame-n'; n.textContent = f + 1; n.setAttribute('aria-hidden', 'true');
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', `${t.title}, beeld ${f + 1} van ${def.frames}${step ? ': ' + step.title.toLowerCase() : ''}`);
+      canvas.style.aspectRatio = `${def.w} / ${def.h}`;
+      paintFrame(canvas, img, def, f, sel.style, hit);
+      box.append(canvas, n); fig.append(box);
+      if (step) {
+        const cap = document.createElement('figcaption'), b = document.createElement('b'), ul = document.createElement('ul');
+        b.textContent = step.title;
+        step.notes.forEach(x => { const i = document.createElement('li'); i.textContent = x.text; ul.append(i); });
+        cap.append(b, ul); fig.append(cap);
+      }
+      li.append(fig); list.append(li);
+    }
+    note.textContent = `De uitleg bij de beelden is nieuw. ${CHECK_LABEL}.`;
+    rebuild();
+  }
+  root.hidden = false;
+  await render();
+}
+
 async function startOmar() {
   let sprites;
   try { sprites = await loadSprites(new URL('../../shared/anime/sprites/', import.meta.url)); }
@@ -395,7 +491,7 @@ async function startOmar() {
 
   actor = new Actor($('[data-actor]'), sprites, { scale: 'fit', anchor: { x: 0.36, y: 0.9 } });
   fx = new Effects(stageIn, { actor, palette: PALETTE, shakeTarget: stageIn, maxDpr: 1.5 });
-  director = new Director(actor, { combos: COMBOS, order: 'shuffle', idle: 'idle', gestures: ['welcome'], idleMs: [1100, 2200], gestureEvery: 3, startDelayMs: 1500 });
+  director = new Director(actor, { combos: COMBOS, order: 'shuffle', idle: 'idle', gestures: ['welcome'], idleMs: [600, 1300], gestureEvery: 4, startDelayMs: 1500 });
   if (reduce) actor.pose('idle', 0);
   stage.classList.add('ready');
   placeTarget();
@@ -424,6 +520,9 @@ async function startOmar() {
     io.observe(el);
   };
   $$('[data-mini]').forEach(fig => lazy(fig, () => mini(fig, sprites)));
+  const strip = $('[data-strip]');
+  if (strip) lazy(strip.closest('section'), () =>   // het blok zelf is nog verborgen en zou nooit in beeld komen
+    buildStrip(strip, sprites).catch(err => console.warn('[cinematic] beeld voor beeld niet geladen', err)));
 
   window.obCinematic.actor = actor; window.obCinematic.director = director; window.obCinematic.effects = fx;
 }

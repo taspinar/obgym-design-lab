@@ -254,3 +254,12 @@ Ontwerp 14 is aangepast aan de teksten en lettertypen van de officiële website;
 - De knoppen Pauze en Rustiger zijn op verzoek verwijderd. De animatie stopt nog wel
   bij de systeeminstelling voor minder beweging, maar een bezoeker kan haar op de
   pagina zelf niet meer stilzetten (WCAG 2.2.2).
+
+### Aanvulling: langere combinaties en "Beeld voor beeld"
+
+- Playwright, lokaal in Chromium: 222 geslaagd, 0 mislukt (één test erbij voor de nieuwe sectie).
+- Combinaties 40 seconden gevolgd: acht combinaties, waaronder reeksen van acht, negen en
+  tien technieken; een reeks van acht duurt ongeveer vijf en een halve seconde.
+- "Beeld voor beeld" bekeken op 1440 en 390 px in alle vier de tekenstijlen; geen
+  horizontaal scrollen op 1280 px met elf menu-items.
+- De high kick-still bekeken op donker: de witte openingen tussen arm en romp zijn weg.
