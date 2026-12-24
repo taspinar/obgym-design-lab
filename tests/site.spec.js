@@ -1,0 +1,172 @@
+// Kwaliteitscontrole voor de gallery en alle zes concepten.
+// Lokaal: npm test — tegen GitHub Pages: BASE_URL=https://taspinar.github.io/obgym-design-lab/ npm test
+import { test, expect } from '@playwright/test';
+
+const CONCEPTS = ['concept-01', 'concept-02', 'concept-03', 'concept-04', 'concept-05', 'concept-06'];
+const IDS = ['top', 'over', 'omar', 'aanbod', 'jeugd', 'volwassenen', 'personal-training', 'rooster', 'tarieven', 'ervaringen', 'proefles', 'contact'];
+const FACTS = ['Omar Bouaali', 'Train Hard. Fight Easy.', '18:00', '19:00', '20:30', '11:00', '12:00', '13:30', '€35', '€45', '€100', 'Achterom 1', '2631 KE', 'Jeugdfonds', 'Kamali Abali', 'Taoufik El Bojaddaini', 'Joesefien S.', 'Sander Blom', 'Boaz', 'Ahmet Taspinar'];
+const VIEWPORTS = { mobiel: { width: 390, height: 844 }, klein: { width: 360, height: 740 }, tablet: { width: 768, height: 1024 }, desktop: { width: 1440, height: 900 } };
+
+function watch(page) {
+  const problems = [];
+  page.on('console', m => { if (m.type() === 'error') problems.push('console: ' + m.text()); });
+  page.on('pageerror', e => problems.push('pageerror: ' + e.message));
+  page.on('requestfailed', r => problems.push('requestfailed: ' + r.url()));
+  page.on('response', r => { if (r.status() >= 400) problems.push(`http ${r.status()}: ${r.url()}`); });
+  const own = new URL(test.info().project.use.baseURL).origin;
+  page.on('request', r => {
+    const u = new URL(r.url());
+    if (!['data:', 'blob:', 'about:'].includes(u.protocol) && u.origin !== own) problems.push('extern verzoek: ' + r.url());
+  });
+  return problems;
+}
+
+async function scrollThrough(page) {
+  await page.evaluate(async () => {
+    const step = innerHeight * 0.8;
+    for (let y = 0; y < document.documentElement.scrollHeight; y += step) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); }
+    scrollTo(0, 0);
+  });
+}
+
+test.describe('gallery', () => {
+  test('toont zes concepten, noindex en werkende links', async ({ page }) => {
+    const problems = watch(page);
+    await page.goto('./');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(page.locator('h1')).toHaveCount(1);
+    for (const c of CONCEPTS) await expect(page.locator(`a[href*="concepts/${c}/"]`).first()).toBeVisible();
+    await expect(page.getByText(/niet de officiële website/i).first()).toBeVisible();
+    await scrollThrough(page);
+    expect(problems).toEqual([]);
+  });
+  for (const [name, vp] of Object.entries(VIEWPORTS)) {
+    test(`geen horizontale scroll (${name})`, async ({ page }) => {
+      await page.setViewportSize(vp);
+      await page.goto('./');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    });
+  }
+});
+
+for (const c of CONCEPTS) {
+  test.describe(c, () => {
+    const url = `concepts/${c}/`;
+
+    test('laadt zonder fouten, alleen eigen bronnen', async ({ page }) => {
+      const problems = watch(page);
+      await page.goto(url);
+      await scrollThrough(page);
+      await page.waitForTimeout(400);
+      expect(problems).toEqual([]);
+    });
+
+    test('structuur, feiten en demo-regels', async ({ page }) => {
+      await page.goto(url);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+      await expect(page.locator('h1')).toHaveCount(1);
+      for (const id of IDS) await expect(page.locator(`#${id}`), `#${id}`).toHaveCount(1);
+      await expect(page.locator('footer')).not.toHaveCount(0);
+      const text = (await page.locator('body').innerText()).replace(/\s+/g, ' ').toLowerCase();
+      for (const f of FACTS) expect(text, `feit ontbreekt: ${f}`).toContain(f.toLowerCase());
+      expect(text).not.toContain('maandelijks opzegbaar');
+      const html = await page.content();
+      expect(html).not.toMatch(/wa\.me|href="tel:|href="mailto:|hotmail/i);
+      expect(await page.locator('img:not([alt])').count()).toBe(0);
+      await expect(page.locator('[data-demo="whatsapp"]').first()).toBeAttached();
+      // Design Lab-strook met weg terug naar de gallery
+      await expect(page.locator('.oblab-bar .oblab-back')).toBeVisible();
+      await expect(page.locator('.oblab-bar')).toContainText(/niet de officiële website|Experimenteel/i);
+    });
+
+    test('afbeeldingen zijn geladen', async ({ page }) => {
+      await page.goto(url);
+      // Lazy afbeeldingen laden pas in beeld: forceer laden en wacht per afbeelding op het resultaat.
+      const broken = await page.evaluate(() => Promise.all([...document.images].map(i => {
+        i.loading = 'eager';
+        const done = () => (i.naturalWidth === 0 ? i.src : null);
+        return i.complete ? done() : new Promise(r => { i.onload = i.onerror = () => r(done()); });
+      })).then(list => list.filter(Boolean)));
+      expect(broken).toEqual([]);
+    });
+
+    test('demo-laag: WhatsApp-knop opent uitleg en verstuurt niets', async ({ page }) => {
+      await page.goto(url);
+      const btn = page.locator('[data-demo="whatsapp"]:visible').first();
+      await btn.scrollIntoViewIfNeeded();
+      await btn.click();
+      await expect(page.locator('dialog.oblab-dialog')).toBeVisible();
+      await expect(page.locator('dialog.oblab-dialog')).toContainText('Demonstratie');
+      await page.keyboard.press('Escape');
+      await expect(page.locator('dialog.oblab-dialog')).toBeHidden();
+      expect(page.url()).toContain(c);
+    });
+
+    test('proefles-CTA zichtbaar in eerste scherm op mobiel', async ({ page }) => {
+      await page.setViewportSize(VIEWPORTS.mobiel);
+      await page.goto(url);
+      await page.waitForTimeout(600);
+      const visible = await page.evaluate(() => [...document.querySelectorAll('[data-demo="whatsapp"]')].some(el => {
+        const r = el.getBoundingClientRect(); const s = getComputedStyle(el);
+        return r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight && s.visibility !== 'hidden' && +s.opacity > 0.5;
+      }));
+      expect(visible).toBe(true);
+    });
+
+    for (const [name, vp] of Object.entries(VIEWPORTS)) {
+      test(`geen horizontale scroll (${name})`, async ({ page }) => {
+        await page.setViewportSize(vp);
+        await page.goto(url);
+        await scrollThrough(page);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+      });
+    }
+
+    test('navigatie: ankers werken op desktop', async ({ page }) => {
+      await page.setViewportSize(VIEWPORTS.desktop);
+      await page.goto(url);
+      const hrefs = await page.locator('nav a[href^="#"]:visible').evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href')))]);
+      expect(hrefs.length).toBeGreaterThanOrEqual(4);
+      for (const h of hrefs) if (h.length > 1) await expect(page.locator(h), `doel ${h}`).toHaveCount(1);
+    });
+
+    test('mobiel menu is te openen en bevat links', async ({ page }) => {
+      await page.setViewportSize(VIEWPORTS.mobiel);
+      await page.goto(url);
+      const toggle = page.locator('button[aria-expanded][aria-controls]:visible, nav button[aria-expanded]:visible, header button[aria-expanded]:visible').first();
+      await expect(toggle).toBeVisible();
+      await toggle.click();
+      await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      await expect(page.locator('nav a[href="#rooster"]:visible, a[href="#rooster"]:visible').first()).toBeVisible();
+    });
+
+    test('reduced motion: inhoud is zichtbaar', async ({ browser }) => {
+      const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: VIEWPORTS.desktop, baseURL: test.info().project.use.baseURL });
+      const page = await ctx.newPage();
+      await page.goto(url);
+      await page.waitForTimeout(500);
+      const hidden = await page.evaluate(ids => ids.filter(id => {
+        const el = document.getElementById(id); if (!el) return true;
+        const h = el.querySelector('h1,h2,h3') || el;
+        const s = getComputedStyle(h);
+        return +s.opacity < 0.9 || s.visibility === 'hidden';
+      }), IDS);
+      expect(hidden).toEqual([]);
+      const running = await page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running' && a.effect?.getTiming().iterations === Infinity).length);
+      expect(running).toBe(0);
+      await ctx.close();
+    });
+
+    test('zonder JavaScript is de inhoud leesbaar', async ({ browser }) => {
+      const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL: test.info().project.use.baseURL });
+      const page = await ctx.newPage();
+      await page.goto(url);
+      for (const id of ['rooster', 'tarieven', 'ervaringen']) {
+        const op = await page.locator(`#${id}`).evaluate(el => { const h = el.querySelector('h2,h3') || el; const s = getComputedStyle(h); return s.visibility === 'hidden' ? 0 : +s.opacity; });
+        expect(op, id).toBeGreaterThan(0.9);
+      }
+      await ctx.close();
+    });
+  });
+}

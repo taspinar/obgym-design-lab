@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OB Gym — De Ronde (experimenteel ontwerp)</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="description" content="OB Gym, kickboksschool in Nootdorp. Eén trainer, één hechte groep, echte techniek. Lessen op maandag, woensdag en zondag — je eerste les is gratis.">
+<meta name="theme-color" content="#071322">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preload" href="./fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script src="../../shared/lab.js" defer></script>
+<script src="./script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="logo" href="#top" aria-label="OB Gym — naar boven">
+      <img src="../../assets/img/obgym-logo.png" alt="OB Gym" width="377" height="320">
+    </a>
+    <nav class="main-nav" aria-label="Hoofdmenu">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="menu-ico" aria-hidden="true"></span><span class="menu-txt">Menu</span>
+      </button>
+      <ul id="menu" class="menu">
+        <li><a href="#over">Over</a></li>
+        <li><a href="#aanbod">Aanbod</a></li>
+        <li><a href="#omar">Omar</a></li>
+        <li><a href="#rooster">Rooster</a></li>
+        <li><a href="#tarieven">Tarieven</a></li>
+        <li><a href="#ervaringen">Ervaringen</a></li>
+        <li><a href="#proefles">Proefles</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary head-cta" href="#" data-demo="whatsapp" aria-label="Gratis proefles via WhatsApp">Gratis proefles<span class="cta-long">&nbsp;via WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- 00:00 ─────────────────────────────────────────── -->
+<section id="top" class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="tc"><span class="tc-t">00:00</span><span class="tc-n">Welkom</span></p>
+      <h1><span class="h1-eyebrow">Kickboksen in Nootdorp</span>Train Hard. <span class="nb">Fight Easy.</span></h1>
+      <p class="lead">Eén trainer, één hechte groep, echte techniek. Bij OB Gym in Nootdorp traint iedereen op eigen niveau, van jeugd t/m 14 tot volwassenen. Je eerste les is gratis.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#" data-demo="whatsapp">Gratis proefles via WhatsApp</a>
+        <a class="link-arrow" href="#rooster">Bekijk het rooster</a>
+      </div>
+      <p class="rhythm" aria-label="Discipline is ritme: werk, rust, opnieuw.">
+        <span class="rhythm-lead">Discipline is ritme:</span>
+        <span class="key key-work"><i aria-hidden="true"></i>werk</span>
+        <span class="key key-rest"><i aria-hidden="true"></i>rust</span>
+        <span class="key key-again"><i aria-hidden="true"></i>opnieuw</span>
+      </p>
+    </div>
+
+    <div class="hero-live">
+      <div class="dial" id="dial" data-state="rest">
+        {{HERO_DIAL}}
+        <div class="dial-text">
+          <p class="dial-kicker" id="d-kicker">Volgende les</p>
+          <p class="dial-day" id="d-day">&nbsp;</p>
+          <p class="dial-time" id="d-time">--:--</p>
+          <p class="dial-who" id="d-who">&nbsp;</p>
+          <p class="dial-count" id="d-count">&nbsp;</p>
+        </div>
+      </div>
+      <p class="dial-foot" id="d-foot"><span class="mono" id="d-now"></span><span id="d-after"></span></p>
+
+      <div class="hero-static">
+        <p class="static-title">Lestijden</p>
+        <ul class="static-list">
+          <li><b>maandag</b><span>jeugd 18:00 – 19:00</span><span>volwassenen 19:00 – 20:30</span></li>
+          <li><b>woensdag</b><span>jeugd 18:00 – 19:00</span><span>volwassenen 19:00 – 20:30</span></li>
+          <li><b>zondag</b><span>jeugd 11:00 – 12:00</span><span>volwassenen 12:00 – 13:30</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <nav class="wrap strip" aria-label="Deze pagina als één les">
+    <p class="strip-note">Deze pagina loopt als één les van 90 minuten:</p>
+    <ol>
+      <li><a href="#top"><span>00:00</span>Welkom</a></li>
+      <li><a href="#over"><span>00:10</span>Over</a></li>
+      <li><a href="#aanbod"><span>00:20</span>Aanbod</a></li>
+      <li><a href="#ronde"><span>00:30</span>Eén ronde</a></li>
+      <li><a href="#omar"><span>00:40</span>Omar</a></li>
+      <li><a href="#rooster"><span>00:50</span>Rooster</a></li>
+      <li><a href="#tarieven"><span>01:00</span>Tarieven</a></li>
+      <li><a href="#ervaringen"><span>01:10</span>Ervaringen</a></li>
+      <li><a href="#proefles"><span>01:20</span>Proefles</a></li>
+      <li><a href="#contact"><span>01:30</span>Contact</a></li>
+    </ol>
+  </nav>
+</section>
+
+<!-- 00:10 ─────────────────────────────────────────── -->
+<section id="over" class="sec">
+  <div class="wrap">
+    <p class="tc"><span class="tc-t">00:10</span><span class="tc-n">Over OB Gym</span></p>
+    <div class="over-grid">
+      <div>
+        <h2>Eén trainer, één hechte groep, echte techniek</h2>
+        <p class="big-p">OB Gym is geen agressieve vechtsportschool. Het is een plek waar je jezelf ontwikkelt, ongeacht leeftijd, achtergrond of niveau. Professioneel én familiair.</p>
+        <p>Kickboksen is een sport van tijd: je werkt, je rust, je begint opnieuw. Dat ritme vind je hier elke week terug — drie vaste dagen, vaste tijden, dezelfde trainer die weet waar jij staat.</p>
+      </div>
+      <div class="over-side">
+        <ul class="facts">
+          <li><b>3</b><span>vaste dagen per week<br>maandag · woensdag · zondag</span></li>
+          <li><b>60</b><span>minuten per les<br>jeugd t/m 14 jaar</span></li>
+          <li><b>90</b><span>minuten per les<br>volwassenen 15+</span></li>
+          <li><b>1</b><span>trainer voor elke les<br>Omar Bouaali</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="values">
+      <h3>Waar we op trainen</h3>
+      <ul>
+        <li>respect</li><li>discipline</li><li>doorzettingsvermogen</li><li>persoonlijke groei</li><li>technische ontwikkeling</li><li>verbondenheid</li><li>persoonlijke aandacht</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 00:20 ─────────────────────────────────────────── -->
+<section id="aanbod" class="sec sec-alt">
+  <div class="wrap">
+    <p class="tc"><span class="tc-t">00:20</span><span class="tc-n">Trainingsaanbod</span></p>
+    <div class="aanbod-head">
+      <h2>Zo is een les opgebouwd</h2>
+      <div>
+        <p>Eén rondje op de klok is zestig minuten. De jeugd traint precies één ronde, volwassenen anderhalf. Daarbinnen volgt een les meestal dezelfde boog:</p>
+        <ol class="phases">
+          <li class="p-warm"><i aria-hidden="true"></i><span><b>Warming-up</b> — op gang komen</span></li>
+          <li class="p-tech"><i aria-hidden="true"></i><span><b>Techniek</b> — uitleg, voordoen, oefenen</span></li>
+          <li class="p-rounds"><i aria-hidden="true"></i><span><b>Rondes</b> op pads of zak — werk, met rust ertussen</span></li>
+          <li class="p-cool"><i aria-hidden="true"></i><span><b>Cooling-down</b> — afbouwen</span></li>
+        </ol>
+        <p class="note">De verhoudingen in de ringen zijn een schets, geen vaste minuten. Omar stemt elke les af op de groep. Vast staat alleen de duur: 60 of 90 minuten.</p>
+      </div>
+    </div>
+
+    <div class="lessons">
+      <article id="jeugd" class="lesson">
+        <div class="lesson-ring">{{JEUGD_RING}}</div>
+        <div class="lesson-body">
+          <h3>Jeugd <span>t/m 14 jaar</span></h3>
+          <p class="meta"><span>60 minuten</span><span>één ronde op de klok</span></p>
+          <p>Jeugd traint apart van de volwassenen. Kinderen leren discipline, doorzettingsvermogen en respect voor anderen — in een veilige trainingsomgeving, met professionele begeleiding.</p>
+          <div class="fonds">
+            <img src="../../assets/img/jeugdfonds-logo.svg" alt="Jeugdfonds Sport &amp; Cultuur" width="149" height="159" loading="lazy">
+            <p>OB Gym is aangesloten bij het Jeugdfonds Sport &amp; Cultuur. Via het fonds kan de contributie van je kind (deels) betaald worden. Vraag Omar er gerust naar; hij denkt graag mee.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="volwassenen" class="lesson">
+        <div class="lesson-ring">{{VOLW_RING}}</div>
+        <div class="lesson-body">
+          <h3>Volwassenen <span>15+</span></h3>
+          <p class="meta"><span>90 minuten</span><span>anderhalve ronde op de klok</span></p>
+          <p>Volwassenen trainen samen, ieder op eigen niveau. Beginners zonder ervaring zijn welkom.</p>
+          <p>Kickboksen is méér dan alleen een vechtsport. Het is een complete full-body workout waarbij kracht, conditie, snelheid en coördinatie samenkomen.</p>
+          <p>Je leert focussen, doorzetten en grenzen verleggen. Veel sporters merken al snel dat hun zelfvertrouwen groeit, stress afneemt en ze zich energieker voelen in het dagelijks leven.</p>
+          <p>Kickboksen is er voor iedereen. Jong of oud, beginner of gevorderd — je traint altijd op je eigen niveau.</p>
+        </div>
+      </article>
+    </div>
+
+    <article id="personal-training" class="pt">
+      <div class="lesson-ring">{{PT_RING}}</div>
+      <div class="pt-body">
+        <h3>Personal training <span>jouw eigen moment</span></h3>
+        <p class="meta"><span>geen vaste plek op de klok</span><span>prijs op aanvraag</span></p>
+        <p>Eén op één met Omar, op een moment dat jou past.</p>
+        <ul class="pt-list">
+          <li><b>100% op jou afgestemd</b>Elke oefening en techniek afgestemd op jouw niveau en doelen.</li>
+          <li><b>Flexibel inplannen</b>Geen vaste lestijden.</li>
+          <li><b>Snellere vooruitgang</b>Directe feedback en gerichte correcties.</li>
+          <li><b>Veilige leeromgeving</b>Voor beginners die rustig willen opbouwen of gevorderden die aan specifieke technieken werken.</li>
+        </ul>
+        <a class="btn btn-ghost" href="#" data-demo="pt">Personal training plannen</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 00:30 ─────────────────────────────────────────── -->
+<section id="ronde" class="sec" aria-labelledby="ronde-h">
+  <div class="wrap ronde-grid">
+    <div class="ronde-copy">
+      <p class="tc"><span class="tc-t">00:30</span><span class="tc-n">Eén ronde</span></p>
+      <h2 id="ronde-h">Probeer één ronde</h2>
+      <p class="big-p">Drie minuten klinkt kort. Zet de klok aan en blijf bewegen — schaduwboksen, touwtjespringen of gewoon losjes op de plaats. Daarna krijg je één minuut rust.</p>
+      <p>Zo voelt een ronde. In de les hoef je niet op de klok te letten: Omar houdt de tijd bij en jij hoeft alleen maar door te gaan, op je eigen tempo. Lukt drie minuten nog niet? Begin met één.</p>
+      <ul class="legend">
+        <li class="key key-work"><i aria-hidden="true"></i>buitenring: werk</li>
+        <li class="key key-rest"><i aria-hidden="true"></i>binnenring: rust</li>
+        <li class="key key-ten"><i aria-hidden="true"></i>streepje: laatste 10 seconden</li>
+      </ul>
+    </div>
+
+    <div class="timer" id="timer" role="group" aria-labelledby="ronde-h" data-phase="idle">
+      <noscript><p class="note">De rondeklok werkt met JavaScript. Zonder kun je gewoon een keukenwekker op drie minuten zetten.</p></noscript>
+      <div class="timer-face">
+        {{TIMER_RING}}
+        <div class="timer-text">
+          <p class="timer-phase" id="t-phase">Klaar om te starten</p>
+          <p class="timer-time" id="t-time" role="timer" aria-live="off" aria-label="Resterende tijd">3:00</p>
+          <p class="timer-sub" id="t-sub">daarna 1:00 rust</p>
+        </div>
+      </div>
+      <div class="timer-controls">
+        <fieldset class="seg">
+          <legend>Werktijd</legend>
+          <label><input type="radio" name="werk" value="1"><span>1 min</span></label>
+          <label><input type="radio" name="werk" value="2"><span>2 min</span></label>
+          <label><input type="radio" name="werk" value="3" checked><span>3 min</span></label>
+        </fieldset>
+        <div class="timer-btns">
+          <button type="button" class="btn btn-primary btn-lg" id="t-start">Start</button>
+          <button type="button" class="btn btn-ghost btn-lg" id="t-reset">Reset</button>
+        </div>
+        <label class="check"><input type="checkbox" id="t-bell"><span>Bel aan <small>(geluid bij start, laatste 10 seconden en einde)</small></span></label>
+      </div>
+      <p class="sr-only" id="t-live" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 00:40 ─────────────────────────────────────────── -->
+<section id="omar" class="sec sec-alt">
+  <div class="wrap omar-grid">
+    <figure class="omar-photo">
+      <img src="../../assets/img/omar-bw.jpg" alt="Omar Bouaali, trainer en eigenaar van OB Gym" width="1066" height="1600" loading="lazy">
+    </figure>
+    <div class="omar-copy">
+      <p class="tc"><span class="tc-t">00:40</span><span class="tc-n">De trainer</span></p>
+      <h2>Omar Bouaali</h2>
+      <div class="years">
+        {{YEARS_RING}}
+        <p><b>Meer dan 15 jaar op de klok.</b> Elk streepje is een jaar kickboksen; de ring is nog niet dicht.</p>
+      </div>
+      <p class="big-p">Omar Bouaali, de man achter OB Gym, is een gepassioneerde vechtsporter met meer dan 15 jaar ervaring in kickboksen.</p>
+      <p>Zijn reis begon op jonge leeftijd, gedreven door discipline, doorzettingsvermogen en een onuitputtelijke passie voor de sport. Omar heeft zich ontwikkeld tot een ervaren trainer die bekend staat om zijn unieke trainingsmethoden en persoonlijke benadering.</p>
+      <p>Bij OB Gym trainen we als familie, met respect, discipline en groei. Omar gelooft dat iedereen, ongeacht niveau of achtergrond, de kracht van vechtsporten kan ervaren. Zijn missie? Mensen helpen hun grenzen te verleggen en hun doelen te bereiken in een positieve, inspirerende omgeving.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 00:50 ─────────────────────────────────────────── -->
+<section id="rooster" class="sec">
+  <div class="wrap">
+    <p class="tc"><span class="tc-t">00:50</span><span class="tc-n">Rooster</span></p>
+    <div class="rooster-head">
+      <h2>Drie dagen, vaste tijden</h2>
+      <div>
+        <p>Lees de wijzerplaten als een gewone klok. Alle lessen worden gegeven door Omar Bouaali.</p>
+        <ul class="legend">
+          <li class="key key-j"><i aria-hidden="true"></i>binnenring, open: jeugd · 60 min</li>
+          <li class="key key-v"><i aria-hidden="true"></i>buitenring, dicht: volwassenen · 90 min</li>
+        </ul>
+      </div>
+    </div>
+
+    <ul class="dials">
+      <li data-day="0">
+        {{DIAL_MA}}
+        <p class="dial-cap"><b>Maandag</b><span>jeugd 18:00 – 19:00</span><span>volwassenen 19:00 – 20:30</span></p>
+      </li>
+      <li data-day="2">
+        {{DIAL_WO}}
+        <p class="dial-cap"><b>Woensdag</b><span>jeugd 18:00 – 19:00</span><span>volwassenen 19:00 – 20:30</span></p>
+      </li>
+      <li data-day="6">
+        {{DIAL_ZO}}
+        <p class="dial-cap"><b>Zondag</b><span>jeugd 11:00 – 12:00</span><span>volwassenen 12:00 – 13:30</span></p>
+      </li>
+    </ul>
+
+    <table class="rooster-table">
+      <caption>Lesrooster OB Gym <span id="r-status"></span></caption>
+      <thead>
+        <tr><th scope="col">Dag</th><th scope="col">Jeugd <small>t/m 14 jaar · 60 min</small></th><th scope="col">Volwassenen <small>15+ · 90 min</small></th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Maandag</th><td data-lesson="0"><span class="t">18:00 – 19:00</span></td><td data-lesson="1"><span class="t">19:00 – 20:30</span></td></tr>
+        <tr><th scope="row">Woensdag</th><td data-lesson="2"><span class="t">18:00 – 19:00</span></td><td data-lesson="3"><span class="t">19:00 – 20:30</span></td></tr>
+        <tr><th scope="row">Zondag</th><td data-lesson="4"><span class="t">11:00 – 12:00</span></td><td data-lesson="5"><span class="t">12:00 – 13:30</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 01:00 ─────────────────────────────────────────── -->
+<section id="tarieven" class="sec sec-alt">
+  <div class="wrap">
+    <p class="tc"><span class="tc-t">01:00</span><span class="tc-n">Tarieven</span></p>
+    <div class="tar-head">
+      <h2>Wat het kost</h2>
+      <p>Geen inschrijfgeld. Begin met een gratis proefles en kies daarna wat bij je past.</p>
+    </div>
+    <ul class="prices">
+      <li>
+        <div class="pr-name"><h3>Proefles</h3><p>Kennismaking met Omar, geen verplichtingen, handschoenen aanwezig.</p></div>
+        <p class="pr-price"><b>Gratis</b><span>eenmalig</span></p>
+      </li>
+      <li>
+        <div class="pr-name"><h3>Jeugd <small>t/m 14 jaar</small></h3><p>Onbeperkt jeugdtrainingen.</p></div>
+        <p class="pr-price"><b>€35</b><span>per maand</span></p>
+      </li>
+      <li class="pr-top">
+        <div class="pr-name"><h3>Volwassenen <small>15+</small> <span class="badge">Meest gekozen</span></h3><p>Onbeperkt lessen.</p></div>
+        <p class="pr-price"><b>€45</b><span>per maand</span></p>
+      </li>
+      <li>
+        <div class="pr-name"><h3>Strippenkaart</h3><p>1 jaar geldig, persoonlijk.</p></div>
+        <p class="pr-price"><b>€100</b><span>voor 10 lessen</span></p>
+      </li>
+      <li>
+        <div class="pr-name"><h3>Personal training</h3><p>Eén op één met Omar.</p></div>
+        <p class="pr-price"><b class="pr-word">Op aanvraag</b></p>
+      </li>
+    </ul>
+    <div class="tar-actions">
+      <a class="btn btn-primary" href="#" data-demo="whatsapp">Gratis proefles via WhatsApp</a>
+      <a class="btn btn-ghost" href="#" data-demo="aanmelden">Online aanmelden</a>
+    </div>
+  </div>
+</section>
+
+<!-- 01:10 ─────────────────────────────────────────── -->
+<section id="ervaringen" class="sec">
+  <div class="wrap">
+    <p class="tc"><span class="tc-t">01:10</span><span class="tc-n">Ervaringen</span></p>
+    <h2>Wat leden zeggen</h2>
+    <ol class="quotes">
+      <li><figure><blockquote><p>“Sinds ik hier train, merk ik echt verschil — niet alleen fysiek, maar ook mentaal. De trainer neemt de tijd voor je en zorgt ervoor dat je techniek én conditie vooruitgaan.”</p></blockquote><figcaption>Kamali Abali</figcaption></figure></li>
+      <li><figure><blockquote><p>“Wat deze plek bijzonder maakt, is dat iedereen zich hier welkom voelt, ongeacht leeftijd of niveau. Mijn kinderen van 5 en 11 trainen hier en leren discipline, doorzettingsvermogen en respect voor anderen.”</p></blockquote><figcaption>Taoufik El Bojaddaini</figcaption></figure></li>
+      <li><figure><blockquote><p>“Een perfecte mix van een training waar je veel leert en tot het gaatje gaat. Kortom, je gaat voldaan naar huis!”</p></blockquote><figcaption>Joesefien S.</figcaption></figure></li>
+      <li><figure><blockquote><p>“Wat hem onderscheidt, is de persoonlijke aandacht en de toewijding waarmee hij zijn sporters begeleidt. Hij focust sterk op techniek.”</p></blockquote><figcaption>Sander Blom</figcaption></figure></li>
+      <li><figure><blockquote><p>“Voor elk niveau een uitdaging, zowel op techniek als doorzettingsvermogen. De lessen van Omar zijn motiverend en inspirerend.”</p></blockquote><figcaption>Boaz</figcaption></figure></li>
+      <li><figure><blockquote><p>“Wat je tegenwoordig weinig meer ziet: echt persoonlijke aandacht. Omar staat stil bij hoe je je techniek uitvoert en corrigeert waar nodig.”</p></blockquote><figcaption>Ahmet Taspinar</figcaption></figure></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 01:20 ─────────────────────────────────────────── -->
+<section id="proefles" class="sec sec-alt">
+  <div class="wrap proef-grid">
+    <div>
+      <p class="tc"><span class="tc-t">01:20</span><span class="tc-n">Proefles</span></p>
+      <h2>Je eerste ronde is gratis</h2>
+      <p class="big-p">De eerste les is gratis en zonder verplichtingen. Proefles plannen gaat via WhatsApp; Omar plant hem met je in.</p>
+      <h3 class="h-small">Meenemen</h3>
+      <ul class="bring">
+        <li>sportkleding</li>
+        <li>een handdoek</li>
+        <li>een waterfles</li>
+      </ul>
+      <p>Bokshandschoenen en andere materialen zijn in de gym aanwezig.</p>
+      <a class="btn btn-primary btn-lg" href="#" data-demo="whatsapp">Gratis proefles via WhatsApp</a>
+    </div>
+
+    <form class="form" data-demo-form aria-labelledby="form-h">
+      <h3 id="form-h">Liever eerst een berichtje achterlaten?</h3>
+      <p class="note">Demonstratieformulier — er wordt niets verstuurd.</p>
+      <p class="field"><label for="f-naam">Je naam</label><input id="f-naam" name="naam" type="text" autocomplete="name" required></p>
+      <p class="field"><label for="f-wie">Voor wie is de proefles?</label>
+        <select id="f-wie" name="wie">
+          <option>Voor mezelf (volwassenen 15+)</option>
+          <option>Voor mijn kind (jeugd t/m 14 jaar)</option>
+          <option>Ik wil personal training</option>
+        </select></p>
+      <fieldset class="field days">
+        <legend>Welke dag past je het best?</legend>
+        <label><input type="radio" name="dag" value="ma" checked><span>maandag</span></label>
+        <label><input type="radio" name="dag" value="wo"><span>woensdag</span></label>
+        <label><input type="radio" name="dag" value="zo"><span>zondag</span></label>
+      </fieldset>
+      <button class="btn btn-ghost btn-lg" type="submit">Verstuur (demo)</button>
+    </form>
+  </div>
+</section>
+
+<!-- 01:30 ─────────────────────────────────────────── -->
+<section id="contact" class="sec">
+  <div class="wrap">
+    <p class="tc"><span class="tc-t">01:30</span><span class="tc-n">Contact</span></p>
+    <div class="contact-grid">
+      <div>
+        <h2>Kom langs in Nootdorp</h2>
+        <p class="big-p">OB Gym traint in de sportzaal van het bewegingscentrum.</p>
+      </div>
+      <dl class="contact-list">
+        <div>
+          <dt>Locatie</dt>
+          <dd><address>Bewegingscentrum Ipse de Bruggen<br>Achterom 1<br>2631 KE Nootdorp</address>
+            <a class="link-arrow" href="#" data-demo="route">Route bekijken</a></dd>
+        </div>
+        <div>
+          <dt>Bellen of appen</dt>
+          <dd><p class="phone">06 43966286</p><p>Appen is het snelst.</p>
+            <p class="row"><a class="btn btn-primary" href="#" data-demo="whatsapp">Gratis proefles via WhatsApp</a><a class="btn btn-ghost" href="#" data-demo="bellen">Bellen</a></p></dd>
+        </div>
+        <div>
+          <dt>Instagram</dt>
+          <dd><a class="link-arrow" href="#" data-demo="instagram">@obgym.official</a></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="../../assets/img/obgym-logo.png" alt="OB Gym" width="377" height="320" loading="lazy">
+    <p class="foot-claim">Train Hard. Fight Easy.<span>Werk, rust, opnieuw — maandag, woensdag en zondag in Nootdorp.</span></p>
+    <ul class="foot-nav">
+      <li><a href="#aanbod">Aanbod</a></li>
+      <li><a href="#rooster">Rooster</a></li>
+      <li><a href="#tarieven">Tarieven</a></li>
+      <li><a href="#proefles">Proefles</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="foot-small">OB Gym · kickboksschool in Nootdorp · Dit is een experimenteel ontwerp, niet de officiële website.</p>
+  </div>
+</footer>
+</body>
+</html>

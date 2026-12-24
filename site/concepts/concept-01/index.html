@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OB Gym — De Ronde (experimenteel ontwerp)</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="description" content="OB Gym, kickboksschool in Nootdorp. Eén trainer, één hechte groep, echte techniek. Lessen op maandag, woensdag en zondag — je eerste les is gratis.">
+<meta name="theme-color" content="#071322">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preload" href="./fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script src="../../shared/lab.js" defer></script>
+<script src="./script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="logo" href="#top" aria-label="OB Gym — naar boven">
+      <img src="../../assets/img/obgym-logo.png" alt="OB Gym" width="377" height="320">
+    </a>
+    <nav class="main-nav" aria-label="Hoofdmenu">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="menu-ico" aria-hidden="true"></span><span class="menu-txt">Menu</span>
+      </button>
+      <ul id="menu" class="menu">
+        <li><a href="#over">Over</a></li>
+        <li><a href="#aanbod">Aanbod</a></li>
+        <li><a href="#omar">Omar</a></li>
+        <li><a href="#rooster">Rooster</a></li>
+        <li><a href="#tarieven">Tarieven</a></li>
+        <li><a href="#ervaringen">Ervaringen</a></li>
+        <li><a href="#proefles">Proefles</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary head-cta" href="#" data-demo="whatsapp" aria-label="Gratis proefles via WhatsApp">Gratis proefles<span class="cta-long">&nbsp;via WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- 00:00 ─────────────────────────────────────────── -->
+<section id="top" class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="tc"><span class="tc-t">00:00</span><span class="tc-n">Welkom</span></p>
+      <h1><span class="h1-eyebrow">Kickboksen in Nootdorp</span>Train Hard. <span class="nb">Fight Easy.</span></h1>
+      <p class="lead">Eén trainer, één hechte groep, echte techniek. Bij OB Gym in Nootdorp traint iedereen op eigen niveau, van jeugd t/m 14 tot volwassenen. Je eerste les is gratis.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#" data-demo="whatsapp">Gratis proefles via WhatsApp</a>
+        <a class="link-arrow" href="#rooster">Bekijk het rooster</a>
+      </div>
+      <p class="rhythm" aria-label="Discipline is ritme: werk, rust, opnieuw.">
+        <span class="rhythm-lead">Discipline is ritme:</span>
+        <span class="key key-work"><i aria-hidden="true"></i>werk</span>
+        <span class="key key-rest"><i aria-hidden="true"></i>rust</span>
+        <span class="key key-again"><i aria-hidden="true"></i>opnieuw</span>
+      </p>
+    </div>
+
+    <div class="hero-live">
+      <div class="dial" id="dial" data-state="rest">
+        <svg class="ring ring-live" viewBox="0 0 460 460" aria-hidden="true" focusable="false"><g class="ticks" id="live-ticks"><line x1="230" y1="24" x2="230" y2="10" class="t-long"/><line x1="252.16" y1="19.16" x2="253" y2="11.21"/><line x1="274.08" y1="22.63" x2="275.74" y2="14.81"/><line x1="295.51" y1="28.38" x2="297.98" y2="20.77"/><line x1="316.23" y1="36.33" x2="319.48" y2="29.02"/><line x1="333" y1="51.6" x2="340" y2="39.47" class="t-long"/><line x1="354.61" y1="58.49" x2="359.31" y2="52.02"/><line x1="371.86" y1="72.45" x2="377.21" y2="66.51"/><line x1="387.55" y1="88.14" x2="393.49" y2="82.79"/><line x1="401.51" y1="105.39" x2="407.98" y2="100.69"/><line x1="408.4" y1="127" x2="420.53" y2="120" class="t-long"/><line x1="423.67" y1="143.77" x2="430.98" y2="140.52"/><line x1="431.62" y1="164.49" x2="439.23" y2="162.02"/><line x1="437.37" y1="185.92" x2="445.19" y2="184.26"/><line x1="440.84" y1="207.84" x2="448.79" y2="207"/><line x1="436" y1="230" x2="450" y2="230" class="t-long"/><line x1="440.84" y1="252.16" x2="448.79" y2="253"/><line x1="437.37" y1="274.08" x2="445.19" y2="275.74"/><line x1="431.62" y1="295.51" x2="439.23" y2="297.98"/><line x1="423.67" y1="316.23" x2="430.98" y2="319.48"/><line x1="408.4" y1="333" x2="420.53" y2="340" class="t-long"/><line x1="401.51" y1="354.61" x2="407.98" y2="359.31"/><line x1="387.55" y1="371.86" x2="393.49" y2="377.21"/><line x1="371.86" y1="387.55" x2="377.21" y2="393.49"/><line x1="354.61" y1="401.51" x2="359.31" y2="407.98"/><line x1="333" y1="408.4" x2="340" y2="420.53" class="t-long"/><line x1="316.23" y1="423.67" x2="319.48" y2="430.98"/><line x1="295.51" y1="431.62" x2="297.98" y2="439.23"/><line x1="274.08" y1="437.37" x2="275.74" y2="445.19"/><line x1="252.16" y1="440.84" x2="253" y2="448.79"/><line x1="230" y1="436" x2="230" y2="450" class="t-long"/><line x1="207.84" y1="440.84" x2="207" y2="448.79"/><line x1="185.92" y1="437.37" x2="184.26" y2="445.19"/><line x1="164.49" y1="431.62" x2="162.02" y2="439.23"/><line x1="143.77" y1="423.67" x2="140.52" y2="430.98"/><line x1="127" y1="408.4" x2="120" y2="420.53" class="t-long"/><line x1="105.39" y1="401.51" x2="100.69" y2="407.98"/><line x1="88.14" y1="387.55" x2="82.79" y2="393.49"/><line x1="72.45" y1="371.86" x2="66.51" y2="377.21"/><line x1="58.49" y1="354.61" x2="52.02" y2="359.31"/><line x1="51.6" y1="333" x2="39.47" y2="340" class="t-long"/><line x1="36.33" y1="316.23" x2="29.02" y2="319.48"/><line x1="28.38" y1="295.51" x2="20.77" y2="297.98"/><line x1="22.63" y1="274.08" x2="14.81" y2="275.74"/><line x1="19.16" y1="252.16" x2="11.21" y2="253"/><line x1="24" y1="230" x2="10" y2="230" class="t-long"/><line x1="19.16" y1="207.84" x2="11.21" y2="207"/><line x1="22.63" y1="185.92" x2="14.81" y2="184.26"/><line x1="28.38" y1="164.49" x2="20.77" y2="162.02"/><line x1="36.33" y1="143.77" x2="29.02" y2="140.52"/><line x1="51.6" y1="127" x2="39.47" y2="120" class="t-long"/><line x1="58.49" y1="105.39" x2="52.02" y2="100.69"/><line x1="72.45" y1="88.14" x2="66.51" y2="82.79"/><line x1="88.14" y1="72.45" x2="82.79" y2="66.51"/><line x1="105.39" y1="58.49" x2="100.69" y2="52.02"/><line x1="127" y1="51.6" x2="120" y2="39.47" class="t-long"/><line x1="143.77" y1="36.33" x2="140.52" y2="29.02"/><line x1="164.49" y1="28.38" x2="162.02" y2="20.77"/><line x1="185.92" y1="22.63" x2="184.26" y2="14.81"/><line x1="207.84" y1="19.16" x2="207" y2="11.21"/></g><circle class="track" cx="230" cy="230" r="184"/><circle class="prog" id="live-prog" cx="230" cy="230" r="184" pathLength="1000" transform="rotate(-90 230 230)" stroke-dasharray="0 1000"/><line class="start" x1="230" y1="34" x2="230" y2="58"/></svg>
+        <div class="dial-text">
+          <p class="dial-kicker" id="d-kicker">Volgende les</p>
+          <p class="dial-day" id="d-day">&nbsp;</p>
+          <p class="dial-time" id="d-time">--:--</p>
+          <p class="dial-who" id="d-who">&nbsp;</p>
+          <p class="dial-count" id="d-count">&nbsp;</p>
+        </div>
+      </div>
+      <p class="dial-foot" id="d-foot"><span class="mono" id="d-now"></span><span id="d-after"></span></p>
+
+      <div class="hero-static">
+        <p class="static-title">Lestijden</p>
+        <ul class="static-list">
+          <li><b>maandag</b><span>jeugd 18:00 – 19:00</span><span>volwassenen 19:00 – 20:30</span></li>
+          <li><b>woensdag</b><span>jeugd 18:00 – 19:00</span><span>volwassenen 19:00 – 20:30</span></li>
+          <li><b>zondag</b><span>jeugd 11:00 – 12:00</span><span>volwassenen 12:00 – 13:30</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <nav class="wrap strip" aria-label="Deze pagina als één les">
+    <p class="strip-note">Deze pagina loopt als één les van 90 minuten:</p>
+    <ol>
+      <li><a href="#top"><span>00:00</span>Welkom</a></li>
+      <li><a href="#over"><span>00:10</span>Over</a></li>
+      <li><a href="#aanbod"><span>00:20</span>Aanbod</a></li>
+      <li><a href="#ronde"><span>00:30</span>Eén ronde</a></li>
+      <li><a href="#omar"><span>00:40</span>Omar</a></li>
+      <li><a href="#rooster"><span>00:50</span>Rooster</a></li>
+      <li><a href="#tarieven"><span>01:00</span>Tarieven</a></li>
+      <li><a href="#ervaringen"><span>01:10</span>Ervaringen</a></li>
+      <li><a href="#proefles"><span>01:20</span>Proefles</a></li>
+      <li><a href="#contact"><span>01:30</span>Contact</a></li>
+    </ol>
+  </nav>
+</section>
+
+<!-- 00:10 ─────────────────────────────────────────── -->
+<section id="over" class="sec">
+  <div class="wrap">
+    <p class="tc"><span class="tc-t">00:10</span><span class="tc-n">Over OB Gym</span></p>
+    <div class="over-grid">
+      <div>
+        <h2>Eén trainer, één hechte groep, echte techniek</h2>
+        <p class="big-p">OB Gym is geen agressieve vechtsportschool. Het is een plek waar je jezelf ontwikkelt, ongeacht leeftijd, achtergrond of niveau. Professioneel én familiair.</p>
+        <p>Kickboksen is een sport van tijd: je werkt, je rust, je begint opnieuw. Dat ritme vind je hier elke week terug — drie vaste dagen, vaste tijden, dezelfde trainer die weet waar jij staat.</p>
+      </div>
+      <div class="over-side">
+        <ul class="facts">
+          <li><b>3</b><span>vaste dagen per week<br>maandag · woensdag · zondag</span></li>
+          <li><b>60</b><span>minuten per les<br>jeugd t/m 14 jaar</span></li>
+          <li><b>90</b><span>minuten per les<br>volwassenen 15+</span></li>
+          <li><b>1</b><span>trainer voor elke les<br>Omar Bouaali</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="values">
+      <h3>Waar we op trainen</h3>
+      <ul>
+        <li>respect</li><li>discipline</li><li>doorzettingsvermogen</li><li>persoonlijke groei</li><li>technische ontwikkeling</li><li>verbondenheid</li><li>persoonlijke aandacht</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 00:20 ─────────────────────────────────────────── -->
+<section id="aanbod" class="sec sec-alt">
+  <div class="wrap">
+    <p class="tc"><span class="tc-t">00:20</span><span class="tc-n">Trainingsaanbod</span></p>
+    <div class="aanbod-head">
+      <h2>Zo is een les opgebouwd</h2>
+      <div>
+        <p>Eén rondje op de klok is zestig minuten. De jeugd traint precies één ronde, volwassenen anderhalf. Daarbinnen volgt een les meestal dezelfde boog:</p>
+        <ol class="phases">
+          <li class="p-warm"><i aria-hidden="true"></i><span><b>Warming-up</b> — op gang komen</span></li>
+          <li class="p-tech"><i aria-hidden="true"></i><span><b>Techniek</b> — uitleg, voordoen, oefenen</span></li>
+          <li class="p-rounds"><i aria-hidden="true"></i><span><b>Rondes</b> op pads of zak — werk, met rust ertussen</span></li>
+          <li class="p-cool"><i aria-hidden="true"></i><span><b>Cooling-down</b> — afbouwen</span></li>
+        </ol>
+        <p class="note">De verhoudingen in de ringen zijn een schets, geen vaste minuten. Omar stemt elke les af op de groep. Vast staat alleen de duur: 60 of 90 minuten.</p>
+      </div>
+    </div>
+
+    <div class="lessons">
+      <article id="jeugd" class="lesson">
+        <div class="lesson-ring"><svg class="ring ring-lesson" viewBox="0 0 380 380" aria-hidden="true" focusable="false"><g class="ticks"><line x1="190" y1="44" x2="190" y2="34" class="t-long"/><line x1="205.68" y1="40.82" x2="206.31" y2="34.85"/><line x1="221.19" y1="43.28" x2="222.43" y2="37.41"/><line x1="236.35" y1="47.34" x2="238.21" y2="41.64"/><line x1="251.01" y1="52.97" x2="253.45" y2="47.49"/><line x1="263" y1="63.56" x2="268" y2="54.9" class="t-long"/><line x1="278.17" y1="68.65" x2="281.69" y2="63.79"/><line x1="290.37" y1="78.53" x2="294.38" y2="74.07"/><line x1="301.47" y1="89.63" x2="305.93" y2="85.62"/><line x1="311.35" y1="101.83" x2="316.21" y2="98.31"/><line x1="316.44" y1="117" x2="325.1" y2="112" class="t-long"/><line x1="327.03" y1="128.99" x2="332.51" y2="126.55"/><line x1="332.66" y1="143.65" x2="338.36" y2="141.79"/><line x1="336.72" y1="158.81" x2="342.59" y2="157.57"/><line x1="339.18" y1="174.32" x2="345.15" y2="173.69"/><line x1="336" y1="190" x2="346" y2="190" class="t-long"/><line x1="339.18" y1="205.68" x2="345.15" y2="206.31"/><line x1="336.72" y1="221.19" x2="342.59" y2="222.43"/><line x1="332.66" y1="236.35" x2="338.36" y2="238.21"/><line x1="327.03" y1="251.01" x2="332.51" y2="253.45"/><line x1="316.44" y1="263" x2="325.1" y2="268" class="t-long"/><line x1="311.35" y1="278.17" x2="316.21" y2="281.69"/><line x1="301.47" y1="290.37" x2="305.93" y2="294.38"/><line x1="290.37" y1="301.47" x2="294.38" y2="305.93"/><line x1="278.17" y1="311.35" x2="281.69" y2="316.21"/><line x1="263" y1="316.44" x2="268" y2="325.1" class="t-long"/><line x1="251.01" y1="327.03" x2="253.45" y2="332.51"/><line x1="236.35" y1="332.66" x2="238.21" y2="338.36"/><line x1="221.19" y1="336.72" x2="222.43" y2="342.59"/><line x1="205.68" y1="339.18" x2="206.31" y2="345.15"/><line x1="190" y1="336" x2="190" y2="346" class="t-long"/><line x1="174.32" y1="339.18" x2="173.69" y2="345.15"/><line x1="158.81" y1="336.72" x2="157.57" y2="342.59"/><line x1="143.65" y1="332.66" x2="141.79" y2="338.36"/><line x1="128.99" y1="327.03" x2="126.55" y2="332.51"/><line x1="117" y1="316.44" x2="112" y2="325.1" class="t-long"/><line x1="101.83" y1="311.35" x2="98.31" y2="316.21"/><line x1="89.63" y1="301.47" x2="85.62" y2="305.93"/><line x1="78.53" y1="290.37" x2="74.07" y2="294.38"/><line x1="68.65" y1="278.17" x2="63.79" y2="281.69"/><line x1="63.56" y1="263" x2="54.9" y2="268" class="t-long"/><line x1="52.97" y1="251.01" x2="47.49" y2="253.45"/><line x1="47.34" y1="236.35" x2="41.64" y2="238.21"/><line x1="43.28" y1="221.19" x2="37.41" y2="222.43"/><line x1="40.82" y1="205.68" x2="34.85" y2="206.31"/><line x1="44" y1="190" x2="34" y2="190" class="t-long"/><line x1="40.82" y1="174.32" x2="34.85" y2="173.69"/><line x1="43.28" y1="158.81" x2="37.41" y2="157.57"/><line x1="47.34" y1="143.65" x2="41.64" y2="141.79"/><line x1="52.97" y1="128.99" x2="47.49" y2="126.55"/><line x1="63.56" y1="117" x2="54.9" y2="112" class="t-long"/><line x1="68.65" y1="101.83" x2="63.79" y2="98.31"/><line x1="78.53" y1="89.63" x2="74.07" y2="85.62"/><line x1="89.63" y1="78.53" x2="85.62" y2="74.07"/><line x1="101.83" y1="68.65" x2="98.31" y2="63.79"/><line x1="117" y1="63.56" x2="112" y2="54.9" class="t-long"/><line x1="128.99" y1="52.97" x2="126.55" y2="47.49"/><line x1="143.65" y1="47.34" x2="141.79" y2="41.64"/><line x1="158.81" y1="43.28" x2="157.57" y2="37.41"/><line x1="174.32" y1="40.82" x2="173.69" y2="34.85"/></g><circle class="track" cx="190" cy="190" r="118"/><path class="ph ph-warm draw" pathLength="1" style="--d:0s" d="M190 72A118 118 0 0 1 300.38 148.29"/><g class="num"><circle cx="291.1" cy="50.85" r="12"/><text x="291.1" y="50.85" dy=".35em">1</text></g><path class="ph ph-tech draw" pathLength="1" style="--d:0.35s" d="M303.82 158.86A118 118 0 0 1 195.56 307.87"/><g class="num"><circle cx="329.15" cy="291.1" r="12"/><text x="329.15" y="291.1" dy=".35em">2</text></g><path class="ph ph-rounds fade" style="--d:0.7s" d="M184.44 307.87A118 118 0 0 1 131.54 292.5"/><path class="ph ph-gap fade" style="--d:0.75s" d="M128.87 290.93A118 118 0 0 1 120.64 285.46"/><path class="ph ph-rounds fade" style="--d:0.79s" d="M118.17 283.62A118 118 0 0 1 83.49 240.8"/><path class="ph ph-gap fade" style="--d:0.84s" d="M82.2 237.99A118 118 0 0 1 78.56 228.81"/><path class="ph ph-rounds fade" style="--d:0.88s" d="M77.59 225.88A118 118 0 0 1 73.55 170.93"/><path class="ph ph-gap fade" style="--d:0.93s" d="M74.09 167.89A118 118 0 0 1 76.35 158.27"/><path class="ph ph-rounds fade" style="--d:0.97s" d="M77.22 155.3A118 118 0 0 1 105.26 107.88"/><g class="num"><circle cx="30.08" cy="253.32" r="12"/><text x="30.08" y="253.32" dy=".35em">3</text></g><path class="ph ph-cool draw" pathLength="1" style="--d:1.06s" d="M113.37 100.27A118 118 0 0 1 190 72"/><g class="num"><circle cx="126.68" cy="30.08" r="12"/><text x="126.68" y="30.08" dy=".35em">4</text></g><line class="start" x1="190" y1="84" x2="190" y2="60"/><text class="big" x="190" y="190" dy=".1em">60</text><text class="unit" x="190" y="234">minuten</text></svg></div>
+        <div class="lesson-body">
+          <h3>Jeugd <span>t/m 14 jaar</span></h3>
+          <p class="meta"><span>60 minuten</span><span>één ronde op de klok</span></p>
+          <p>Jeugd traint apart van de volwassenen. Kinderen leren discipline, doorzettingsvermogen en respect voor anderen — in een veilige trainingsomgeving, met professionele begeleiding.</p>
+          <div class="fonds">
+            <img src="../../assets/img/jeugdfonds-logo.svg" alt="Jeugdfonds Sport &amp; Cultuur" width="149" height="159" loading="lazy">
+            <p>OB Gym is aangesloten bij het Jeugdfonds Sport &amp; Cultuur. Via het fonds kan de contributie van je kind (deels) betaald worden. Vraag Omar er gerust naar; hij denkt graag mee.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="volwassenen" class="lesson">
+        <div class="lesson-ring"><svg class="ring ring-lesson" viewBox="0 0 380 380" aria-hidden="true" focusable="false"><g class="ticks"><line x1="190" y1="44" x2="190" y2="34" class="t-long"/><line x1="205.68" y1="40.82" x2="206.31" y2="34.85"/><line x1="221.19" y1="43.28" x2="222.43" y2="37.41"/><line x1="236.35" y1="47.34" x2="238.21" y2="41.64"/><line x1="251.01" y1="52.97" x2="253.45" y2="47.49"/><line x1="263" y1="63.56" x2="268" y2="54.9" class="t-long"/><line x1="278.17" y1="68.65" x2="281.69" y2="63.79"/><line x1="290.37" y1="78.53" x2="294.38" y2="74.07"/><line x1="301.47" y1="89.63" x2="305.93" y2="85.62"/><line x1="311.35" y1="101.83" x2="316.21" y2="98.31"/><line x1="316.44" y1="117" x2="325.1" y2="112" class="t-long"/><line x1="327.03" y1="128.99" x2="332.51" y2="126.55"/><line x1="332.66" y1="143.65" x2="338.36" y2="141.79"/><line x1="336.72" y1="158.81" x2="342.59" y2="157.57"/><line x1="339.18" y1="174.32" x2="345.15" y2="173.69"/><line x1="336" y1="190" x2="346" y2="190" class="t-long"/><line x1="339.18" y1="205.68" x2="345.15" y2="206.31"/><line x1="336.72" y1="221.19" x2="342.59" y2="222.43"/><line x1="332.66" y1="236.35" x2="338.36" y2="238.21"/><line x1="327.03" y1="251.01" x2="332.51" y2="253.45"/><line x1="316.44" y1="263" x2="325.1" y2="268" class="t-long"/><line x1="311.35" y1="278.17" x2="316.21" y2="281.69"/><line x1="301.47" y1="290.37" x2="305.93" y2="294.38"/><line x1="290.37" y1="301.47" x2="294.38" y2="305.93"/><line x1="278.17" y1="311.35" x2="281.69" y2="316.21"/><line x1="263" y1="316.44" x2="268" y2="325.1" class="t-long"/><line x1="251.01" y1="327.03" x2="253.45" y2="332.51"/><line x1="236.35" y1="332.66" x2="238.21" y2="338.36"/><line x1="221.19" y1="336.72" x2="222.43" y2="342.59"/><line x1="205.68" y1="339.18" x2="206.31" y2="345.15"/><line x1="190" y1="336" x2="190" y2="346" class="t-long"/><line x1="174.32" y1="339.18" x2="173.69" y2="345.15"/><line x1="158.81" y1="336.72" x2="157.57" y2="342.59"/><line x1="143.65" y1="332.66" x2="141.79" y2="338.36"/><line x1="128.99" y1="327.03" x2="126.55" y2="332.51"/><line x1="117" y1="316.44" x2="112" y2="325.1" class="t-long"/><line x1="101.83" y1="311.35" x2="98.31" y2="316.21"/><line x1="89.63" y1="301.47" x2="85.62" y2="305.93"/><line x1="78.53" y1="290.37" x2="74.07" y2="294.38"/><line x1="68.65" y1="278.17" x2="63.79" y2="281.69"/><line x1="63.56" y1="263" x2="54.9" y2="268" class="t-long"/><line x1="52.97" y1="251.01" x2="47.49" y2="253.45"/><line x1="47.34" y1="236.35" x2="41.64" y2="238.21"/><line x1="43.28" y1="221.19" x2="37.41" y2="222.43"/><line x1="40.82" y1="205.68" x2="34.85" y2="206.31"/><line x1="44" y1="190" x2="34" y2="190" class="t-long"/><line x1="40.82" y1="174.32" x2="34.85" y2="173.69"/><line x1="43.28" y1="158.81" x2="37.41" y2="157.57"/><line x1="47.34" y1="143.65" x2="41.64" y2="141.79"/><line x1="52.97" y1="128.99" x2="47.49" y2="126.55"/><line x1="63.56" y1="117" x2="54.9" y2="112" class="t-long"/><line x1="68.65" y1="101.83" x2="63.79" y2="98.31"/><line x1="78.53" y1="89.63" x2="74.07" y2="85.62"/><line x1="89.63" y1="78.53" x2="85.62" y2="74.07"/><line x1="101.83" y1="68.65" x2="98.31" y2="63.79"/><line x1="117" y1="63.56" x2="112" y2="54.9" class="t-long"/><line x1="128.99" y1="52.97" x2="126.55" y2="47.49"/><line x1="143.65" y1="47.34" x2="141.79" y2="41.64"/><line x1="158.81" y1="43.28" x2="157.57" y2="37.41"/><line x1="174.32" y1="40.82" x2="173.69" y2="34.85"/></g><circle class="track" cx="190" cy="190" r="118"/><path class="track" d="M190 96A94 94 0 0 1 190 284"/><path class="ph ph-warm draw" pathLength="1" style="--d:0s" d="M190 72A118 118 0 0 1 307.99 188.15"/><g class="num"><circle cx="313.52" cy="70.3" r="12"/><text x="313.52" y="70.3" dy=".35em">1</text></g><path class="ph ph-tech draw" pathLength="1" style="--d:0.35s" d="M307.64 199.26A118 118 0 0 1 72.13 195.56"/><g class="num"><circle cx="187.3" cy="361.98" r="12"/><text x="187.3" y="361.98" dy=".35em">2</text></g><path class="ph ph-rounds fade" style="--d:0.7s" d="M72.13 184.44A118 118 0 0 1 88.12 130.47"/><path class="ph ph-gap fade" style="--d:0.75s" d="M89.71 127.82A118 118 0 0 1 96.76 117.68"/><path class="ph ph-rounds fade" style="--d:0.79s" d="M98.69 115.26A118 118 0 0 1 143.7 81.46"/><path class="ph ph-gap fade" style="--d:0.84s" d="M146.56 80.29A118 118 0 0 1 158.27 76.35"/><path class="ph ph-rounds fade" style="--d:0.88s" d="M161.25 75.56A118 118 0 0 1 190 72"/><path class="ph ph-rounds fade" style="--d:0.88s" d="M190 96A94 94 0 0 1 211.94 98.6"/><path class="ph ph-gap fade" style="--d:0.93s" d="M214.33 99.2A94 94 0 0 1 223.69 102.24"/><path class="ph ph-rounds fade" style="--d:0.97s" d="M225.97 103.16A94 94 0 0 1 262.11 129.7"/><path class="ph ph-gap fade" style="--d:1.02s" d="M263.67 131.61A94 94 0 0 1 269.37 139.63"/><path class="ph ph-rounds fade" style="--d:1.06s" d="M270.66 141.73A94 94 0 0 1 283.84 184.59"/><path class="ph ph-gap fade" style="--d:1.11s" d="M283.95 187.05A94 94 0 0 1 283.75 196.88"/><path class="ph ph-rounds fade" style="--d:1.15s" d="M283.54 199.34A94 94 0 0 1 268.57 241.61"/><g class="num"><circle cx="62.18" cy="74.91" r="12"/><text x="62.18" y="74.91" dy=".35em">3</text></g><path class="ph ph-cool draw" pathLength="1" style="--d:1.24s" d="M263.36 248.77A94 94 0 0 1 190 284"/><g class="num"><circle cx="162.52" cy="279.89" r="12"/><text x="162.52" y="279.89" dy=".35em">4</text></g><line class="start" x1="190" y1="108" x2="190" y2="60"/><text class="big" x="190" y="190" dy=".1em">90</text><text class="unit" x="190" y="234">minuten</text></svg></div>
+        <div class="lesson-body">
+          <h3>Volwassenen <span>15+</span></h3>
+          <p class="meta"><span>90 minuten</span><span>anderhalve ronde op de klok</span></p>
+          <p>Volwassenen trainen samen, ieder op eigen niveau. Beginners zonder ervaring zijn welkom.</p>
+          <p>Kickboksen is méér dan alleen een vechtsport. Het is een complete full-body workout waarbij kracht, conditie, snelheid en coördinatie samenkomen.</p>
+          <p>Je leert focussen, doorzetten en grenzen verleggen. Veel sporters merken al snel dat hun zelfvertrouwen groeit, stress afneemt en ze zich energieker voelen in het dagelijks leven.</p>
+          <p>Kickboksen is er voor iedereen. Jong of oud, beginner of gevorderd — je traint altijd op je eigen niveau.</p>
+        </div>
+      </article>
+    </div>
+
+    <article id="personal-training" class="pt">
+      <div class="lesson-ring"><svg class="ring ring-pt" viewBox="0 0 380 380" aria-hidden="true" focusable="false"><g class="ticks"><line x1="190" y1="44" x2="190" y2="34" class="t-long"/><line x1="205.68" y1="40.82" x2="206.31" y2="34.85"/><line x1="221.19" y1="43.28" x2="222.43" y2="37.41"/><line x1="236.35" y1="47.34" x2="238.21" y2="41.64"/><line x1="251.01" y1="52.97" x2="253.45" y2="47.49"/><line x1="263" y1="63.56" x2="268" y2="54.9" class="t-long"/><line x1="278.17" y1="68.65" x2="281.69" y2="63.79"/><line x1="290.37" y1="78.53" x2="294.38" y2="74.07"/><line x1="301.47" y1="89.63" x2="305.93" y2="85.62"/><line x1="311.35" y1="101.83" x2="316.21" y2="98.31"/><line x1="316.44" y1="117" x2="325.1" y2="112" class="t-long"/><line x1="327.03" y1="128.99" x2="332.51" y2="126.55"/><line x1="332.66" y1="143.65" x2="338.36" y2="141.79"/><line x1="336.72" y1="158.81" x2="342.59" y2="157.57"/><line x1="339.18" y1="174.32" x2="345.15" y2="173.69"/><line x1="336" y1="190" x2="346" y2="190" class="t-long"/><line x1="339.18" y1="205.68" x2="345.15" y2="206.31"/><line x1="336.72" y1="221.19" x2="342.59" y2="222.43"/><line x1="332.66" y1="236.35" x2="338.36" y2="238.21"/><line x1="327.03" y1="251.01" x2="332.51" y2="253.45"/><line x1="316.44" y1="263" x2="325.1" y2="268" class="t-long"/><line x1="311.35" y1="278.17" x2="316.21" y2="281.69"/><line x1="301.47" y1="290.37" x2="305.93" y2="294.38"/><line x1="290.37" y1="301.47" x2="294.38" y2="305.93"/><line x1="278.17" y1="311.35" x2="281.69" y2="316.21"/><line x1="263" y1="316.44" x2="268" y2="325.1" class="t-long"/><line x1="251.01" y1="327.03" x2="253.45" y2="332.51"/><line x1="236.35" y1="332.66" x2="238.21" y2="338.36"/><line x1="221.19" y1="336.72" x2="222.43" y2="342.59"/><line x1="205.68" y1="339.18" x2="206.31" y2="345.15"/><line x1="190" y1="336" x2="190" y2="346" class="t-long"/><line x1="174.32" y1="339.18" x2="173.69" y2="345.15"/><line x1="158.81" y1="336.72" x2="157.57" y2="342.59"/><line x1="143.65" y1="332.66" x2="141.79" y2="338.36"/><line x1="128.99" y1="327.03" x2="126.55" y2="332.51"/><line x1="117" y1="316.44" x2="112" y2="325.1" class="t-long"/><line x1="101.83" y1="311.35" x2="98.31" y2="316.21"/><line x1="89.63" y1="301.47" x2="85.62" y2="305.93"/><line x1="78.53" y1="290.37" x2="74.07" y2="294.38"/><line x1="68.65" y1="278.17" x2="63.79" y2="281.69"/><line x1="63.56" y1="263" x2="54.9" y2="268" class="t-long"/><line x1="52.97" y1="251.01" x2="47.49" y2="253.45"/><line x1="47.34" y1="236.35" x2="41.64" y2="238.21"/><line x1="43.28" y1="221.19" x2="37.41" y2="222.43"/><line x1="40.82" y1="205.68" x2="34.85" y2="206.31"/><line x1="44" y1="190" x2="34" y2="190" class="t-long"/><line x1="40.82" y1="174.32" x2="34.85" y2="173.69"/><line x1="43.28" y1="158.81" x2="37.41" y2="157.57"/><line x1="47.34" y1="143.65" x2="41.64" y2="141.79"/><line x1="52.97" y1="128.99" x2="47.49" y2="126.55"/><line x1="63.56" y1="117" x2="54.9" y2="112" class="t-long"/><line x1="68.65" y1="101.83" x2="63.79" y2="98.31"/><line x1="78.53" y1="89.63" x2="74.07" y2="85.62"/><line x1="89.63" y1="78.53" x2="85.62" y2="74.07"/><line x1="101.83" y1="68.65" x2="98.31" y2="63.79"/><line x1="117" y1="63.56" x2="112" y2="54.9" class="t-long"/><line x1="128.99" y1="52.97" x2="126.55" y2="47.49"/><line x1="143.65" y1="47.34" x2="141.79" y2="41.64"/><line x1="158.81" y1="43.28" x2="157.57" y2="37.41"/><line x1="174.32" y1="40.82" x2="173.69" y2="34.85"/></g><circle class="track" cx="190" cy="190" r="118"/><path class="pt-ghost fade" style="--d:0s" d="M230.36 79.12A118 118 0 0 1 294.19 134.6"/><path class="pt-ghost fade" style="--d:0.15s" d="M249 292.19A118 118 0 0 1 165.47 305.42"/><path class="pt-ghost fade" style="--d:0.3s" d="M72.45 200.28A118 118 0 0 1 95.76 118.99"/><text class="big" x="190" y="190" dy=".1em">1:1</text><text class="unit" x="190" y="234">met Omar</text></svg></div>
+      <div class="pt-body">
+        <h3>Personal training <span>jouw eigen moment</span></h3>
+        <p class="meta"><span>geen vaste plek op de klok</span><span>prijs op aanvraag</span></p>
+        <p>Eén op één met Omar, op een moment dat jou past.</p>
+        <ul class="pt-list">
+          <li><b>100% op jou afgestemd</b>Elke oefening en techniek afgestemd op jouw niveau en doelen.</li>
+          <li><b>Flexibel inplannen</b>Geen vaste lestijden.</li>
+          <li><b>Snellere vooruitgang</b>Directe feedback en gerichte correcties.</li>
+          <li><b>Veilige leeromgeving</b>Voor beginners die rustig willen opbouwen of gevorderden die aan specifieke technieken werken.</li>
+        </ul>
+        <a class="btn btn-ghost" href="#" data-demo="pt">Personal training plannen</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 00:30 ─────────────────────────────────────────── -->
+<section id="ronde" class="sec" aria-labelledby="ronde-h">
+  <div class="wrap ronde-grid">
+    <div class="ronde-copy">
+      <p class="tc"><span class="tc-t">00:30</span><span class="tc-n">Eén ronde</span></p>
+      <h2 id="ronde-h">Probeer één ronde</h2>
+      <p class="big-p">Drie minuten klinkt kort. Zet de klok aan en blijf bewegen — schaduwboksen, touwtjespringen of gewoon losjes op de plaats. Daarna krijg je één minuut rust.</p>
+      <p>Zo voelt een ronde. In de les hoef je niet op de klok te letten: Omar houdt de tijd bij en jij hoeft alleen maar door te gaan, op je eigen tempo. Lukt drie minuten nog niet? Begin met één.</p>
+      <ul class="legend">
+        <li class="key key-work"><i aria-hidden="true"></i>buitenring: werk</li>
+        <li class="key key-rest"><i aria-hidden="true"></i>binnenring: rust</li>
+        <li class="key key-ten"><i aria-hidden="true"></i>streepje: laatste 10 seconden</li>
+      </ul>
+    </div>
+
+    <div class="timer" id="timer" role="group" aria-labelledby="ronde-h" data-phase="idle">
+      <noscript><p class="note">De rondeklok werkt met JavaScript. Zonder kun je gewoon een keukenwekker op drie minuten zetten.</p></noscript>
+      <div class="timer-face">
+        <svg class="ring ring-timer" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><g class="ticks"><line x1="200" y1="21" x2="200" y2="9" class="t-long"/><line x1="219.23" y1="17.01" x2="219.96" y2="10.05"/><line x1="238.26" y1="20.02" x2="239.71" y2="13.17"/><line x1="256.86" y1="25.01" x2="259.02" y2="18.35"/><line x1="274.84" y1="31.91" x2="277.69" y2="25.51"/><line x1="289.5" y1="44.98" x2="295.5" y2="34.59" class="t-long"/><line x1="308.15" y1="51.14" x2="312.27" y2="45.48"/><line x1="323.12" y1="63.26" x2="327.8" y2="58.06"/><line x1="336.74" y1="76.88" x2="341.94" y2="72.2"/><line x1="348.86" y1="91.85" x2="354.52" y2="87.73"/><line x1="355.02" y1="110.5" x2="365.41" y2="104.5" class="t-long"/><line x1="368.09" y1="125.16" x2="374.49" y2="122.31"/><line x1="374.99" y1="143.14" x2="381.65" y2="140.98"/><line x1="379.98" y1="161.74" x2="386.83" y2="160.29"/><line x1="382.99" y1="180.77" x2="389.95" y2="180.04"/><line x1="379" y1="200" x2="391" y2="200" class="t-long"/><line x1="382.99" y1="219.23" x2="389.95" y2="219.96"/><line x1="379.98" y1="238.26" x2="386.83" y2="239.71"/><line x1="374.99" y1="256.86" x2="381.65" y2="259.02"/><line x1="368.09" y1="274.84" x2="374.49" y2="277.69"/><line x1="355.02" y1="289.5" x2="365.41" y2="295.5" class="t-long"/><line x1="348.86" y1="308.15" x2="354.52" y2="312.27"/><line x1="336.74" y1="323.12" x2="341.94" y2="327.8"/><line x1="323.12" y1="336.74" x2="327.8" y2="341.94"/><line x1="308.15" y1="348.86" x2="312.27" y2="354.52"/><line x1="289.5" y1="355.02" x2="295.5" y2="365.41" class="t-long"/><line x1="274.84" y1="368.09" x2="277.69" y2="374.49"/><line x1="256.86" y1="374.99" x2="259.02" y2="381.65"/><line x1="238.26" y1="379.98" x2="239.71" y2="386.83"/><line x1="219.23" y1="382.99" x2="219.96" y2="389.95"/><line x1="200" y1="379" x2="200" y2="391" class="t-long"/><line x1="180.77" y1="382.99" x2="180.04" y2="389.95"/><line x1="161.74" y1="379.98" x2="160.29" y2="386.83"/><line x1="143.14" y1="374.99" x2="140.98" y2="381.65"/><line x1="125.16" y1="368.09" x2="122.31" y2="374.49"/><line x1="110.5" y1="355.02" x2="104.5" y2="365.41" class="t-long"/><line x1="91.85" y1="348.86" x2="87.73" y2="354.52"/><line x1="76.88" y1="336.74" x2="72.2" y2="341.94"/><line x1="63.26" y1="323.12" x2="58.06" y2="327.8"/><line x1="51.14" y1="308.15" x2="45.48" y2="312.27"/><line x1="44.98" y1="289.5" x2="34.59" y2="295.5" class="t-long"/><line x1="31.91" y1="274.84" x2="25.51" y2="277.69"/><line x1="25.01" y1="256.86" x2="18.35" y2="259.02"/><line x1="20.02" y1="238.26" x2="13.17" y2="239.71"/><line x1="17.01" y1="219.23" x2="10.05" y2="219.96"/><line x1="21" y1="200" x2="9" y2="200" class="t-long"/><line x1="17.01" y1="180.77" x2="10.05" y2="180.04"/><line x1="20.02" y1="161.74" x2="13.17" y2="160.29"/><line x1="25.01" y1="143.14" x2="18.35" y2="140.98"/><line x1="31.91" y1="125.16" x2="25.51" y2="122.31"/><line x1="44.98" y1="110.5" x2="34.59" y2="104.5" class="t-long"/><line x1="51.14" y1="91.85" x2="45.48" y2="87.73"/><line x1="63.26" y1="76.88" x2="58.06" y2="72.2"/><line x1="76.88" y1="63.26" x2="72.2" y2="58.06"/><line x1="91.85" y1="51.14" x2="87.73" y2="45.48"/><line x1="110.5" y1="44.98" x2="104.5" y2="34.59" class="t-long"/><line x1="125.16" y1="31.91" x2="122.31" y2="25.51"/><line x1="143.14" y1="25.01" x2="140.98" y2="18.35"/><line x1="161.74" y1="20.02" x2="160.29" y2="13.17"/><line x1="180.77" y1="17.01" x2="180.04" y2="10.05"/></g><circle class="track track-w" cx="200" cy="200" r="158"/><circle class="track track-r" cx="200" cy="200" r="132"/><circle class="prog-w" id="t-work" cx="200" cy="200" r="158" pathLength="1000" transform="rotate(-90 200 200)" stroke-dasharray="0 1000"/><circle class="prog-r" id="t-rest" cx="200" cy="200" r="132" pathLength="1000" transform="rotate(-90 200 200)" stroke-dasharray="0 1000"/><line class="start" x1="200" y1="29" x2="200" y2="76"/><g id="t-ten-w" class="ten"><line x1="200" y1="29" x2="200" y2="55"/></g><g id="t-ten-r" class="ten" transform="rotate(300 200 200)"><line x1="200" y1="60" x2="200" y2="76"/></g></svg>
+        <div class="timer-text">
+          <p class="timer-phase" id="t-phase">Klaar om te starten</p>
+          <p class="timer-time" id="t-time" role="timer" aria-live="off" aria-label="Resterende tijd">3:00</p>
+          <p class="timer-sub" id="t-sub">daarna 1:00 rust</p>
+        </div>
+      </div>
+      <div class="timer-controls">
+        <fieldset class="seg">
+          <legend>Werktijd</legend>
+          <label><input type="radio" name="werk" value="1"><span>1 min</span></label>
+          <label><input type="radio" name="werk" value="2"><span>2 min</span></label>
+          <label><input type="radio" name="werk" value="3" checked><span>3 min</span></label>
+        </fieldset>
+        <div class="timer-btns">
+          <button type="button" class="btn btn-primary btn-lg" id="t-start">Start</button>
+          <button type="button" class="btn btn-ghost btn-lg" id="t-reset">Reset</button>
+        </div>
+        <label class="check"><input type="checkbox" id="t-bell"><span>Bel aan <small>(geluid bij start, laatste 10 seconden en einde)</small></span></label>
+      </div>
+      <p class="sr-only" id="t-live" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 00:40 ─────────────────────────────────────────── -->
+<section id="omar" class="sec sec-alt">
+  <div class="wrap omar-grid">
+    <figure class="omar-photo">
+      <img src="../../assets/img/omar-bw.jpg" alt="Omar Bouaali, trainer en eigenaar van OB Gym" width="1066" height="1600" loading="lazy">
+    </figure>
+    <div class="omar-copy">
+      <p class="tc"><span class="tc-t">00:40</span><span class="tc-n">De trainer</span></p>
+      <h2>Omar Bouaali</h2>
+      <div class="years">
+        <svg class="ring ring-years" viewBox="0 0 220 220" aria-hidden="true" focusable="false"><path class="yr draw" pathLength="1" style="--d:0s" d="M113.07 22.05A88 88 0 0 1 137.19 26.31"/><path class="yr draw" pathLength="1" style="--d:0.05s" d="M142.97 28.41A88 88 0 0 1 164.18 40.66"/><path class="yr draw" pathLength="1" style="--d:0.1s" d="M168.88 44.6A88 88 0 0 1 184.63 63.37"/><path class="yr draw" pathLength="1" style="--d:0.15s" d="M187.7 68.69A88 88 0 0 1 196.08 91.7"/><path class="yr draw" pathLength="1" style="--d:0.2s" d="M197.14 97.75A88 88 0 0 1 197.14 122.25"/><path class="yr draw" pathLength="1" style="--d:0.25s" d="M196.08 128.3A88 88 0 0 1 187.7 151.31"/><path class="yr draw" pathLength="1" style="--d:0.3s" d="M184.63 156.63A88 88 0 0 1 168.88 175.4"/><path class="yr draw" pathLength="1" style="--d:0.35s" d="M164.18 179.34A88 88 0 0 1 142.97 191.59"/><path class="yr draw" pathLength="1" style="--d:0.4s" d="M137.19 193.69A88 88 0 0 1 113.07 197.95"/><path class="yr draw" pathLength="1" style="--d:0.45s" d="M106.93 197.95A88 88 0 0 1 82.81 193.69"/><path class="yr draw" pathLength="1" style="--d:0.5s" d="M77.03 191.59A88 88 0 0 1 55.82 179.34"/><path class="yr draw" pathLength="1" style="--d:0.55s" d="M51.12 175.4A88 88 0 0 1 35.37 156.63"/><path class="yr draw" pathLength="1" style="--d:0.6s" d="M32.3 151.31A88 88 0 0 1 23.92 128.3"/><path class="yr draw" pathLength="1" style="--d:0.65s" d="M22.86 122.25A88 88 0 0 1 22.86 97.75"/><path class="yr draw" pathLength="1" style="--d:0.7s" d="M23.92 91.7A88 88 0 0 1 32.3 68.69"/><path class="yr-plus" d="M35.37 63.37A88 88 0 0 1 103.86 22.21"/><text class="big" x="110" y="110" dy=".3em">15+</text></svg>
+        <p><b>Meer dan 15 jaar op de klok.</b> Elk streepje is een jaar kickboksen; de ring is nog niet dicht.</p>
+      </div>
+      <p class="big-p">Omar Bouaali, de man achter OB Gym, is een gepassioneerde vechtsporter met meer dan 15 jaar ervaring in kickboksen.</p>
+      <p>Zijn reis begon op jonge leeftijd, gedreven door discipline, doorzettingsvermogen en een onuitputtelijke passie voor de sport. Omar heeft zich ontwikkeld tot een ervaren trainer die bekend staat om zijn unieke trainingsmethoden en persoonlijke benadering.</p>
+      <p>Bij OB Gym trainen we als familie, met respect, discipline en groei. Omar gelooft dat iedereen, ongeacht niveau of achtergrond, de kracht van vechtsporten kan ervaren. Zijn missie? Mensen helpen hun grenzen te verleggen en hun doelen te bereiken in een positieve, inspirerende omgeving.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 00:50 ─────────────────────────────────────────── -->
+<section id="rooster" class="sec">
+  <div class="wrap">
+    <p class="tc"><span class="tc-t">00:50</span><span class="tc-n">Rooster</span></p>
+    <div class="rooster-head">
+      <h2>Drie dagen, vaste tijden</h2>
+      <div>
+        <p>Lees de wijzerplaten als een gewone klok. Alle lessen worden gegeven door Omar Bouaali.</p>
+        <ul class="legend">
+          <li class="key key-j"><i aria-hidden="true"></i>binnenring, open: jeugd · 60 min</li>
+          <li class="key key-v"><i aria-hidden="true"></i>buitenring, dicht: volwassenen · 90 min</li>
+        </ul>
+      </div>
+    </div>
+
+    <ul class="dials">
+      <li data-day="0">
+        <svg class="ring ring-day" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><g class="ticks"><line x1="200" y1="73" x2="200" y2="63" class="t-long"/><line x1="265.5" y1="86.55" x2="268.5" y2="81.35"/><line x1="313.45" y1="134.5" x2="318.65" y2="131.5"/><line x1="327" y1="200" x2="337" y2="200" class="t-long"/><line x1="313.45" y1="265.5" x2="318.65" y2="268.5"/><line x1="265.5" y1="313.45" x2="268.5" y2="318.65"/><line x1="200" y1="327" x2="200" y2="337" class="t-long"/><line x1="134.5" y1="313.45" x2="131.5" y2="318.65"/><line x1="86.55" y1="265.5" x2="81.35" y2="268.5"/><line x1="73" y1="200" x2="63" y2="200" class="t-long"/><line x1="86.55" y1="134.5" x2="81.35" y2="131.5"/><line x1="134.5" y1="86.55" x2="131.5" y2="81.35"/></g><circle class="track" cx="200" cy="200" r="116"/><circle class="track" cx="200" cy="200" r="92"/><path class="arc-j draw" pathLength="1" d="M200 292A92 92 0 0 1 154 279.67"/><path class="arc-j-in draw" pathLength="1" d="M196.47 291.93A92 92 0 0 1 157.09 281.38"/><path class="arc-v draw" pathLength="1" style="--d:.35s" d="M142 300.46A116 116 0 0 1 87.95 230.02"/><text class="time" style="text-anchor:middle" x="200" y="354" dy=".35em">18:00</text><text class="time" style="text-anchor:end" x="127" y="326.44" dy=".35em">19:00</text><text class="time" style="text-anchor:end" x="58.97" y="237.79" dy=".35em">20:30</text><text class="day" x="200" y="200" dy=".36em">ma</text></svg>
+        <p class="dial-cap"><b>Maandag</b><span>jeugd 18:00 – 19:00</span><span>volwassenen 19:00 – 20:30</span></p>
+      </li>
+      <li data-day="2">
+        <svg class="ring ring-day" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><g class="ticks"><line x1="200" y1="73" x2="200" y2="63" class="t-long"/><line x1="265.5" y1="86.55" x2="268.5" y2="81.35"/><line x1="313.45" y1="134.5" x2="318.65" y2="131.5"/><line x1="327" y1="200" x2="337" y2="200" class="t-long"/><line x1="313.45" y1="265.5" x2="318.65" y2="268.5"/><line x1="265.5" y1="313.45" x2="268.5" y2="318.65"/><line x1="200" y1="327" x2="200" y2="337" class="t-long"/><line x1="134.5" y1="313.45" x2="131.5" y2="318.65"/><line x1="86.55" y1="265.5" x2="81.35" y2="268.5"/><line x1="73" y1="200" x2="63" y2="200" class="t-long"/><line x1="86.55" y1="134.5" x2="81.35" y2="131.5"/><line x1="134.5" y1="86.55" x2="131.5" y2="81.35"/></g><circle class="track" cx="200" cy="200" r="116"/><circle class="track" cx="200" cy="200" r="92"/><path class="arc-j draw" pathLength="1" d="M200 292A92 92 0 0 1 154 279.67"/><path class="arc-j-in draw" pathLength="1" d="M196.47 291.93A92 92 0 0 1 157.09 281.38"/><path class="arc-v draw" pathLength="1" style="--d:.35s" d="M142 300.46A116 116 0 0 1 87.95 230.02"/><text class="time" style="text-anchor:middle" x="200" y="354" dy=".35em">18:00</text><text class="time" style="text-anchor:end" x="127" y="326.44" dy=".35em">19:00</text><text class="time" style="text-anchor:end" x="58.97" y="237.79" dy=".35em">20:30</text><text class="day" x="200" y="200" dy=".36em">wo</text></svg>
+        <p class="dial-cap"><b>Woensdag</b><span>jeugd 18:00 – 19:00</span><span>volwassenen 19:00 – 20:30</span></p>
+      </li>
+      <li data-day="6">
+        <svg class="ring ring-day" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><g class="ticks"><line x1="200" y1="73" x2="200" y2="63" class="t-long"/><line x1="265.5" y1="86.55" x2="268.5" y2="81.35"/><line x1="313.45" y1="134.5" x2="318.65" y2="131.5"/><line x1="327" y1="200" x2="337" y2="200" class="t-long"/><line x1="313.45" y1="265.5" x2="318.65" y2="268.5"/><line x1="265.5" y1="313.45" x2="268.5" y2="318.65"/><line x1="200" y1="327" x2="200" y2="337" class="t-long"/><line x1="134.5" y1="313.45" x2="131.5" y2="318.65"/><line x1="86.55" y1="265.5" x2="81.35" y2="268.5"/><line x1="73" y1="200" x2="63" y2="200" class="t-long"/><line x1="86.55" y1="134.5" x2="81.35" y2="131.5"/><line x1="134.5" y1="86.55" x2="131.5" y2="81.35"/></g><circle class="track" cx="200" cy="200" r="116"/><circle class="track" cx="200" cy="200" r="92"/><path class="arc-j draw" pathLength="1" d="M154 120.33A92 92 0 0 1 200 108"/><path class="arc-j-in draw" pathLength="1" d="M157.09 118.62A92 92 0 0 1 196.47 108.07"/><path class="arc-v draw" pathLength="1" style="--d:.35s" d="M200 84A116 116 0 0 1 282.02 117.98"/><text class="time" style="text-anchor:end" x="127" y="73.56" dy=".35em">11:00</text><text class="time" style="text-anchor:middle" x="200" y="46" dy=".35em">12:00</text><text class="time" style="text-anchor:start" x="303.24" y="96.76" dy=".35em">13:30</text><text class="day" x="200" y="200" dy=".36em">zo</text></svg>
+        <p class="dial-cap"><b>Zondag</b><span>jeugd 11:00 – 12:00</span><span>volwassenen 12:00 – 13:30</span></p>
+      </li>
+    </ul>
+
+    <table class="rooster-table">
+      <caption>Lesrooster OB Gym <span id="r-status"></span></caption>
+      <thead>
+        <tr><th scope="col">Dag</th><th scope="col">Jeugd <small>t/m 14 jaar · 60 min</small></th><th scope="col">Volwassenen <small>15+ · 90 min</small></th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Maandag</th><td data-lesson="0"><span class="t">18:00 – 19:00</span></td><td data-lesson="1"><span class="t">19:00 – 20:30</span></td></tr>
+        <tr><th scope="row">Woensdag</th><td data-lesson="2"><span class="t">18:00 – 19:00</span></td><td data-lesson="3"><span class="t">19:00 – 20:30</span></td></tr>
+        <tr><th scope="row">Zondag</th><td data-lesson="4"><span class="t">11:00 – 12:00</span></td><td data-lesson="5"><span class="t">12:00 – 13:30</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 01:00 ─────────────────────────────────────────── -->
+<section id="tarieven" class="sec sec-alt">
+  <div class="wrap">
+    <p class="tc"><span class="tc-t">01:00</span><span class="tc-n">Tarieven</span></p>
+    <div class="tar-head">
+      <h2>Wat het kost</h2>
+      <p>Geen inschrijfgeld. Begin met een gratis proefles en kies daarna wat bij je past.</p>
+    </div>
+    <ul class="prices">
+      <li>
+        <div class="pr-name"><h3>Proefles</h3><p>Kennismaking met Omar, geen verplichtingen, handschoenen aanwezig.</p></div>
+        <p class="pr-price"><b>Gratis</b><span>eenmalig</span></p>
+      </li>
+      <li>
+        <div class="pr-name"><h3>Jeugd <small>t/m 14 jaar</small></h3><p>Onbeperkt jeugdtrainingen.</p></div>
+        <p class="pr-price"><b>€35</b><span>per maand</span></p>
+      </li>
+      <li class="pr-top">
+        <div class="pr-name"><h3>Volwassenen <small>15+</small> <span class="badge">Meest gekozen</span></h3><p>Onbeperkt lessen.</p></div>
+        <p class="pr-price"><b>€45</b><span>per maand</span></p>
+      </li>
+      <li>
+        <div class="pr-name"><h3>Strippenkaart</h3><p>1 jaar geldig, persoonlijk.</p></div>
+        <p class="pr-price"><b>€100</b><span>voor 10 lessen</span></p>
+      </li>
+      <li>
+        <div class="pr-name"><h3>Personal training</h3><p>Eén op één met Omar.</p></div>
+        <p class="pr-price"><b class="pr-word">Op aanvraag</b></p>
+      </li>
+    </ul>
+    <div class="tar-actions">
+      <a class="btn btn-primary" href="#" data-demo="whatsapp">Gratis proefles via WhatsApp</a>
+      <a class="btn btn-ghost" href="#" data-demo="aanmelden">Online aanmelden</a>
+    </div>
+  </div>
+</section>
+
+<!-- 01:10 ─────────────────────────────────────────── -->
+<section id="ervaringen" class="sec">
+  <div class="wrap">
+    <p class="tc"><span class="tc-t">01:10</span><span class="tc-n">Ervaringen</span></p>
+    <h2>Wat leden zeggen</h2>
+    <ol class="quotes">
+      <li><figure><blockquote><p>“Sinds ik hier train, merk ik echt verschil — niet alleen fysiek, maar ook mentaal. De trainer neemt de tijd voor je en zorgt ervoor dat je techniek én conditie vooruitgaan.”</p></blockquote><figcaption>Kamali Abali</figcaption></figure></li>
+      <li><figure><blockquote><p>“Wat deze plek bijzonder maakt, is dat iedereen zich hier welkom voelt, ongeacht leeftijd of niveau. Mijn kinderen van 5 en 11 trainen hier en leren discipline, doorzettingsvermogen en respect voor anderen.”</p></blockquote><figcaption>Taoufik El Bojaddaini</figcaption></figure></li>
+      <li><figure><blockquote><p>“Een perfecte mix van een training waar je veel leert en tot het gaatje gaat. Kortom, je gaat voldaan naar huis!”</p></blockquote><figcaption>Joesefien S.</figcaption></figure></li>
+      <li><figure><blockquote><p>“Wat hem onderscheidt, is de persoonlijke aandacht en de toewijding waarmee hij zijn sporters begeleidt. Hij focust sterk op techniek.”</p></blockquote><figcaption>Sander Blom</figcaption></figure></li>
+      <li><figure><blockquote><p>“Voor elk niveau een uitdaging, zowel op techniek als doorzettingsvermogen. De lessen van Omar zijn motiverend en inspirerend.”</p></blockquote><figcaption>Boaz</figcaption></figure></li>
+      <li><figure><blockquote><p>“Wat je tegenwoordig weinig meer ziet: echt persoonlijke aandacht. Omar staat stil bij hoe je je techniek uitvoert en corrigeert waar nodig.”</p></blockquote><figcaption>Ahmet Taspinar</figcaption></figure></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 01:20 ─────────────────────────────────────────── -->
+<section id="proefles" class="sec sec-alt">
+  <div class="wrap proef-grid">
+    <div>
+      <p class="tc"><span class="tc-t">01:20</span><span class="tc-n">Proefles</span></p>
+      <h2>Je eerste ronde is gratis</h2>
+      <p class="big-p">De eerste les is gratis en zonder verplichtingen. Proefles plannen gaat via WhatsApp; Omar plant hem met je in.</p>
+      <h3 class="h-small">Meenemen</h3>
+      <ul class="bring">
+        <li>sportkleding</li>
+        <li>een handdoek</li>
+        <li>een waterfles</li>
+      </ul>
+      <p>Bokshandschoenen en andere materialen zijn in de gym aanwezig.</p>
+      <a class="btn btn-primary btn-lg" href="#" data-demo="whatsapp">Gratis proefles via WhatsApp</a>
+    </div>
+
+    <form class="form" data-demo-form aria-labelledby="form-h">
+      <h3 id="form-h">Liever eerst een berichtje achterlaten?</h3>
+      <p class="note">Demonstratieformulier — er wordt niets verstuurd.</p>
+      <p class="field"><label for="f-naam">Je naam</label><input id="f-naam" name="naam" type="text" autocomplete="name" required></p>
+      <p class="field"><label for="f-wie">Voor wie is de proefles?</label>
+        <select id="f-wie" name="wie">
+          <option>Voor mezelf (volwassenen 15+)</option>
+          <option>Voor mijn kind (jeugd t/m 14 jaar)</option>
+          <option>Ik wil personal training</option>
+        </select></p>
+      <fieldset class="field days">
+        <legend>Welke dag past je het best?</legend>
+        <label><input type="radio" name="dag" value="ma" checked><span>maandag</span></label>
+        <label><input type="radio" name="dag" value="wo"><span>woensdag</span></label>
+        <label><input type="radio" name="dag" value="zo"><span>zondag</span></label>
+      </fieldset>
+      <button class="btn btn-ghost btn-lg" type="submit">Verstuur (demo)</button>
+    </form>
+  </div>
+</section>
+
+<!-- 01:30 ─────────────────────────────────────────── -->
+<section id="contact" class="sec">
+  <div class="wrap">
+    <p class="tc"><span class="tc-t">01:30</span><span class="tc-n">Contact</span></p>
+    <div class="contact-grid">
+      <div>
+        <h2>Kom langs in Nootdorp</h2>
+        <p class="big-p">OB Gym traint in de sportzaal van het bewegingscentrum.</p>
+      </div>
+      <dl class="contact-list">
+        <div>
+          <dt>Locatie</dt>
+          <dd><address>Bewegingscentrum Ipse de Bruggen<br>Achterom 1<br>2631 KE Nootdorp</address>
+            <a class="link-arrow" href="#" data-demo="route">Route bekijken</a></dd>
+        </div>
+        <div>
+          <dt>Bellen of appen</dt>
+          <dd><p class="phone">06 43966286</p><p>Appen is het snelst.</p>
+            <p class="row"><a class="btn btn-primary" href="#" data-demo="whatsapp">Gratis proefles via WhatsApp</a><a class="btn btn-ghost" href="#" data-demo="bellen">Bellen</a></p></dd>
+        </div>
+        <div>
+          <dt>Instagram</dt>
+          <dd><a class="link-arrow" href="#" data-demo="instagram">@obgym.official</a></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="../../assets/img/obgym-logo.png" alt="OB Gym" width="377" height="320" loading="lazy">
+    <p class="foot-claim">Train Hard. Fight Easy.<span>Werk, rust, opnieuw — maandag, woensdag en zondag in Nootdorp.</span></p>
+    <ul class="foot-nav">
+      <li><a href="#aanbod">Aanbod</a></li>
+      <li><a href="#rooster">Rooster</a></li>
+      <li><a href="#tarieven">Tarieven</a></li>
+      <li><a href="#proefles">Proefles</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="foot-small">OB Gym · kickboksschool in Nootdorp · Dit is een experimenteel ontwerp, niet de officiële website.</p>
+  </div>
+</footer>
+</body>
+</html>

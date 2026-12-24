@@ -1,0 +1,13 @@
+{
+  "name": "obgym-design-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "test": "playwright test --trace off",
+    "shots": "node tools/screenshots.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}
