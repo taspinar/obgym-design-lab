@@ -222,6 +222,11 @@ test.describe('anime: testomgeving en losse intro', () => {
     await expect(page.locator('#techniek svg.dw')).toHaveCount(6);
     await expect(page.locator('#techniek .dw-title').last()).toHaveText(/Uppercut\s*Blad 6\/6/i);
     await expect(page.locator('#techniek .dw-hit')).toHaveCount(1);
+    await expect(page.locator('#techniek .dw-arc')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Blauwdruk pen', exact: true }).click();
+    await expect(page.locator('#techniek .strip')).toHaveAttribute('data-style', 'blauwdruk-pen');
+    await expect(page.locator('#techniek svg.dw')).toHaveCount(6);
+    await expect(page.locator('#techniek .dw-arc')).toHaveCount(3);
     expect(await painted()).not.toBe(before);
     expect(problems).toEqual([]);
   });

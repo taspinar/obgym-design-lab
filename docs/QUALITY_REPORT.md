@@ -278,3 +278,11 @@ Ontwerp 14 is aangepast aan de teksten en lettertypen van de officiële website;
 - Playwright, lokaal in Chromium: 222 geslaagd, 0 mislukt.
 - Bekeken op 1440 en 390 px, twee combinaties: geen horizontale overloop, geen consolefouten.
   Het titelblok staat in een strook onder de grondlijn en valt niet over de voeten.
+
+### Aanvulling: blauwdruk pen
+
+- Playwright, lokaal in Chromium: 222 geslaagd, 0 mislukt.
+- Bekeken op 1440 en 390 px, twee combinaties: geen horizontale overloop, geen consolefouten.
+- Bekend: het raakpunt van de uppercut in `manifest.json` ligt boven het hoofd in plaats van op
+  de vuist. De werktekeningen van ontwerp 14 gebruiken daarom het gemeten punt uit `TRACK`;
+  het manifest zelf, dat ook de effecten van 15 en 16 voedt, is niet aangepast.

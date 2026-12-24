@@ -407,8 +407,8 @@ const STRIPS = [
   ['Jab, teep, jab, high kick', [['jab', 0], ['jab', 2], ['teep', 1], ['teep', 2], ['jab', 2], ['highkick', 3], ['highkick', 4], ['highkick', 7]]],
   ['Uppercut', [['uppercut', 0], ['uppercut', 1], ['uppercut', 2], ['uppercut', 3], ['uppercut', 4], ['uppercut', 6]]],
 ];
-const STYLES = [['kleur', 'Kleur'], ['lijn', 'Lijn'], ['silhouet', 'Silhouet'], ['blauwdruk', 'Blauwdruk'], ['blauwdruk-wit', 'Blauwdruk wit']];
-const INK = { lijn: [238, 241, 245], blauwdruk: [143, 180, 255], 'blauwdruk-wit': [244, 247, 252], silhouet: [220, 232, 255], hit: [255, 93, 104] };
+const STYLES = [['kleur', 'Kleur'], ['lijn', 'Lijn'], ['silhouet', 'Silhouet'], ['blauwdruk', 'Blauwdruk'], ['blauwdruk-wit', 'Blauwdruk wit'], ['blauwdruk-pen', 'Blauwdruk pen']];
+const INK = { lijn: [238, 241, 245], blauwdruk: [143, 180, 255], 'blauwdruk-wit': [244, 247, 252], 'blauwdruk-pen': [244, 247, 252], silhouet: [220, 232, 255], hit: [255, 93, 104] };
 // contouren: verschil met de buren, per kleurkanaal en in de vorm zelf
 function edges(src, w, h, rgb, fill) {
   const d = src.data, out = new ImageData(w, h), o = out.data;
@@ -425,10 +425,50 @@ function edges(src, w, h, rgb, fill) {
   }
   return out;
 }
+// Beide werktekeningen delen raster, kader, hulplijnen en titelblok.
+const DRAWING = new Set(['blauwdruk-wit', 'blauwdruk-pen']);
+// De baan van vuist of voet tot aan de treffer: per frame het punt in het frame (x, y in sprite-pixels),
+// met de hand gemeten in de tekeningen. De boog ertussen is een vloeiende lijn door die punten, dus een benadering.
+const TRACK = {
+  jab: [[153, 72], [146, 72], [207, 61]],
+  teep: [[190, 297], [153, 203], [204, 88]],
+  middlekick: [[228, 298], [154, 283], [162, 187], [182, 148], [245, 95]],
+  highkick: [[217, 298], [171, 287], [113, 201], [104, 170], [288, 19]],
+  uppercut: [[150, 143], [132, 160], [151, 112], [170, 27], [157, 13]],
+};
+// Pentekening: dunne contouren op dubbele resolutie en arcering in de donkere vlakken van de tekening.
+function pen(src, w, h, rgb) {
+  const d = src.data, out = new ImageData(w, h), o = out.data;
+  const v = (x, y, c) => { const i = (y * w + x) * 4, a = d[i + 3] / 255; return c === 3 ? d[i + 3] : d[i + c] * a; };
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+    let m = 0;
+    for (let c = 0; c < 4; c++) {
+      const gx = v(x + 1, y - 1, c) + 2 * v(x + 1, y, c) + v(x + 1, y + 1, c) - v(x - 1, y - 1, c) - 2 * v(x - 1, y, c) - v(x - 1, y + 1, c);
+      const gy = v(x - 1, y + 1, c) + 2 * v(x, y + 1, c) + v(x + 1, y + 1, c) - v(x - 1, y - 1, c) - 2 * v(x, y - 1, c) - v(x + 1, y - 1, c);
+      m = Math.max(m, Math.abs(gx) + Math.abs(gy));
+    }
+    const i = (y * w + x) * 4, a = d[i + 3] / 255;
+    let ink = clamp((m - 95) / 110);
+    if (a > 0.9) {
+      const lum = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2];
+      if (lum < 118 && (x + y) % 7 === 0) ink = Math.max(ink, lum < 66 ? 0.5 : 0.36);
+      if (lum < 66 && (x - y + 4096) % 7 === 0) ink = Math.max(ink, 0.5);
+    }
+    o[i] = rgb[0]; o[i + 1] = rgb[1]; o[i + 2] = rgb[2]; o[i + 3] = Math.max(ink, a * 0.04) * 255;
+  }
+  return out;
+}
 // Alle beelden van een strook krijgen hetzelfde formaat; `box` zegt waar het midden van de stand en de grond liggen.
 function paintFrame(canvas, img, def, f, style, hit, box, shift, prev) {
   const w = box.w, h = box.h, ctx = canvas.getContext('2d', { willReadFrequently: true });
   canvas.width = w; canvas.height = h;
+  if (style === 'blauwdruk-pen') {
+    canvas.width = w * 2; canvas.height = h * 2;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, f * def.w, 0, def.w, def.h, Math.round(box.x - def.ax - shift) * 2, (box.ground - def.ay) * 2, def.w * 2, def.h * 2);
+    ctx.putImageData(pen(ctx.getImageData(0, 0, w * 2, h * 2), w * 2, h * 2, INK[style]), 0, 0);
+    return;
+  }
   ctx.clearRect(0, 0, w, h);
   ctx.drawImage(img, f * def.w, 0, def.w, def.h, Math.round(box.x - def.ax - shift), box.ground - def.ay, def.w, def.h);
   if (style === 'kleur') return;
@@ -458,15 +498,28 @@ function paintFrame(canvas, img, def, f, style, hit, box, shift, prev) {
 // Werktekening over een beeld: raster met maatverdeling, grondlijn, middellijn van de stand en, op een raakbeeld,
 // de hoogte en het punt van de treffer. Alle maten komen uit de spritegegevens (manifest), niets is geschat.
 const NAME = { jab: 'Jab', teep: 'Teep', middlekick: 'Middle kick', highkick: 'High kick', uppercut: 'Uppercut' };
-function drawingOverlay(box, def, shift, hit, id) {
+function drawingOverlay(box, def, shift, hit, id, track, at) {
   const { w, h, x, ground } = box, m = 7;
   let ticks = '';
   for (let t = x % 50; t < w; t += 50) ticks += `M${t} ${h - m}v-6M${t} ${m}v6`;
   for (let t = ground % 50; t < h; t += 50) ticks += `M${m} ${t}h6M${w - m} ${t}h-6`;
   let strike = '';
-  if (hit && def.hit) {
-    const hx = x - shift + def.hit[0], hy = ground + def.hit[1];
+  if (hit && (at || def.hit)) {
+    // het raakpunt: het gemeten punt uit TRACK, anders dat uit het manifest
+    const hx = x - shift + (at ? at[0] - def.ax : def.hit[0]), hy = ground + (at ? at[1] - def.ay : def.hit[1]);
     strike = `<g class="dw-hit"><path d="M${m} ${hy}H${w - m}" stroke-dasharray="6 5"/><circle cx="${hx}" cy="${hy}" r="9"/><path d="M${hx - 15} ${hy}h30M${hx} ${hy - 15}v30"/></g>`;
+  }
+  const span = track ? track.slice(1).reduce((sum, q, k) => sum + Math.hypot(q[0] - track[k][0], q[1] - track[k][1]), 0) : 0;
+  if (span >= 40) {       // een korter stuk is kleiner dan de pijlpunt
+    // vloeiende lijn (Catmull-Rom) door de gemeten punten, met een pijlpunt in de richting van het laatste stuk
+    const p = track.map(([px, py]) => [x - def.ax - shift + px, ground - def.ay + py]);
+    let dd = `M${p[0][0]} ${p[0][1]}`;
+    for (let k = 0; k < p.length - 1; k++) {
+      const a = p[Math.max(k - 1, 0)], b = p[k], c = p[k + 1], e = p[Math.min(k + 2, p.length - 1)];
+      dd += `C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)} ${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)} ${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0]} ${c[1]}`;
+    }
+    const end = p[p.length - 1], from = p[p.length - 2], ang = Math.atan2(end[1] - from[1], end[0] - from[0]) * 180 / Math.PI;
+    strike += `<g class="dw-arc"><path d="${dd}" stroke-dasharray="7 5"/><circle cx="${p[0][0]}" cy="${p[0][1]}" r="4"/>${p.slice(1, -1).map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="2.2"/>`).join('')}<path class="dw-head" transform="translate(${end[0]} ${end[1]}) rotate(${ang.toFixed(1)})" d="M-13 -6L0 0L-13 6"/></g>`;
   }
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', 'dw'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
@@ -510,7 +563,7 @@ async function buildStrip(root, sprites) {
     const left = Math.max(...names.map(n => anims[n].ax + shiftOf(n))), right = Math.max(...names.map(n => anims[n].w - anims[n].ax - shiftOf(n)));
     const up = Math.max(...names.map(n => anims[n].ay)), down = Math.max(...names.map(n => anims[n].h - anims[n].ay));
     // de werktekening krijgt onder de grondlijn een strook voor het titelblok
-    const box = { w: Math.ceil(left + right), h: up + down + (sel.style === 'blauwdruk-wit' ? 44 : 0), x: Math.ceil(left), ground: up };
+    const box = { w: Math.ceil(left + right), h: up + down + (DRAWING.has(sel.style) ? 44 : 0), x: Math.ceil(left), ground: up };
     root.dataset.style = sel.style;
     list.textContent = '';
     list.dataset.count = frames.length;
@@ -525,11 +578,12 @@ async function buildStrip(root, sprites) {
       const before = i > 0 ? frames[i - 1] : null;
       paintFrame(canvas, imgs[name], def, f, sel.style, hit, box, shiftOf(name), before && { img: imgs[before[0]], def: anims[before[0]], f: before[1], shift: shiftOf(before[0]) });
       fig.append(canvas, n);
-      if (sel.style === 'blauwdruk-wit') {
+      if (DRAWING.has(sel.style)) {
         const tb = document.createElement('p');
         tb.className = 'dw-title'; tb.setAttribute('aria-hidden', 'true');
         [['OB Gym', 'dw-org'], [NAME[name] || name, ''], [`Blad ${i + 1}/${frames.length}`, '']].forEach(([t, c]) => { const s = document.createElement('span'); s.textContent = t; if (c) s.className = c; tb.append(s); });
-        fig.append(drawingOverlay(box, def, shiftOf(name), hit, `dw${i}`), tb);
+        const track = sel.style === 'blauwdruk-pen' && f > 0 && f <= def.impact && TRACK[name] ? TRACK[name].slice(0, f + 1) : null;
+        fig.append(drawingOverlay(box, def, shiftOf(name), hit, `dw${i}`, track, TRACK[name] && TRACK[name][def.impact]), tb);
       }
       li.append(fig); list.append(li);
     });
