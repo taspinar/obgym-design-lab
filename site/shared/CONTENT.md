@@ -76,6 +76,18 @@ Meenemen: sportkleding, een handdoek en een waterfles. Bokshandschoenen en ander
 - Instagram: @obgym.official
 - E-mail: via de officiële website (toon geen e-mailadres in het prototype)
 
+## Trainingsfilosofie (alleen deze bronnen, geen nieuwe claims)
+- "Bij OB Gym trainen we als familie, met respect, discipline en groei."
+- "Omar gelooft dat iedereen, ongeacht niveau of achtergrond, de kracht van vechtsporten kan ervaren."
+- "Zijn missie? Mensen helpen hun grenzen te verleggen en hun doelen te bereiken in een positieve, inspirerende omgeving."
+- Huisregels beginnen met: "Welkom bij OB Gym. Wij staan voor respect, discipline, veiligheid en ontwikkeling."
+- Formuleer effecten van training als filosofie of als ervaring van leden ("veel sporters merken..."), nooit als medische of psychologische belofte.
+
+## Sponsoren (alleen namen, geen logo's)
+"OB Gym is een sportschool waar respect en groei centraal staan. We trainen jong en oud, van beginner tot gevorderd, en bouwen aan een plek waar iedereen zich thuis voelt."
+Sponsors: JIDAI, HB Telecom, BNS Service en Onderhoud, AHAMI IT Consulting, Sander Blom.
+"Interesse om sponsor te worden? Omar bespreekt de mogelijkheden graag in een vrijblijvend gesprek." (knop: `data-demo="whatsapp"`)
+
 ## Beeldmateriaal (enige toegestane foto's)
 - `assets/img/omar-bw.jpg` — 1066×1600, zwart-wit, Omar lachend terwijl hij zijn handen bandageert, spot achter hem. Alt: "Omar Bouaali, trainer en eigenaar van OB Gym".
 - `assets/img/omar-kleur.jpg` — 1066×1600, kleur, warm zijlicht, zwarte handschoenen, Omar stoot. Alt: "Omar Bouaali tijdens een training bij OB Gym".

@@ -1,7 +1,10 @@
 # OB Gym Design Lab
 
-Zes experimentele, werkende websiteversies voor OB Gym (kickboksschool in
-Nootdorp), plus een Design Gallery om ze te vergelijken.
+Dertien experimentele, werkende websiteversies voor OB Gym (kickboksschool in
+Nootdorp), plus een Design Gallery en een vergelijkingspagina.
+
+Zes richtingen zijn zelfstandig door Claude bedacht (01–06), zes door Ahmet
+Taspinar samen met ChatGPT (07–12), en één combineert vier daarvan (13).
 
 > **Dit is niet de officiële website van OB Gym.** De echte website staat op
 > [obgym.nl](https://obgym.nl) en is voor dit project niet aangeraakt. Alle
@@ -18,14 +21,23 @@ Nootdorp), plus een Design Gallery om ze te vergelijken.
 | 04 De Bandage | https://taspinar.github.io/obgym-design-lab/concepts/concept-04/ |
 | 05 Het Affiche | https://taspinar.github.io/obgym-design-lab/concepts/concept-05/ |
 | 06 Voetenwerk | https://taspinar.github.io/obgym-design-lab/concepts/concept-06/ |
+| 07 The Art of Movement | https://taspinar.github.io/obgym-design-lab/concepts/art-of-movement/ |
+| 08 The Fight Blueprint | https://taspinar.github.io/obgym-design-lab/concepts/fight-blueprint/ |
+| 09 The Evolution of a Fighter | https://taspinar.github.io/obgym-design-lab/concepts/evolution-of-a-fighter/ |
+| 10 Rhythm of the Fight | https://taspinar.github.io/obgym-design-lab/concepts/rhythm-of-the-fight/ |
+| 11 One Corner. One Family. | https://taspinar.github.io/obgym-design-lab/concepts/one-corner-one-family/ |
+| 12 Beyond Impact | https://taspinar.github.io/obgym-design-lab/concepts/beyond-impact/ |
+| 13 The Art of Fighting | https://taspinar.github.io/obgym-design-lab/concepts/art-of-fighting/ |
+| Twee versies naast elkaar | https://taspinar.github.io/obgym-design-lab/compare/ |
 
 ## Documentatie
 - [Projectbrief](docs/PROJECT_BRIEF.md)
 - [Analyse van obgym.nl](docs/CURRENT_WEBSITE_ANALYSIS.md)
 - [Analyse van jidai.nl](docs/JIDAI_DESIGN_ANALYSIS.md)
 - [Creatief onderzoek](docs/CREATIVE_RESEARCH.md)
-- [De zes concepten](docs/DESIGN_CONCEPTS.md)
-- [Vergelijking](docs/CONCEPT_COMPARISON.md)
+- [De eerste zes concepten](docs/DESIGN_CONCEPTS.md)
+- [De zeven aanvullende concepten](docs/DESIGN_CONCEPTS_ROUND2.md)
+- [Vergelijking van alle dertien](docs/CONCEPT_COMPARISON_ALL.md) (ronde 1: [zes concepten](docs/CONCEPT_COMPARISON.md))
 - [Aanbeveling](docs/RECOMMENDATIONS.md)
 - [Kwaliteitscontrole](docs/QUALITY_REPORT.md)
 - Screenshots: [`docs/screenshots/`](docs/screenshots/)

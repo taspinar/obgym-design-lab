@@ -9,6 +9,13 @@
     ['concept-04', 'De Bandage'],
     ['concept-05', 'Het Affiche'],
     ['concept-06', 'Voetenwerk'],
+    ['art-of-movement', 'The Art of Movement'],
+    ['fight-blueprint', 'The Fight Blueprint'],
+    ['evolution-of-a-fighter', 'The Evolution of a Fighter'],
+    ['rhythm-of-the-fight', 'Rhythm of the Fight'],
+    ['one-corner-one-family', 'One Corner. One Family.'],
+    ['beyond-impact', 'Beyond Impact'],
+    ['art-of-fighting', 'The Art of Fighting'],
   ];
   const DEMO = {
     whatsapp: ['WhatsApp', 'Op de echte website opent deze knop WhatsApp met een vooraf ingevuld bericht aan OB Gym. Omar plant daarna je gratis proefles in.'],
@@ -20,7 +27,7 @@
     formulier: ['Formulier', 'Dit is een demonstratieformulier. Je gegevens worden niet verstuurd en niet opgeslagen.'],
   };
 
-  const here = location.pathname.match(/concepts\/(concept-\d+)/);
+  const here = location.pathname.match(/concepts\/([a-z0-9-]+)\//);
   const base = new URL('..', document.currentScript.src); // .../site-root/
   const idx = here ? CONCEPTS.findIndex(c => c[0] === here[1]) : -1;
 
@@ -30,7 +37,12 @@
   document.head.appendChild(css);
 
   function bar() {
-    if (idx < 0) return;
+    if (idx < 0 || window.self !== window.top) return; // geen strook in de vergelijkingsweergave
+    // De stijl van de strook staat hier inline, zodat de strook direct de juiste hoogte heeft
+    // en de pagina niet verspringt wanneer lab.css later binnenkomt.
+    const st = document.createElement('style');
+    st.textContent = `.oblab-bar { all: initial; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-sizing: border-box; width: 100%; min-height: 36px; padding: 6px 14px; background: #111; color: #f2f2f2; font: 500 13px/1.3 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; position: relative; z-index: 2147483000; } .oblab-bar * { box-sizing: border-box; font: inherit; color: inherit; } .oblab-bar a { text-decoration: none; padding: 4px 8px; border-radius: 4px; white-space: nowrap; } .oblab-bar a:hover { background: #2c2c2c; } .oblab-bar a:focus-visible, .oblab-dialog button:focus-visible { outline: 2px solid #ffd54a; outline-offset: 2px; } .oblab-back { font-weight: 700; } .oblab-note { text-align: center; color: #d0d0d0; min-width: 0; } .oblab-note b { font-weight: 700; color: #ffd54a; } .oblab-nav { display: flex; gap: 4px; } @media (max-width: 900px) { .oblab-nav a span { display: none; } } @media (max-width: 640px) { .oblab-note > span { display: none; } .oblab-bar { font-size: 12px; padding: 6px 8px; } }`;
+    document.head.appendChild(st);
     const prev = CONCEPTS[(idx + CONCEPTS.length - 1) % CONCEPTS.length];
     const next = CONCEPTS[(idx + 1) % CONCEPTS.length];
     const url = c => new URL(`concepts/${c[0]}/`, base).href;
@@ -39,7 +51,7 @@
     el.setAttribute('aria-label', 'Design Lab');
     el.innerHTML = `
       <a class="oblab-back" href="${base.href}">← Design Gallery</a>
-      <span class="oblab-note"><b>Experimenteel ontwerp ${idx + 1}/6 · ${CONCEPTS[idx][1]}</b><span> — niet de officiële website van OB Gym</span></span>
+      <span class="oblab-note"><b>Experimenteel ontwerp ${idx + 1}/${CONCEPTS.length} · ${CONCEPTS[idx][1]}</b><span> — niet de officiële website van OB Gym</span></span>
       <span class="oblab-nav">
         <a href="${url(prev)}" aria-label="Vorig concept: ${prev[1]}">‹ <span>${prev[1]}</span></a>
         <a href="${url(next)}" aria-label="Volgend concept: ${next[1]}"><span>${next[1]}</span> ›</a>

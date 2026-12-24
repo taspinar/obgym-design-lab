@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vergelijken — OB Gym Design Lab</title>
+<meta name="description" content="Twee experimentele websiteversies voor OB Gym naast elkaar bekijken. Niet de officiële website.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../gallery/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../gallery/style.css">
+<link rel="stylesheet" href="compare.css">
+</head>
+<body class="cmp">
+<a class="skip" href="#beeld">Naar de twee versies</a>
+
+<header class="top">
+  <p class="mark"><span>OB Gym</span> Design Lab</p>
+  <nav aria-label="Gallery">
+    <a href="../">← Alle concepten</a>
+  </nav>
+</header>
+
+<main>
+  <section class="cmp-head">
+    <h1>Twee versies naast elkaar</h1>
+    <p class="notice" role="note"><b>Experimenteel.</b> Ontwerpstudies, niet de officiële website van OB Gym. Er wordt niets verstuurd.</p>
+
+    <form class="cmp-controls" id="controls" onsubmit="return false">
+      <div class="cmp-pick">
+        <label for="kies-a">Links</label>
+        <select id="kies-a" name="a"></select>
+      </div>
+      <button type="button" id="wissel" class="cmp-btn" aria-label="Links en rechts omwisselen">⇄ <span>Wissel</span></button>
+      <div class="cmp-pick">
+        <label for="kies-b">Rechts</label>
+        <select id="kies-b" name="b"></select>
+      </div>
+      <fieldset class="cmp-seg">
+        <legend>Bekijk als</legend>
+        <label><input type="radio" name="v" value="phone" checked> <span>Telefoon</span></label>
+        <label><input type="radio" name="v" value="desktop"> <span>Computer</span></label>
+      </fieldset>
+    </form>
+
+    <div class="cmp-jump" role="group" aria-label="Spring in beide versies naar hetzelfde onderdeel">
+      <span>Ga in beide naar:</span>
+      <button type="button" data-go="top">Begin</button>
+      <button type="button" data-go="omar">Omar</button>
+      <button type="button" data-go="aanbod">Aanbod</button>
+      <button type="button" data-go="jeugd">Jeugd</button>
+      <button type="button" data-go="rooster">Rooster</button>
+      <button type="button" data-go="tarieven">Tarieven</button>
+      <button type="button" data-go="ervaringen">Ervaringen</button>
+      <button type="button" data-go="proefles">Proefles</button>
+    </div>
+  </section>
+
+  <section id="beeld" class="cmp-stage" data-view="phone" aria-label="De twee gekozen versies">
+    <div class="cmp-pane">
+      <p class="cmp-title"><b id="naam-a">De Bandage</b> <a id="open-a" href="../concepts/concept-04/">Open volledig →</a></p>
+      <div class="cmp-view"><iframe id="frame-a" title="Linker versie" src="../concepts/concept-04/"></iframe></div>
+    </div>
+    <div class="cmp-pane">
+      <p class="cmp-title"><b id="naam-b">The Art of Fighting</b> <a id="open-b" href="../concepts/art-of-fighting/">Open volledig →</a></p>
+      <div class="cmp-view"><iframe id="frame-b" title="Rechter versie" src="../concepts/art-of-fighting/"></iframe></div>
+    </div>
+  </section>
+  <noscript><p class="cmp-note">Zonder JavaScript zie je hier De Bandage en The Art of Fighting. Kies andere versies via <a href="../">de gallery</a>.</p></noscript>
+  <p class="cmp-note">Je kunt in beide versies gewoon scrollen en klikken. Op een smal scherm zijn ze verkleind; open een versie volledig om hem op ware grootte te zien.</p>
+</main>
+
+<footer class="foot">
+  <p><b>OB Gym Design Lab</b> · experimentele ontwerpstudies · december 2026</p>
+  <p>Niet de officiële website van OB Gym.</p>
+</footer>
+<script src="compare.js"></script>
+</body>
+</html>

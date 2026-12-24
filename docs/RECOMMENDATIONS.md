@@ -1,5 +1,58 @@
 # Aanbeveling
 
+> **Bijgewerkt na ronde 2 (dertien versies).** Het eerste deel hieronder is de
+> actuele aanbeveling. Daaronder staat, ongewijzigd, de aanbeveling van ronde 1.
+> Dit is een advies; de keuze is aan Omar en Ahmet. Er is geen eindversie gebouwd.
+
+## De drie met het meeste potentieel
+
+1. **11 One Corner. One Family.** Sluit het best aan op wie OB Gym nodig heeft:
+   ouders, kinderen, mensen die nog nooit gebokst hebben. De keuze "Wie ben jij?"
+   maakt van de pagina een persoonlijk antwoord en verkort de weg naar de proefles.
+   Zwakte: het minst spannend als sportbeeld, en afhankelijk van echte groepsfoto's.
+2. **04 De Bandage.** Nog steeds het meest eigen beeld: één voorwerp uit de zaal
+   dat alles bindt, met de foto van Omar die zijn handen wikkelt als hart. Zwakte:
+   de getekende gewikkelde hand, en technisch het kwetsbaarst.
+3. **05 Het Affiche.** Het sterkst buiten de website en het duidelijkst over wat,
+   wanneer en voor wie. Zwakte: druk, minder rustig voor ouders.
+
+Direct daarachter: **07 The Art of Movement**, vooral om zijn zes bewegingstekens.
+Als hoofdsite is het te donker en te abstract voor ouders, maar de tekens zijn het
+beste nieuwe grafische element van ronde 2 en horen in de eindversie thuis.
+
+## Over The Art of Fighting
+
+De voorlopige voorkeur van de opdrachtgever krijgt van mij geen plaats in de eerste
+drie. Dat is geen oordeel over de kwaliteit van de uitvoering, die is hoog. Het is
+wat de gebouwde versie laat zien: vijf tekens tegelijk verdunnen elkaar, elk
+onderdeel is sterker in zijn eigen concept, en op een telefoon vallen er twee bijna
+weg. De pagina is ook koeler dan OB Gym is. De stijlwissel bevestigt wel de
+voorkeur: A (Precision) is de sterkste van de drie.
+
+De richting is te redden met drie ingrepen: terug naar twee of drie tekens
+(bewegingsbaan, groeilijn, en het raster alleen waar het iets uitlegt), de warmte
+en de keuze "Wie ben jij?" van One Corner erbij, en echte fotografie.
+
+## Een combinatie die ik zou onderzoeken
+
+**De opbouw en de keuze van 11, de bewegingstekens van 07, en het drukwerk van 05.**
+Warm en duidelijk voor wie binnenkomt, met een eigen schrift voor de techniek, en
+een affiche voor het dorp. De band van 04 kan hierin de rol van de touwen overnemen
+als Omar dat beeld sterker vindt: het is dezelfde gedachte (lijnen die samenkomen)
+met een voorwerp dat nog meer van OB Gym is.
+
+## Minder geschikt als hoofdrichting
+
+12 Beyond Impact (te abstract), 10 Rhythm of the Fight (te luid voor ouders; wel
+sterk voor sociale media), 02 Slag voor Slag (wacht op beter beeld), 01 De Ronde
+(onderscheidt het minst), 09 Evolution (het idee kost de eerste indruk).
+
+De volledige onderbouwing staat in [CONCEPT_COMPARISON_ALL.md](CONCEPT_COMPARISON_ALL.md).
+
+---
+
+# Aanbeveling van ronde 1 (zes versies)
+
 ## Mijn voorkeur
 1. **04 De Bandage** — als kern van de identiteit.
 2. **05 Het Affiche** — als systeem voor informatie en voor alles buiten de website.

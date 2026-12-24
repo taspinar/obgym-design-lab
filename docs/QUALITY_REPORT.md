@@ -90,3 +90,77 @@ Gecontroleerd op 24 december 2026 tegen https://taspinar.github.io/obgym-design-
 - De deploy loopt via GitHub Actions: eerst de tests, daarna publicatie. Bij een
   falende test wordt er niet gepubliceerd.
 - Lighthouse is alleen lokaal gedraaid, niet tegen de live URL.
+
+---
+
+# Ronde 2: dertien versies
+
+Uitgevoerd op 24 december 2026, op dezelfde manier als ronde 1.
+
+## Playwright
+`npm test` draait nu 179 controles: 5 voor de gallery, 5 voor de vergelijkingspagina
+en 13 per concept (dertien concepten). Lokaal: **179 van 179 geslaagd.**
+
+Nieuw ten opzichte van ronde 1:
+
+- De zeven aanvullende versies moeten ook `#filosofie` en `#sponsoren` bevatten.
+- De vergelijkingspagina: twee versies kiezen, wisselen, in beide naar het rooster
+  springen, en geen dubbele Design Lab-strook in de vensters.
+
+## Lighthouse (mobiel, lokaal)
+| Pagina | Performance | Toegankelijkheid | Best practices | LCP | CLS |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Gallery | 100 | 100 | 100 | 0,9 s | 0 |
+| Vergelijken | 100 | 100 | 100 | 1,4 s | 0 |
+| 01 De Ronde | 100 | 100 | 100 | 1,2 s | 0,049 |
+| 02 Slag voor Slag | 100 | 100 | 100 | 0,9 s | 0 |
+| 03 Jaarringen | 100 | 100 | 100 | 1,1 s | 0,001 |
+| 04 De Bandage | 100 | 100 | 100 | 0,9 s | 0,001 |
+| 05 Het Affiche | 100 | 100 | 100 | 1,1 s | 0,046 |
+| 06 Voetenwerk | 100 | 100 | 100 | 1,2 s | 0,049 |
+| 07 The Art of Movement | 99 | 100 | 100 | 2,2 s | 0,049 |
+| 08 The Fight Blueprint | 100 | 100 | 100 | 1,2 s | 0,048 |
+| 09 The Evolution of a Fighter | 100 | 100 | 100 | 1,1 s | 0,047 |
+| 10 Rhythm of the Fight | 100 | 100 | 100 | 1,1 s | 0,049 |
+| 11 One Corner. One Family. | 100 | 100 | 100 | 1,1 s | 0,049 |
+| 12 Beyond Impact | 100 | 100 | 100 | 0,9 s | 0,049 |
+| 13 The Art of Fighting | 100 | 100 | 100 | 1,1 s | 0 |
+
+Gevonden en hersteld:
+
+- **07 The Art of Movement** scoorde eerst 87 met een verspringing van 0,24: de
+  cursieve letter in de kop en de labelletter kwamen later binnen en schoven de
+  tekst op. De vier letterbestanden worden nu vooraf geladen en vervangen de
+  reserve-letter niet meer achteraf.
+- **Gedeelde laag:** de Design Lab-strook kreeg zijn opmaak pas wanneer het
+  stijlblad binnen was en was tot die tijd hoger. De opmaak staat nu in het script
+  zelf. De resterende 0,049 is het invoegen van de strook; die bestaat op een echte
+  website niet.
+
+## Visuele controle
+Van elk van de zeven nieuwe versies is de volledige pagina bekeken op computer
+(1440 px) en als voorvertoning op telefoon (390 px); daarnaast de gallery, de
+vergelijkingspagina in drie toestanden, twee donkere hoofdstukken van 09 en de
+stijlen B en C van 13 op beide formaten. De bouwers hebben elk daarnaast twee tot
+drie rondes op 1440, 768, 390 en 360 px gedaan.
+
+Gevonden en hersteld: in de gallery viel de telefoonvoorvertoning over lange titels
+heen ("The Evolution of a Fighter", "One Corner. One Family.").
+
+Niet door mij op beeld bekeken: de zeven nieuwe versies op tabletbreedte (wel door
+de bouwers), en de volledige telefoonpagina's (wel de eerste schermen en de tests
+op 360 en 390 px).
+
+## Bekende beperkingen, ronde 2
+| Concept | Beperking |
+|---|---|
+| Alle | Zoals ronde 1: alleen Chromium, geen Safari, Firefox, echte telefoons of schermlezer. |
+| Alle | Twee foto's van Omar dragen alle dertien versies. De briefings vragen om meer beeld dan er is. |
+| 07 | De lijn over de foto is op het oog geplaatst. Op klein formaat lijken de tekens op elkaar. In de kijker is het teken op telefoon klein. |
+| 08 | Slepen op het bord is met muisgebaren getest, niet met een vinger op een echte telefoon. Op 360 px zijn de markeringen klein; de schuif en de knoppen werken daar beter. |
+| 09 | Het eerste scherm is bewust dun en bleek (lettergewicht 100). Zonder JavaScript staat het menu op telefoon als blok bovenaan. |
+| 10 | Het geluid is alleen technisch gecontroleerd (uit tot je het aanzet, stopt als je het uitzet), niet beluisterd. Geel staat op drie plaatsen buiten zijn betekenis. |
+| 11 | Bij een gekozen lijn zijn de andere labels in de tekening lichter (68%). Op telefoon zie je het hertekenen van de lijn alleen als je terugscrolt. |
+| 12 | Achter de grote koppen lopen ringen op 15–30% dekking. Het Jeugdfonds-logo is zwart-wit gemaakt om bij één accentkleur te blijven. Twee ledencitaten zijn in het impactveld samengevat (met naam); onder Ervaringen staan ze letterlijk. |
+| 13 | Het raster en de ritmebalk zijn op telefoon nauwelijks zichtbaar. De grafiek met ledenverhalen bestaat pas vanaf 1180 px; daaronder is het een lijst. Stijl B en C zijn minder uitgewerkt dan A. |
+| Inhoud | De uitleg bij technieken, afstanden en combinaties is algemene kickbokskennis en zo benoemd. Omar moet die nalezen. |

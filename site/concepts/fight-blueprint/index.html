@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OB Gym — The Fight Blueprint (experimenteel ontwerp)</title>
+<meta name="description" content="OB Gym, kickboksschool in Nootdorp. Eerst begrijpen waar je staat, dan kiezen wat je doet: kickboksen als speelboek van afstand, positie en keuze. Experimenteel ontwerp.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/archivo-narrow-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="../../shared/lab.js" defer></script>
+<script src="./script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+
+<!-- Notatie: één set tekens voor de hele site -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="m-you"><line x1="10" x2="21" stroke="currentColor" stroke-width="2.5"/><circle r="11" fill="currentColor"/></g>
+    <g id="m-partner"><line x1="10" x2="21" stroke="currentColor" stroke-width="2.5"/><circle r="9.75" style="fill:var(--sheet)" stroke="currentColor" stroke-width="2.5"/></g>
+    <g id="m-trainer"><line x1="12" x2="23" stroke="currentColor" stroke-width="2.5"/><rect x="-9" y="-9" width="18" height="18" transform="rotate(45)" fill="currentColor"/></g>
+    <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0 1.2 9.5 5 0 8.8z" fill="#14274e"/></marker>
+    <marker id="ah-acc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0 1.2 9.5 5 0 8.8z" fill="#e2491d"/></marker>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="-16 -16 32 32" width="26" height="26"><circle r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><circle r="5" fill="currentColor"/></svg></span>
+      <span class="brand-name">OB Gym</span>
+      <span class="brand-sub">Kickboksen · Nootdorp</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
+    <nav id="menu" class="nav" aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="#over">Over</a></li>
+        <li><a href="#filosofie">Filosofie</a></li>
+        <li><a href="#afstand">Afstand</a></li>
+        <li><a href="#omar">Omar</a></li>
+        <li><a href="#aanbod">Aanbod</a></li>
+        <li><a href="#rooster">Rooster</a></li>
+        <li><a href="#tarieven">Tarieven</a></li>
+        <li><a href="#ervaringen">Ervaringen</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-move head-cta" href="#" data-demo="whatsapp">Gratis proefles via WhatsApp</a>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<!-- ============ HERO ============ -->
+<section id="top" class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="plate">OB Gym — kickboksschool in Nootdorp</p>
+      <h1>Eerst begrijpen waar je staat. <span class="move">Dan kiezen wat je doet.</span></h1>
+      <p class="motto"><span>Train Hard. Fight Easy.</span></p>
+      <p class="lede"><strong>Kickboksen is ook nadenken.</strong> Over afstand, over timing, en over de keuze die daarop volgt. Bij OB Gym leer je niet alleen bewegen, je leert begrijpen wat je doet.</p>
+      <div class="hero-cta">
+        <a class="btn btn-move" href="#" data-demo="whatsapp">Gratis proefles via WhatsApp</a>
+        <a class="link-arrow" href="#afstand">Kies zelf je afstand</a>
+      </div>
+      <p class="hero-note">Je eerste les is gratis. Je hoeft niets te kunnen om te beginnen.</p>
+    </div>
+
+    <figure class="hero-fig fig">
+      <div class="hero-board">
+        <svg viewBox="0 0 700 600" role="img" aria-labelledby="fig1-t fig1-d">
+          <title id="fig1-t">Bovenaanzicht: jij, je partner en de trainer</title>
+          <desc id="fig1-d">Een gevulde stip (jij) met drie ringen eromheen: dichtbij, midden en ver. Een open stip (je partner) staat in de buitenste ring. Een oranje pijl laat jouw stap naar voren zien. Een ruit (de trainer) kijkt vanaf de zijkant naar jullie allebei.</desc>
+          <line class="hair d" x1="0" y1="310" x2="700" y2="310"/>
+          <circle class="ring dl" style="--i:0" pathLength="1" cx="230" cy="310" r="80"/>
+          <circle class="ring dl" style="--i:2" pathLength="1" cx="230" cy="310" r="170"/>
+          <circle class="ring dl" style="--i:4" pathLength="1" cx="230" cy="310" r="270"/>
+          <g class="d" style="--i:7">
+            <line class="sight" x1="462" y1="548" x2="240" y2="322"/>
+            <line class="sight" x1="462" y1="548" x2="458" y2="324"/>
+          </g>
+          <g class="ink d" style="--i:6">
+            <use href="#m-you" transform="translate(230 310)"/>
+            <use href="#m-partner" transform="translate(455 310) rotate(180)"/>
+          </g>
+          <use class="ink d" style="--i:7" href="#m-trainer" transform="translate(462 548) rotate(-110)"/>
+          <line class="arrow-move d" style="--i:9" x1="258" y1="310" x2="328" y2="310" marker-end="url(#ah-acc)"/>
+          <g class="d" style="--i:10">
+            <text class="t t-ring" x="230" y="218" text-anchor="middle">dichtbij</text>
+            <text class="t t-ring" x="230" y="128" text-anchor="middle">midden</text>
+            <text class="t t-ring" x="230" y="28" text-anchor="middle">ver</text>
+          </g>
+          <g class="d" style="--i:11">
+            <text class="t t-b" x="230" y="348" text-anchor="middle">jij</text>
+            <text class="t t-b" x="455" y="348" text-anchor="middle">je partner</text>
+            <text class="t t-move" x="293" y="294" text-anchor="middle">jouw stap</text>
+            <text class="t t-b" x="440" y="553" text-anchor="end">de trainer</text>
+          </g>
+        </svg>
+        <div class="hero-photo d" style="--i:12">
+          <div class="duo"><img src="../../assets/img/omar-bw.jpg" alt="Omar Bouaali, trainer en eigenaar van OB Gym" width="1066" height="1600" fetchpriority="high"></div>
+        </div>
+      </div>
+      <figcaption>
+        <span class="fig-no">Fig. 1</span>
+        <span>Je partner staat <b>ver</b>. Eén stap van jou en hij staat in het <b>midden</b>: daar reikt je stoot. <span class="cap-trainer"><i class="mk mk-trainer" aria-hidden="true"></i> De trainer: ziet wat jij nog niet ziet.</span></span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ OVER + LEGENDA ============ -->
+<section id="over" class="sec">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <p class="plate">01 — Over OB Gym</p>
+      <h2>Eén trainer, één hechte groep, echte techniek.</h2>
+    </header>
+    <div class="sec-body">
+      <p class="big">Bij OB Gym in Nootdorp traint iedereen op eigen niveau, van jeugd t/m 14 tot volwassenen. Je eerste les is gratis.</p>
+      <p>OB Gym is geen agressieve vechtsportschool. Het is een plek waar je jezelf ontwikkelt, ongeacht leeftijd, achtergrond of niveau: professioneel én familiair. Omar Bouaali geeft alle lessen zelf. Hij legt uit waarom een techniek werkt, zodat je niet alleen beweegt maar ook snapt wat je doet.</p>
+
+      <div class="legend fig">
+        <div class="legend-head">
+          <p class="plate">Legenda</p>
+          <p>Deze site is getekend als het speelboek van een trainer: van bovenaf. Zes tekens, meer niet. Ken je deze, dan lees je elke tekening hieronder.</p>
+        </div>
+        <ul class="legend-list">
+          <li class="d" style="--i:1"><svg viewBox="0 0 72 44" aria-hidden="true"><use class="ink" href="#m-you" transform="translate(30 22)"/></svg><div><b>Jij</b><span>Het streepje wijst waar je naar kijkt.</span></div></li>
+          <li class="d" style="--i:2"><svg viewBox="0 0 72 44" aria-hidden="true"><use class="ink" href="#m-partner" transform="translate(42 22) rotate(180)"/></svg><div><b>Je partner</b><span>Met wie je oefent. Geen tegenstander.</span></div></li>
+          <li class="d" style="--i:3"><svg viewBox="0 0 72 44" aria-hidden="true"><use class="ink" href="#m-trainer" transform="translate(30 22)"/></svg><div><b>De trainer</b><span>Omar. Kijkt mee en stuurt bij.</span></div></li>
+          <li class="d" style="--i:4"><svg viewBox="0 0 72 44" aria-hidden="true"><circle class="ring" cx="14" cy="22" r="14"/><circle class="ring" cx="14" cy="22" r="30"/><circle class="ring" cx="14" cy="22" r="48"/><circle class="ink" cx="14" cy="22" r="5" fill="currentColor"/></svg><div><b>Drie afstanden</b><span>Dichtbij, midden en ver, gemeten vanaf jou.</span></div></li>
+          <li class="d" style="--i:5"><svg viewBox="0 0 72 44" aria-hidden="true"><line class="arrow-move" x1="8" y1="14" x2="62" y2="14" marker-end="url(#ah-acc)"/><line class="arrow-partner" x1="8" y1="31" x2="62" y2="31" marker-end="url(#ah)"/></svg><div><b>Pijlen</b><span>Doorgetrokken: jij beweegt. Gestreept: je partner beweegt.</span></div></li>
+          <li class="d" style="--i:6"><svg viewBox="0 0 72 44" aria-hidden="true"><g class="stepmark"><circle cx="16" cy="22" r="9"/><text x="16" y="26" text-anchor="middle">1</text><circle cx="36" cy="22" r="9"/><text x="36" y="26" text-anchor="middle">2</text><circle cx="56" cy="22" r="9"/><text x="56" y="26" text-anchor="middle">3</text></g></svg><div><b>Volgorde</b><span>De stappen van een combinatie.</span></div></li>
+        </ul>
+        <p class="legend-key"><i class="swatch" aria-hidden="true"></i> Eén kleur heeft een vaste betekenis: <strong class="move">oranje is jouw keuze of jouw beweging.</strong> Al het andere is inkt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FILOSOFIE ============ -->
+<section id="filosofie" class="sec">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <p class="plate">02 — Trainingsfilosofie</p>
+      <h2>Kracht begint met begrijpen.</h2>
+      <p class="margin-note">“Welkom bij OB Gym. Wij staan voor respect, discipline, veiligheid en ontwikkeling.”<span>Zo beginnen de huisregels.</span></p>
+    </header>
+    <div class="sec-body">
+      <div class="principles">
+        <article class="principle fig">
+          <svg viewBox="0 0 240 150" aria-hidden="true">
+            <circle class="ring dl" style="--i:0" pathLength="1" cx="84" cy="75" r="26"/>
+            <circle class="ring dl" style="--i:1" pathLength="1" cx="84" cy="75" r="50"/>
+            <circle class="ring dl" style="--i:2" pathLength="1" cx="84" cy="75" r="74"/>
+            <g class="ink d" style="--i:4"><use href="#m-you" transform="translate(84 75) scale(.8)"/><use href="#m-partner" transform="translate(196 75) rotate(180) scale(.8)"/></g>
+          </svg>
+          <p class="fig-no">Fig. 2a</p>
+          <h3>Inzicht</h3>
+          <p>Weten waar je staat en wat daar kan. Wie de afstand leest, hoeft niet te gokken.</p>
+        </article>
+        <article class="principle fig">
+          <svg viewBox="0 0 240 150" aria-hidden="true">
+            <g class="ink d" style="--i:0"><use href="#m-you" transform="translate(44 75) scale(.8)"/><use href="#m-partner" transform="translate(196 75) rotate(180) scale(.8)"/></g>
+            <line class="arrow-move dl d" style="--i:2" pathLength="1" x1="66" y1="75" x2="150" y2="75" marker-end="url(#ah-acc)"/>
+            <line class="stopbar d" style="--i:5" x1="158" y1="60" x2="158" y2="90"/>
+          </svg>
+          <p class="fig-no">Fig. 2b</p>
+          <h3>Controle</h3>
+          <p>Een techniek die stopt waar jij dat wilt. Eerst zuiver, dan pas hard.</p>
+        </article>
+        <article class="principle fig">
+          <svg viewBox="0 0 240 150" aria-hidden="true">
+            <line class="hair d" style="--i:0" x1="30" y1="75" x2="210" y2="75"/>
+            <g class="ink d" style="--i:2"><use href="#m-you" transform="translate(84 75) scale(.8)"/><use href="#m-partner" transform="translate(156 75) rotate(180) scale(.8)"/></g>
+            <path class="bracket dl" style="--i:4" pathLength="1" d="M84 104v10h72v-10"/>
+          </svg>
+          <p class="fig-no">Fig. 2c</p>
+          <h3>Respect</h3>
+          <p>Je staat tegenover elkaar, maar je traint samen. Je partner maakt jou beter, en jij je partner.</p>
+        </article>
+      </div>
+      <div class="quotes-phil">
+        <blockquote><p>“Bij OB Gym trainen we als familie, met respect, discipline en groei.”</p></blockquote>
+        <blockquote><p>“Omar gelooft dat iedereen, ongeacht niveau of achtergrond, de kracht van vechtsporten kan ervaren.”</p></blockquote>
+        <blockquote><p>“Zijn missie? Mensen helpen hun grenzen te verleggen en hun doelen te bereiken in een positieve, inspirerende omgeving.”</p></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AFSTANDSBORD ============ -->
+<section id="afstand" class="sec sec-board">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <p class="plate">03 — Het afstandsbord</p>
+      <h2>Kies je afstand.</h2>
+      <p>De eerste vraag in kickboksen is niet <em>hoe hard</em>, maar <em>hoe ver</em>. Schuif je partner dichterbij of verder weg en kijk wat er dan past.</p>
+      <p class="margin-note">Algemene uitleg van de basis.<span>In de les kijkt Omar wat bij jou past.</span></p>
+    </header>
+
+    <div class="sec-body">
+      <div class="board-wrap">
+        <div class="tabs" role="tablist" aria-label="Afstandsbord">
+          <button type="button" role="tab" id="tab-afstand" aria-controls="paneel-afstand" aria-selected="true">Kies je afstand</button>
+          <button type="button" role="tab" id="tab-combi" aria-controls="paneel-combi" aria-selected="false" tabindex="-1">Een combinatie lezen</button>
+        </div>
+
+        <!-- Paneel 1 -->
+        <div class="panel" id="paneel-afstand" role="tabpanel" aria-labelledby="tab-afstand" tabindex="0">
+          <h3 class="nojs-only">Kies je afstand</h3>
+          <div class="board" id="board" data-zone="midden">
+            <svg id="board-svg" viewBox="0 0 600 300" role="img" aria-labelledby="b1-t b1-d">
+              <title id="b1-t">Afstandsbord, van bovenaf</title>
+              <desc id="b1-d">Jij staat links als gevulde stip. Om je heen drie ringen: dichtbij, midden en ver. Je partner is de open stip die je naar links en rechts verplaatst.</desc>
+              <g class="bands">
+                <circle class="band" data-band="dichtbij" cx="110" cy="150" r="60" stroke-width="120"/>
+                <circle class="band" data-band="midden" cx="110" cy="150" r="170" stroke-width="100"/>
+                <circle class="band" data-band="ver" cx="110" cy="150" r="280" stroke-width="120"/>
+              </g>
+              <line class="hair" x1="0" y1="150" x2="600" y2="150"/>
+              <circle class="ring" cx="110" cy="150" r="120"/>
+              <circle class="ring" cx="110" cy="150" r="220"/>
+              <circle class="ring" cx="110" cy="150" r="340"/>
+              <line class="reach" id="b1-reach" x1="128" y1="150" x2="260" y2="150"/>
+              <use class="ink" href="#m-you" transform="translate(110 150) scale(1.3)"/>
+              <text class="t t-b" x="110" y="194" text-anchor="middle">jij</text>
+              <g id="b1-partner" class="partner" style="transform:translate(280px,150px)">
+                <circle class="grab" r="30"/>
+                <use class="ink" href="#m-partner" transform="rotate(180) scale(1.3)"/>
+                <text class="t t-b" y="44" text-anchor="middle">je partner</text>
+                <path class="grip" d="M-8 -34l-7 6 7 6M8 -34l7 6-7 6"/>
+              </g>
+            </svg>
+            <div class="zones" role="group" aria-label="Zet je partner op een afstand">
+              <button type="button" data-set="dichtbij" aria-pressed="false">Dichtbij</button>
+              <button type="button" data-set="midden" aria-pressed="true">Midden</button>
+              <button type="button" data-set="ver" aria-pressed="false">Ver</button>
+              <button type="button" data-set="buiten" aria-pressed="false">Buiten bereik</button>
+            </div>
+            <div class="slider">
+              <label for="afstand-slider">Afstand tot je partner</label>
+              <input id="afstand-slider" type="range" min="160" max="570" step="2" value="280" aria-valuetext="midden">
+              <p class="hint">Sleep de open stip, gebruik de schuif of de pijltjestoetsen.</p>
+            </div>
+          </div>
+
+          <div class="readout">
+            <div class="ro-live" aria-live="polite" aria-atomic="true">
+              <p class="ro-zone"><span class="plate">Afstand</span><strong id="ro-zone">Midden</strong></p>
+              <p class="ro-say" id="ro-say">Je arm reikt precies. Hier werk je met je handen: jab en directe.</p>
+            </div>
+            <p class="plate ro-tech-h">Wat past hier?</p>
+            <ul class="tech" id="ro-tech">
+              <li data-zone="ver">Teep <small>voorwaartse trap</small></li>
+              <li data-zone="ver">Low kick <small>trap op het bovenbeen</small></li>
+              <li data-zone="midden" class="on">Jab <small>voorste hand, recht</small></li>
+              <li data-zone="midden" class="on">Directe <small>achterste hand, recht</small></li>
+              <li data-zone="dichtbij">Hoek <small>korte stoot van opzij</small></li>
+              <li data-zone="dichtbij">Knie <small>van heel dichtbij</small></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Paneel 2 -->
+        <div class="panel" id="paneel-combi" role="tabpanel" aria-labelledby="tab-combi" tabindex="0">
+          <h3 class="nojs-only">Een combinatie lezen: jab, directe, low kick</h3>
+          <div class="board" id="combo" data-step="0" data-zone="ver">
+            <svg viewBox="0 0 600 300" role="img" aria-labelledby="b2-t b2-d">
+              <title id="b2-t">Een combinatie in drie stappen, van bovenaf</title>
+              <desc id="b2-d">Jij en je partner op het afstandsbord. Bij elke stap verplaatsen de stippen en verandert de afstand. De tekst ernaast beschrijft elke stap.</desc>
+              <line class="hair" x1="0" y1="150" x2="600" y2="150"/>
+              <g id="c-you" class="mover" style="transform:translate(110px,150px)">
+                <circle class="band" data-band="dichtbij" r="60" stroke-width="120"/>
+                <circle class="band" data-band="midden" r="170" stroke-width="100"/>
+                <circle class="band" data-band="ver" r="280" stroke-width="120"/>
+                <circle class="ring" r="120"/>
+                <circle class="ring" r="220"/>
+                <circle class="ring" r="340"/>
+                <text class="t t-ring" x="60" y="122" text-anchor="middle">dichtbij</text>
+                <text class="t t-ring" x="170" y="122" text-anchor="middle">midden</text>
+                <text class="t t-ring" x="280" y="122" text-anchor="middle">ver</text>
+              </g>
+              <line class="arrow-move step-arrow" data-from="1" x1="126" y1="150" x2="192" y2="150" marker-end="url(#ah-acc)"/>
+              <line class="arrow-partner step-arrow" data-from="3" x1="414" y1="150" x2="446" y2="150" marker-end="url(#ah)"/>
+              <g id="c-youmark" class="mover" style="transform:translate(110px,150px)">
+                <use class="ink" href="#m-you" transform="scale(1.3)"/>
+                <text class="t t-b" y="44" text-anchor="middle">jij</text>
+              </g>
+              <g id="c-partner" class="mover" style="transform:translate(410px,150px)">
+                <use class="ink" href="#m-partner" transform="rotate(180) scale(1.3)"/>
+                <text class="t t-b" y="44" text-anchor="middle">je partner</text>
+              </g>
+              <g class="steplabel" data-at="1" transform="translate(310 104)"><g class="stepmark"><circle cx="-22" cy="0" r="11"/><text x="-22" y="4.5" text-anchor="middle">1</text></g><text class="t t-move" x="-4" y="5">jab</text></g>
+              <g class="steplabel" data-at="2" transform="translate(310 104)"><g class="stepmark"><circle cx="-36" cy="0" r="11"/><text x="-36" y="4.5" text-anchor="middle">2</text></g><text class="t t-move" x="-18" y="5">directe</text></g>
+              <g class="steplabel" data-at="3" transform="translate(345 104)"><g class="stepmark"><circle cx="-40" cy="0" r="11"/><text x="-40" y="4.5" text-anchor="middle">3</text></g><text class="t t-move" x="-22" y="5">low kick</text></g>
+            </svg>
+            <div class="stepper">
+              <button type="button" id="c-prev" class="btn btn-line" disabled>Vorige</button>
+              <p class="step-count" id="c-count">Begin</p>
+              <button type="button" id="c-next" class="btn btn-ink">Volgende</button>
+            </div>
+          </div>
+
+          <div class="readout">
+            <div class="ro-live js-only" aria-live="polite" aria-atomic="true">
+              <p class="ro-zone"><span class="plate">Afstand</span><strong id="c-zone">Ver</strong></p>
+              <p class="ro-say" id="c-say">De beginstand. Je partner staat ver: te ver voor een stoot. Druk op Volgende.</p>
+            </div>
+            <ol class="combo-steps" id="c-list">
+              <li data-step="1"><b>Jab.</b> Jij stapt in (doorgetrokken pijl) en stoot met je voorste hand. De afstand wordt <em>midden</em>.</li>
+              <li data-step="2"><b>Directe.</b> Niemand verplaatst. Op dezelfde afstand volgt meteen je achterste hand: <em>midden</em>.</li>
+              <li data-step="3"><b>Low kick.</b> Je partner stapt terug (gestreepte pijl). Nu is het <em>ver</em>: te ver voor een derde stoot, precies goed voor een trap.</li>
+            </ol>
+          </div>
+        </div>
+
+        <table class="zone-table">
+          <caption>De drie afstanden en wat daar past</caption>
+          <thead><tr><th scope="col">Afstand</th><th scope="col">Technieken</th><th scope="col">De keuze</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Ver</th><td>Teep, low kick</td><td>Te ver voor een stoot: eerst een stap, of een trap.</td></tr>
+            <tr><th scope="row">Midden</th><td>Jab, directe</td><td>Je arm reikt precies. Hier werk je met je handen.</td></tr>
+            <tr><th scope="row">Dichtbij</th><td>Hoek, knie</td><td>Geen ruimte voor een lange stoot. Kort en compact.</td></tr>
+          </tbody>
+        </table>
+        <p class="disclaimer">Dit is algemene uitleg over de basis van kickboksen, geen analyse van een persoon. In de les kijkt Omar wat bij jou past.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OMAR ============ -->
+<section id="omar" class="sec">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <p class="plate">04 — De trainer</p>
+      <h2><i class="mk mk-trainer" aria-hidden="true"></i> Omar Bouaali</h2>
+      <p class="margin-note">15+ jaar ervaring in kickboksen.<span>Eigenaar en enige trainer van OB Gym.</span></p>
+    </header>
+    <div class="sec-body omar-grid">
+      <figure class="omar-fig fig">
+        <div class="duo annotated">
+          <img src="../../assets/img/omar-kleur.jpg" alt="Omar Bouaali tijdens een training bij OB Gym" width="1066" height="1600" loading="lazy">
+          <svg viewBox="0 0 1066 1600" aria-hidden="true">
+            <g class="note d" style="--i:1"><line x1="575" y1="262" x2="455" y2="362"/><circle cx="600" cy="240" r="46"/><text x="600" y="258" text-anchor="middle">1</text></g>
+            <g class="note d" style="--i:3"><line x1="150" y1="400" x2="262" y2="478"/><circle cx="122" cy="380" r="46"/><text x="122" y="398" text-anchor="middle">2</text></g>
+            <g class="note d" style="--i:5"><line x1="676" y1="962" x2="604" y2="760"/><circle cx="694" cy="996" r="46"/><text x="694" y="1014" text-anchor="middle">3</text></g>
+          </svg>
+        </div>
+        <figcaption><span class="fig-no">Fig. 3</span><span>Omar tijdens een training. De cijfers wijzen aan wat je op de foto ziet; het is geen meting.</span></figcaption>
+      </figure>
+      <div class="omar-text">
+        <p class="big">Omar Bouaali, de man achter OB Gym, is een gepassioneerde vechtsporter met meer dan 15 jaar ervaring in kickboksen.</p>
+        <p>Zijn reis begon op jonge leeftijd, gedreven door discipline, doorzettingsvermogen en een onuitputtelijke passie voor de sport. Omar heeft zich ontwikkeld tot een ervaren trainer die bekend staat om zijn unieke trainingsmethoden en persoonlijke benadering.</p>
+        <p>Bij OB Gym trainen we als familie, met respect, discipline en groei. Omar gelooft dat iedereen, ongeacht niveau of achtergrond, de kracht van vechtsporten kan ervaren. Zijn missie? Mensen helpen hun grenzen te verleggen en hun doelen te bereiken in een positieve, inspirerende omgeving.</p>
+        <div class="photo-notes">
+          <p class="plate">Wat je op de foto ziet</p>
+          <ol>
+            <li>De blik gaat naar het doel, niet naar de eigen handschoen.</li>
+            <li>De achterste handschoen blijft bij de kin: dekking terwijl de andere hand stoot.</li>
+            <li>De stotende arm gaat recht naar voren.</li>
+          </ol>
+          <p class="small">Dit zijn de dingen waar Omar in de les op let, en die hij je rustig uitlegt.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AANBOD ============ -->
+<section id="aanbod" class="sec">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <p class="plate">05 — Trainingsaanbod</p>
+      <h2>Drie opstellingen, één trainer.</h2>
+      <p>Jeugd, volwassenen en personal training. Alle lessen worden gegeven door Omar.</p>
+    </header>
+    <div class="sec-body plays">
+
+      <article id="jeugd" class="play">
+        <figure class="play-fig fig">
+          <svg viewBox="0 0 400 240" role="img" aria-label="Opstelling jeugd: eerst traint de jeugd met de trainer, daarna pas de volwassenen. De groepen staan los van elkaar.">
+            <rect class="hall d" x="14" y="34" width="216" height="180"/>
+            <rect class="hall hall-later d" style="--i:6" x="266" y="34" width="120" height="180"/>
+            <line class="arrow-time d" style="--i:5" x1="236" y1="124" x2="260" y2="124" marker-end="url(#ah)"/>
+            <use class="ink d" style="--i:2" href="#m-trainer" transform="translate(122 70) rotate(90) scale(.9)"/>
+            <g class="ink d" style="--i:3">
+              <use href="#m-you" transform="translate(52 132) rotate(-70) scale(0.71)"/>
+              <use href="#m-you" transform="translate(98 142) rotate(-80) scale(0.78)"/>
+              <use href="#m-you" transform="translate(146 142) rotate(-100) scale(0.66)"/>
+              <use href="#m-you" transform="translate(192 132) rotate(-110) scale(0.76)"/>
+              <use href="#m-you" transform="translate(74 182) rotate(-75) scale(0.66)"/>
+              <use href="#m-you" transform="translate(122 190) rotate(-90) scale(0.74)"/>
+              <use href="#m-you" transform="translate(170 182) rotate(-105) scale(0.70)"/>
+            </g>
+            <g class="ink faint d" style="--i:7">
+              <use href="#m-you" transform="translate(302 110) scale(.85)"/>
+              <use href="#m-partner" transform="translate(350 110) rotate(180) scale(.85)"/>
+              <use href="#m-you" transform="translate(302 168) scale(1)"/>
+              <use href="#m-partner" transform="translate(352 168) rotate(180) scale(1)"/>
+            </g>
+            <g class="d" style="--i:8">
+              <text class="t t-b" x="14" y="22">eerst: jeugd</text>
+              <text class="t" x="266" y="22">dan: 15+</text>
+            </g>
+          </svg>
+        </figure>
+        <div class="play-text">
+          <p class="plate">Spel 01 · 60 minuten</p>
+          <h3>Jeugd t/m 14 jaar</h3>
+          <p><strong>Jeugd traint apart van de volwassenen.</strong> Kinderen leren discipline, doorzettingsvermogen en respect voor anderen. In een veilige trainingsomgeving, met professionele begeleiding.</p>
+          <div class="jeugdfonds">
+            <img src="../../assets/img/jeugdfonds-logo.svg" alt="Jeugdfonds Sport &amp; Cultuur" width="75" height="80" loading="lazy">
+            <p>OB Gym is aangesloten bij het Jeugdfonds Sport &amp; Cultuur. Via het fonds kan de contributie van je kind (deels) betaald worden. Vraag Omar er gerust naar; hij denkt graag mee.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="volwassenen" class="play">
+        <figure class="play-fig fig">
+          <svg viewBox="0 0 400 240" role="img" aria-label="Opstelling volwassenen: tweetallen van verschillende grootte op één vloer, de trainer loopt ertussen. Ieder op eigen niveau.">
+            <rect class="hall d" x="14" y="34" width="372" height="180"/>
+            <g class="ink d" style="--i:2">
+              <use href="#m-you" transform="translate(56 82) scale(.7)"/><use href="#m-partner" transform="translate(104 82) rotate(180) scale(.7)"/>
+              <use href="#m-you" transform="translate(160 76) rotate(20) scale(1.15)"/><use href="#m-partner" transform="translate(226 100) rotate(200) scale(1.15)"/>
+              <use href="#m-you" transform="translate(292 78) scale(.9)"/><use href="#m-partner" transform="translate(350 78) rotate(180) scale(.9)"/>
+              <use href="#m-you" transform="translate(52 170) rotate(-10) scale(1)"/><use href="#m-partner" transform="translate(110 160) rotate(170) scale(1)"/>
+              <use href="#m-you" transform="translate(296 168) rotate(10) scale(1.25)"/><use href="#m-partner" transform="translate(356 178) rotate(190) scale(1.25)"/>
+            </g>
+            <g class="d" style="--i:4">
+              <line class="sight" x1="200" y1="160" x2="118" y2="162"/>
+              <line class="sight" x1="200" y1="160" x2="286" y2="168"/>
+              <line class="sight" x1="200" y1="160" x2="222" y2="112"/>
+            </g>
+            <use class="ink d" style="--i:5" href="#m-trainer" transform="translate(200 160) rotate(180) scale(.9)"/>
+            <text class="t t-b d" style="--i:6" x="14" y="22">samen, ieder op eigen niveau</text>
+          </svg>
+        </figure>
+        <div class="play-text">
+          <p class="plate">Spel 02 · 90 minuten</p>
+          <h3>Volwassenen 15+</h3>
+          <p><strong>Volwassenen trainen samen, ieder op eigen niveau.</strong> Beginners zonder ervaring zijn welkom.</p>
+          <p>Kickboksen is méér dan alleen een vechtsport. Het is een complete full-body workout waarbij kracht, conditie, snelheid en coördinatie samenkomen.</p>
+          <p>Je leert focussen, doorzetten en grenzen verleggen. Veel sporters merken al snel dat hun zelfvertrouwen groeit, stress afneemt en ze zich energieker voelen in het dagelijks leven.</p>
+          <p class="pull">Kickboksen is er voor iedereen. Jong of oud, beginner of gevorderd — je traint altijd op je eigen niveau.</p>
+        </div>
+      </article>
+
+      <article id="personal-training" class="play">
+        <figure class="play-fig fig">
+          <svg viewBox="0 0 400 240" role="img" aria-label="Opstelling personal training: alleen jij en de trainer, met één lijn ertussen.">
+            <rect class="hall d" x="14" y="34" width="372" height="180"/>
+            <line class="reach dl" style="--i:3" pathLength="1" x1="152" y1="124" x2="246" y2="124"/>
+            <g class="ink d" style="--i:2">
+              <use href="#m-you" transform="translate(130 124) scale(1.2)"/>
+              <use href="#m-trainer" transform="translate(270 124) rotate(180) scale(1.2)"/>
+            </g>
+            <g class="d" style="--i:5">
+              <text class="t t-b" x="130" y="168" text-anchor="middle">jij</text>
+              <text class="t t-b" x="270" y="168" text-anchor="middle">Omar</text>
+              <text class="t t-b" x="14" y="22">personal training: één op één</text>
+            </g>
+          </svg>
+        </figure>
+        <div class="play-text">
+          <p class="plate">Spel 03 · prijs op aanvraag</p>
+          <h3>Personal training</h3>
+          <p><strong>Eén op één met Omar, op een moment dat jou past.</strong></p>
+          <ul class="ticks">
+            <li><b>100% op jou afgestemd.</b> Elke oefening en techniek afgestemd op jouw niveau en doelen.</li>
+            <li><b>Flexibel inplannen.</b> Geen vaste lestijden.</li>
+            <li><b>Snellere vooruitgang.</b> Directe feedback en gerichte correcties.</li>
+            <li><b>Veilige leeromgeving.</b> Voor beginners die rustig willen opbouwen of gevorderden die aan specifieke technieken werken.</li>
+          </ul>
+          <p><a class="btn btn-line" href="#" data-demo="pt">Personal training plannen</a></p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROOSTER ============ -->
+<section id="rooster" class="sec">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <p class="plate">06 — Rooster</p>
+      <h2>Het weekplan.</h2>
+      <p>Drie dagen per week. Eerst de jeugd, daarna de volwassenen.</p>
+      <p class="margin-note"><i class="mk mk-trainer" aria-hidden="true"></i> Alle lessen door Omar Bouaali.</p>
+    </header>
+    <div class="sec-body">
+      <div class="sheet">
+        <table class="plan">
+          <caption class="vh">Lesrooster OB Gym</caption>
+          <thead>
+            <tr><th scope="col">Dag</th><th scope="col"><i class="mk mk-you mk-s" aria-hidden="true"></i> Jeugd t/m 14 jaar <small>60 min</small></th><th scope="col"><i class="mk mk-you" aria-hidden="true"></i> Volwassenen 15+ <small>90 min</small></th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Maandag</th><td>18:00 – 19:00</td><td>19:00 – 20:30</td></tr>
+            <tr><th scope="row">Woensdag</th><td>18:00 – 19:00</td><td>19:00 – 20:30</td></tr>
+            <tr><th scope="row">Zondag</th><td>11:00 – 12:00</td><td>12:00 – 13:30</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after-sheet">Personal training plan je los van het rooster, op een moment dat jou past.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TARIEVEN ============ -->
+<section id="tarieven" class="sec">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <p class="plate">07 — Tarieven</p>
+      <h2>Wat het kost.</h2>
+      <p>Geen inschrijfgeld. Je begint met een gratis proefles.</p>
+    </header>
+    <div class="sec-body">
+      <div class="sheet">
+        <table class="prices">
+          <caption class="vh">Tarieven OB Gym</caption>
+          <thead><tr><th scope="col">Pakket</th><th scope="col">Prijs</th><th scope="col">Toelichting</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Proefles</th><td class="price">Gratis <small>eenmalig</small></td><td>Kennismaking met Omar, geen verplichtingen, handschoenen aanwezig.</td></tr>
+            <tr><th scope="row">Jeugd <small>t/m 14 jaar</small></th><td class="price">€35 <small>per maand</small></td><td>Onbeperkt jeugdtrainingen.</td></tr>
+            <tr class="chosen"><th scope="row">Volwassenen <small>15+</small> <span class="badge">Meest gekozen</span></th><td class="price">€45 <small>per maand</small></td><td>Onbeperkt lessen.</td></tr>
+            <tr><th scope="row">Strippenkaart</th><td class="price">€100 <small>voor 10 lessen</small></td><td>1 jaar geldig, persoonlijk.</td></tr>
+            <tr><th scope="row">Personal training</th><td class="price">Op aanvraag</td><td>Eén op één met Omar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ERVARINGEN ============ -->
+<section id="ervaringen" class="sec">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <p class="plate">08 — Ervaringen</p>
+      <h2>Notities van leden.</h2>
+      <p>Zes mensen die bij OB Gym trainen, in hun eigen woorden.</p>
+    </header>
+    <div class="sec-body">
+      <figure class="notes-fig fig">
+        <svg viewBox="0 0 800 190" role="img" aria-label="Zes leden, genummerd één tot en met zes, staan in een boog om de trainer. De nummers horen bij de zes notities hieronder.">
+          <g class="d" style="--i:3">
+            <line class="sight" x1="400" y1="150" x2="90" y2="62"/><line class="sight" x1="400" y1="150" x2="214" y2="38"/><line class="sight" x1="400" y1="150" x2="338" y2="62"/>
+            <line class="sight" x1="400" y1="150" x2="462" y2="38"/><line class="sight" x1="400" y1="150" x2="586" y2="62"/><line class="sight" x1="400" y1="150" x2="710" y2="38"/>
+          </g>
+          <g class="member d" style="--i:1">
+            <circle cx="90" cy="62" r="15"/><text x="90" y="67" text-anchor="middle">1</text>
+            <circle cx="214" cy="38" r="15"/><text x="214" y="43" text-anchor="middle">2</text>
+            <circle cx="338" cy="62" r="15"/><text x="338" y="67" text-anchor="middle">3</text>
+            <circle cx="462" cy="38" r="15"/><text x="462" y="43" text-anchor="middle">4</text>
+            <circle cx="586" cy="62" r="15"/><text x="586" y="67" text-anchor="middle">5</text>
+            <circle cx="710" cy="38" r="15"/><text x="710" y="43" text-anchor="middle">6</text>
+          </g>
+          <use class="ink d" style="--i:5" href="#m-trainer" transform="translate(400 150) rotate(-90) scale(1.2)"/>
+          <text class="t t-b d" style="--i:6" x="424" y="155">Omar</text>
+        </svg>
+        <figcaption><span class="fig-no">Fig. 4</span><span>Zes leden, één trainer. De nummers horen bij de notities.</span></figcaption>
+      </figure>
+      <ul class="notes">
+        <li><blockquote><p>“Sinds ik hier train, merk ik echt verschil — niet alleen fysiek, maar ook mentaal. De trainer neemt de tijd voor je en zorgt ervoor dat je techniek én conditie vooruitgaan.”</p><footer><span class="memno" aria-hidden="true">1</span> Kamali Abali</footer></blockquote></li>
+        <li><blockquote><p>“Wat deze plek bijzonder maakt, is dat iedereen zich hier welkom voelt, ongeacht leeftijd of niveau. Mijn kinderen van 5 en 11 trainen hier en leren discipline, doorzettingsvermogen en respect voor anderen.”</p><footer><span class="memno" aria-hidden="true">2</span> Taoufik El Bojaddaini</footer></blockquote></li>
+        <li><blockquote><p>“Een perfecte mix van een training waar je veel leert en tot het gaatje gaat. Kortom, je gaat voldaan naar huis!”</p><footer><span class="memno" aria-hidden="true">3</span> Joesefien S.</footer></blockquote></li>
+        <li><blockquote><p>“Wat hem onderscheidt, is de persoonlijke aandacht en de toewijding waarmee hij zijn sporters begeleidt. Hij focust sterk op techniek.”</p><footer><span class="memno" aria-hidden="true">4</span> Sander Blom</footer></blockquote></li>
+        <li><blockquote><p>“Voor elk niveau een uitdaging, zowel op techniek als doorzettingsvermogen. De lessen van Omar zijn motiverend en inspirerend.”</p><footer><span class="memno" aria-hidden="true">5</span> Boaz</footer></blockquote></li>
+        <li><blockquote><p>“Wat je tegenwoordig weinig meer ziet: echt persoonlijke aandacht. Omar staat stil bij hoe je je techniek uitvoert en corrigeert waar nodig.”</p><footer><span class="memno" aria-hidden="true">6</span> Ahmet Taspinar</footer></blockquote></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPONSOREN ============ -->
+<section id="sponsoren" class="sec sec-quiet">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <p class="plate">09 — Sponsoren</p>
+      <h2>Wie er achter ons staat.</h2>
+    </header>
+    <div class="sec-body">
+      <p>OB Gym is een sportschool waar respect en groei centraal staan. We trainen jong en oud, van beginner tot gevorderd, en bouwen aan een plek waar iedereen zich thuis voelt.</p>
+      <ul class="sponsors">
+        <li>JIDAI</li><li>HB Telecom</li><li>BNS Service en Onderhoud</li><li>AHAMI IT Consulting</li><li>Sander Blom</li>
+      </ul>
+      <p class="small">Interesse om sponsor te worden? Omar bespreekt de mogelijkheden graag in een vrijblijvend gesprek. <a href="#" data-demo="whatsapp">Stuur Omar een bericht via WhatsApp</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROEFLES ============ -->
+<section id="proefles" class="sec sec-ink">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <p class="plate">10 — Proefles</p>
+      <h2>Je eerste zet.</h2>
+      <p>De eerste les is gratis en zonder verplichtingen. Je hoeft niets te kunnen en niets te kopen.</p>
+    </header>
+    <div class="sec-body">
+      <ol class="moves">
+        <li><span class="stepno" aria-hidden="true">1</span><div><h3>Stuur een appje</h3><p>Proefles plannen gaat via WhatsApp. Appen is het snelst.</p></div></li>
+        <li><span class="stepno" aria-hidden="true">2</span><div><h3>Omar plant je in</h3><p>Hij kiest samen met jou een les die past: jeugd of volwassenen.</p></div></li>
+        <li><span class="stepno" aria-hidden="true">3</span><div><h3>Kom langs</h3><p>Neem sportkleding, een handdoek en een waterfles mee. Bokshandschoenen en andere materialen zijn in de gym aanwezig.</p></div></li>
+      </ol>
+      <div class="cta-row">
+        <a class="btn btn-move btn-lg" href="#" data-demo="whatsapp">Gratis proefles via WhatsApp</a>
+        <a class="btn btn-paper" href="#" data-demo="aanmelden">Direct online aanmelden</a>
+      </div>
+
+      <form class="form" data-demo-form>
+        <p class="plate">Liever een bericht achterlaten? (demonstratie)</p>
+        <div class="form-grid">
+          <p><label for="f-naam">Je naam</label><input id="f-naam" name="naam" type="text" autocomplete="name" required></p>
+          <p><label for="f-wie">Voor wie is de proefles?</label>
+            <select id="f-wie" name="wie">
+              <option>Voor mezelf (15+)</option>
+              <option>Voor mijn kind (t/m 14 jaar)</option>
+            </select></p>
+          <p class="full"><label for="f-vraag">Je vraag of bericht <span>(mag leeg blijven)</span></label><textarea id="f-vraag" name="bericht" rows="3"></textarea></p>
+        </div>
+        <button class="btn btn-paper" type="submit">Verstuur bericht</button>
+        <p class="small">Dit is een prototype: er wordt niets verstuurd of opgeslagen.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="sec">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <p class="plate">11 — Contact</p>
+      <h2>Waar je ons vindt.</h2>
+    </header>
+    <div class="sec-body contact-grid">
+      <figure class="venue fig">
+        <svg viewBox="0 0 400 250" role="img" aria-label="Schematische tekening: de trainer staat in de sportzaal van Bewegingscentrum Ipse de Bruggen, aan de straat Achterom, nummer 1.">
+          <rect class="hall d" x="60" y="30" width="280" height="140"/>
+          <rect class="hall hall-inner d" style="--i:2" x="150" y="52" width="166" height="96"/>
+          <line class="street d" style="--i:3" x1="0" y1="206" x2="400" y2="206"/>
+          <line class="reach dl" style="--i:4" pathLength="1" x1="196" y1="206" x2="196" y2="170"/>
+          <use class="ink d" style="--i:5" href="#m-trainer" transform="translate(196 100) rotate(90)"/>
+          <g class="d" style="--i:6">
+            <text class="t" x="68" y="48">bewegingscentrum</text>
+            <text class="t t-b" x="158" y="70">sportzaal</text>
+            <text class="t t-b" x="220" y="105">OB Gym</text>
+            <text class="t t-b" x="12" y="226">Achterom</text>
+            <text class="t t-move" x="206" y="194">nr. 1</text>
+          </g>
+        </svg>
+        <figcaption><span class="fig-no">Fig. 5</span><span>Schematisch, niet op schaal.</span></figcaption>
+      </figure>
+      <div class="contact-text">
+        <address>
+          <p class="plate">Locatie</p>
+          <p class="big">Bewegingscentrum Ipse de Bruggen<br>Achterom 1, 2631 KE Nootdorp</p>
+          <p>OB Gym traint in de sportzaal van het bewegingscentrum.</p>
+        </address>
+        <dl class="contact-list">
+          <div><dt>Bellen of appen</dt><dd>06 43966286 <small>Appen is het snelst.</small></dd></div>
+          <div><dt>Instagram</dt><dd>@obgym.official</dd></div>
+        </dl>
+        <div class="cta-row">
+          <a class="btn btn-move" href="#" data-demo="whatsapp">App Omar via WhatsApp</a>
+          <a class="btn btn-line" href="#" data-demo="bellen">Bellen</a>
+          <a class="btn btn-line" href="#" data-demo="route">Route</a>
+          <a class="btn btn-line" href="#" data-demo="instagram">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand">OB Gym</p>
+      <p class="motto"><span>Train Hard. Fight Easy.</span></p>
+    </div>
+    <p>Kickboksschool in Nootdorp<br>Achterom 1, 2631 KE Nootdorp<br>06 43966286 · @obgym.official</p>
+    <ul class="foot-nav">
+      <li><a href="#rooster">Rooster</a></li>
+      <li><a href="#tarieven">Tarieven</a></li>
+      <li><a href="#proefles">Proefles</a></li>
+      <li><a href="#top">Naar boven</a></li>
+    </ul>
+    <p class="small foot-lab">Experimenteel ontwerp “The Fight Blueprint” uit het OB Gym Design Lab. Niet de officiële website.</p>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn btn-move" href="#" data-demo="whatsapp">Gratis proefles via WhatsApp</a>
+</div>
+
+</body>
+</html>

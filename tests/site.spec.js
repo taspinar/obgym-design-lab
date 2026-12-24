@@ -1,8 +1,10 @@
-// Kwaliteitscontrole voor de gallery en alle zes concepten.
+// Kwaliteitscontrole voor de gallery, de vergelijkingspagina en alle dertien concepten.
 // Lokaal: npm test — tegen GitHub Pages: BASE_URL=https://taspinar.github.io/obgym-design-lab/ npm test
 import { test, expect } from '@playwright/test';
 
-const CONCEPTS = ['concept-01', 'concept-02', 'concept-03', 'concept-04', 'concept-05', 'concept-06'];
+const ROUND1 = ['concept-01', 'concept-02', 'concept-03', 'concept-04', 'concept-05', 'concept-06'];
+const ROUND2 = ['art-of-movement', 'fight-blueprint', 'evolution-of-a-fighter', 'rhythm-of-the-fight', 'one-corner-one-family', 'beyond-impact', 'art-of-fighting'];
+const CONCEPTS = [...ROUND1, ...ROUND2];
 const IDS = ['top', 'over', 'omar', 'aanbod', 'jeugd', 'volwassenen', 'personal-training', 'rooster', 'tarieven', 'ervaringen', 'proefles', 'contact'];
 const FACTS = ['Omar Bouaali', 'Train Hard. Fight Easy.', '18:00', '19:00', '20:30', '11:00', '12:00', '13:30', '€35', '€45', '€100', 'Achterom 1', '2631 KE', 'Jeugdfonds', 'Kamali Abali', 'Taoufik El Bojaddaini', 'Joesefien S.', 'Sander Blom', 'Boaz', 'Ahmet Taspinar'];
 const VIEWPORTS = { mobiel: { width: 390, height: 844 }, klein: { width: 360, height: 740 }, tablet: { width: 768, height: 1024 }, desktop: { width: 1440, height: 900 } };
@@ -30,7 +32,7 @@ async function scrollThrough(page) {
 }
 
 test.describe('gallery', () => {
-  test('toont zes concepten, noindex en werkende links', async ({ page }) => {
+  test('toont alle concepten, noindex en werkende links', async ({ page }) => {
     const problems = watch(page);
     await page.goto('./');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
@@ -44,6 +46,33 @@ test.describe('gallery', () => {
     test(`geen horizontale scroll (${name})`, async ({ page }) => {
       await page.setViewportSize(vp);
       await page.goto('./');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    });
+  }
+});
+
+test.describe('vergelijken', () => {
+  test('twee concepten naast elkaar, wisselen en naar een onderdeel springen', async ({ page }) => {
+    const problems = watch(page);
+    await page.goto('compare/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('iframe')).toHaveCount(2);
+    await page.selectOption('#kies-a', 'concept-04');
+    await page.selectOption('#kies-b', 'art-of-fighting');
+    await expect(page.locator('#frame-a')).toHaveAttribute('src', /concepts\/concept-04\//);
+    await expect(page.locator('#frame-b')).toHaveAttribute('src', /concepts\/art-of-fighting\//);
+    await expect(page.frameLocator('#frame-b').locator('h1')).toHaveCount(1);
+    await expect(page.frameLocator('#frame-b').locator('.oblab-bar')).toHaveCount(0); // geen dubbele strook
+    await page.getByRole('button', { name: 'Rooster' }).click();
+    await expect.poll(() => page.frameLocator('#frame-a').locator('html').evaluate(() => scrollY)).toBeGreaterThan(200);
+    await page.waitForTimeout(400);
+    expect(problems).toEqual([]);
+  });
+  for (const [name, vp] of Object.entries(VIEWPORTS)) {
+    test(`geen horizontale scroll (${name})`, async ({ page }) => {
+      await page.setViewportSize(vp);
+      await page.goto('compare/');
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
     });
   }
@@ -66,7 +95,7 @@ for (const c of CONCEPTS) {
       await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
       await expect(page.locator('h1')).toHaveCount(1);
-      for (const id of IDS) await expect(page.locator(`#${id}`), `#${id}`).toHaveCount(1);
+      for (const id of [...IDS, ...(ROUND2.includes(c) ? ['filosofie', 'sponsoren'] : [])]) await expect(page.locator(`#${id}`), `#${id}`).toHaveCount(1);
       await expect(page.locator('footer')).not.toHaveCount(0);
       const text = (await page.locator('body').innerText()).replace(/\s+/g, ' ').toLowerCase();
       for (const f of FACTS) expect(text, `feit ontbreekt: ${f}`).toContain(f.toLowerCase());
