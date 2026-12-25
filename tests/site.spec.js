@@ -347,7 +347,8 @@ test.describe('anime: testomgeving en losse intro', () => {
     await expect(page.locator('#tekentafel svg.dw')).toHaveCount(12);
     await expect(page.locator('#tekentafel .is-hit')).toHaveCount(5);
     await expect(page.locator('#tekentafel .dw-hit')).toHaveCount(5);
-    await expect(page.locator('#tekentafel .dw-title').last()).toHaveText(/High kick\s*Blad 12\/12/i);
+    await expect(page.locator('#tekentafel .dw-title').last()).toHaveText(/Rust\s*Blad 12\/12/i);
+    await expect(page.locator('#tekentafel .dw-title').nth(6)).toHaveText(/Rust\s*Blad 7\/12/i);   // rusthouding midden in de combinatie
     const grid = await page.locator('#tekentafel .frames').evaluate(el => {
       const r = el.getBoundingClientRect();
       return { h: r.height, cols: getComputedStyle(el).gridTemplateColumns.split(' ').length };
