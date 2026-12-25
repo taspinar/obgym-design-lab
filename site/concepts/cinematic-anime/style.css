@@ -328,6 +328,7 @@ html:not(.js) .stage-target { display: none; }
 .frame-box { container-type: inline-size; }
 @container (max-width: 215px) { .dw-title .dw-org { display: none; } .dw-title span { padding: 4px 5px; } }
 .strip-sheet { width: 100%; background: #050a15; border: 1px solid var(--line); }
+.strip-more { margin-top: 18px; text-align: right; }
 @media (min-width: 720px) {
   .frames { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-inline: auto;
     max-width: max(560px, calc((100svh - 96px - 20px) / 3 * var(--ratio, .9) * 4 + 30px)); }
