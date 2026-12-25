@@ -516,6 +516,9 @@ a.sp:hover { border-color: var(--hi); }
 .page-h1::after { width: 72px; height: 3px; margin-top: 18px; }
 .page-top .head { margin-bottom: clamp(24px, 3vw, 40px); }
 .page-top .mini { display: none; }
+/* op de losse pagina's staat Omar los in de sectie: geen eigen vak, alleen het licht achter hem */
+.page-top .mini-stage { background: none; border: 0; }
+.page-top .mini-stage::after { display: none; }
 @media (min-width: 900px) { .page-top .mini { display: block; } }
 .after-grid { margin-top: clamp(28px, 4vw, 44px); }
 @media (min-width: 900px) { .shots-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
