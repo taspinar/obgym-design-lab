@@ -25,8 +25,8 @@ menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); } });
 
 /* ───────── titelkaarten en opkomende blokken ───────── */
-$$('.shots, .quotes, .takes, .facts, .contact-grid, .credits-list').forEach(group => [...group.children].forEach((el, i) => { el.dataset.rise = ''; el.style.setProperty('--i', i % 3); }));
-$$('.poster, .portrait, .mini, .week, .tbl-wrap, .prices, .faq, .values, .why').forEach(el => { el.dataset.rise = ''; });
+$$('.shots, .quotes, .takes, .facts, .contact-grid, .packs, .sponsors, .facts2').forEach(group => [...group.children].forEach((el, i) => { el.dataset.rise = ''; el.style.setProperty('--i', i % 3); }));
+$$('.poster, .portrait, .mini, .week, .tbl-wrap, .pack-pt, .faq, .values, .agenda, .form fieldset:not([data-guard])').forEach(el => { el.dataset.rise = ''; });
 const seen = $$('.head, [data-rise]');
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
@@ -52,11 +52,14 @@ function buildBeam() {
   const mid = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2 - mr.left, r.top + r.height / 2 - mr.top]; };
   const n = v => Math.round(v * 10) / 10;
 
-  const [x0, y0] = mid($('[data-target]'));
-  const hb = hero.getBoundingClientRect().bottom - mr.top;
-  const yA = Math.min(hb - 30, y0 + Math.max(110, (hb - y0) * 0.55));
-  // verlaat het raakpunt in de richting van de stoot en buigt dan af naar de rail
-  let d = `M${n(x0)} ${n(y0)}C${n(x0 + (xR - x0) * 0.72)} ${n(y0)} ${n(xR)} ${n(y0 + (yA - y0) * 0.3)} ${n(xR)} ${n(yA)}`;
+  let d, hb = 0;
+  if (hero) {
+    const [x0, y0] = mid($('[data-target]'));
+    hb = hero.getBoundingClientRect().bottom - mr.top;
+    const yA = Math.min(hb - 30, y0 + Math.max(110, (hb - y0) * 0.55));
+    // verlaat het raakpunt in de richting van de stoot en buigt dan af naar de rail
+    d = `M${n(x0)} ${n(y0)}C${n(x0 + (xR - x0) * 0.72)} ${n(y0)} ${n(xR)} ${n(y0 + (yA - y0) * 0.3)} ${n(xR)} ${n(yA)}`;
+  } else d = `M${n(xR)} 0`;
   let side = 'R';
   const cutGeo = cuts.map(el => {
     const r = el.getBoundingClientRect(), top = r.top - mr.top, h = r.height, bot = top + h;
@@ -220,7 +223,7 @@ function paintTimeline() {
   tl.ticks.forEach((el, k) => { el.classList.toggle('on', k < i); el.classList.toggle('now', k === i); });
   tlN.textContent = scenes[i].dataset.scene; tlName.textContent = scenes[i].dataset.name;
   const id = '#' + scenes[i].id;
-  navLinks.forEach(a => { if (a.getAttribute('href') === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  navLinks.forEach(a => { if (a.hasAttribute('data-page')) return; if (a.getAttribute('href') === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
 }
 
 /* ───────── de ringtouwen (naar Design 11): ze veren mee met het scrollen en wijken voor wie instapt ───────── */
@@ -509,29 +512,31 @@ async function startOmar() {
   try { sprites = await loadSprites(new URL('../../shared/anime/sprites/', import.meta.url)); }
   catch (err) { console.warn('[cinematic] sprites niet geladen, de still blijft staan', err); return; }
 
-  actor = new Actor($('[data-actor]'), sprites, { scale: 'fit', anchor: { x: 0.36, y: 0.9 } });
-  fx = new Effects(stageIn, { actor, palette: PALETTE, shakeTarget: stageIn, maxDpr: 1.5 });
-  director = new Director(actor, { combos: COMBOS, order: 'shuffle', idle: 'idle', gestures: ['welcome'], idleMs: [600, 1300], gestureEvery: 4, startDelayMs: 1500 });
-  if (reduce) actor.pose('idle', 0);
-  stage.classList.add('ready');
-  placeTarget();
-  actor.on('resize', placeTarget);
+  if (stage) {
+    actor = new Actor($('[data-actor]'), sprites, { scale: 'fit', anchor: { x: 0.36, y: 0.9 } });
+    fx = new Effects(stageIn, { actor, palette: PALETTE, shakeTarget: stageIn, maxDpr: 1.5 });
+    director = new Director(actor, { combos: COMBOS, order: 'shuffle', idle: 'idle', gestures: ['welcome'], idleMs: [600, 1300], gestureEvery: 4, startDelayMs: 1500 });
+    if (reduce) actor.pose('idle', 0);
+    stage.classList.add('ready');
+    placeTarget();
+    actor.on('resize', placeTarget);
 
-  let hitT = 0;
-  actor.on('impact', e => {
-    beamPulse(e.anim === 'highkick' ? 1 : state.calm ? 0.35 : 0.65);
-    if (state.calm || reduce) return;
-    stage.classList.add('hit'); clearTimeout(hitT);
-    hitT = setTimeout(() => stage.classList.remove('hit'), 90);
-    targetEl.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.7)', opacity: 0.5 }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
-  });
+    let hitT = 0;
+    actor.on('impact', e => {
+      beamPulse(e.anim === 'highkick' ? 1 : state.calm ? 0.35 : 0.65);
+      if (state.calm || reduce) return;
+      stage.classList.add('hit'); clearTimeout(hitT);
+      hitT = setTimeout(() => stage.classList.remove('hit'), 90);
+      targetEl.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.7)', opacity: 0.5 }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    });
 
-  startAmbient();
-  applyCalm();
-  if (!reduce) director.start();
+    startAmbient();
+    applyCalm();
+    if (!reduce) director.start();
 
-  // achtergrond: diepte bij scrollen en bewegen
-  fx.parallax({ layers: $$('.hero-bg [data-depth]').map(el => ({ el, depth: parseFloat(el.dataset.depth) })), strength: 26, scroll: 0.1 });
+    // achtergrond: diepte bij scrollen en bewegen
+    fx.parallax({ layers: $$('.hero-bg [data-depth]').map(el => ({ el, depth: parseFloat(el.dataset.depth) })), strength: 26, scroll: 0.1 });
+  }
 
   // kleine rollen worden pas opgebouwd als ze bijna in beeld zijn
   const lazy = (el, fn) => {
@@ -544,7 +549,7 @@ async function startOmar() {
   if (strip) lazy(strip.closest('section'), () =>   // het blok zelf is nog verborgen en zou nooit in beeld komen
     buildStrip(strip, sprites).catch(err => console.warn('[cinematic] op de tekentafel niet geladen', err)));
 
-  window.obCinematic.actor = actor; window.obCinematic.director = director; window.obCinematic.effects = fx;
+  window.obCinematic.actor = actor; window.obCinematic.director = director; window.obCinematic.effects = fx; window.obCinematic.minis = minis;
 }
 window.obCinematic = { state, beamPulse };   // voor de console en voor tests
 // eerst de pagina, dan het personage: de still staat er al
@@ -565,3 +570,53 @@ document.addEventListener('click', e => {
   else if (e.target.matches('dialog.rules')) e.target.close();   // klik naast het venster sluit
 });
 document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+/* ── Agenda voor personal training: laadt pas na een klik ── */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-embed]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const f = document.createElement('iframe');
+  f.className = 'agenda-frame'; f.src = a.href; f.title = a.dataset.embed;
+  a.closest('.agenda').replaceChildren(f);
+  f.focus();
+});
+
+/* ── Aanmeldformulier: mezelf of mijn kind, ouder/verzorger bij minderjarigen, datums ── */
+const signup = $('[data-signup]');
+if (signup) {
+  const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const today = new Date(), el = n => signup.elements[n];
+  const guard = $('[data-guard]', signup), minor = $('[data-minor]', signup), err = $('[data-form-error]', signup);
+  el('geboortedatum').max = iso(today);
+  el('startdatum').min = iso(today);
+  el('startdatum').max = iso(new Date(today.getFullYear() + 1, today.getMonth(), today.getDate()));
+  el('datum_akkoord').value = iso(today);
+  const age = () => {
+    const v = el('geboortedatum').value; if (!v) return null;
+    const g = new Date(v); let y = today.getFullYear() - g.getFullYear();
+    if (today.getMonth() < g.getMonth() || (today.getMonth() === g.getMonth() && today.getDate() < g.getDate())) y--;
+    return y;
+  };
+  const sync = () => {
+    const kind = el('voor_wie').value === 'kind', a = age(), young = !kind && a !== null && a < 18;
+    $$('[data-kind]', signup).forEach(n => { n.textContent = kind ? n.dataset.kind : n.dataset.self; });
+    $$('[data-kind-only]', signup).forEach(n => { n.hidden = !kind; });
+    minor.hidden = !young;
+    guard.hidden = !(kind || young);
+    ['naam_ouder_verzorger', 'handtekening_ouder'].forEach(n => { el(n).required = !guard.hidden; });
+  };
+  signup.addEventListener('change', sync);
+  sync();
+  // eigen melding boven de knop; de browser wijst daarna het eerste veld aan
+  signup.noValidate = true;
+  signup.addEventListener('submit', e => {
+    const bad = $$(':invalid', signup).filter(n => n.matches('input, select, textarea') && !n.closest('[hidden]'));
+    signup.classList.add('was-tried');
+    err.hidden = !bad.length;
+    if (!bad.length) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    err.textContent = bad.length === 1 ? 'Het formulier is nog niet compleet. Eén veld vraagt nog aandacht; het is rood gemarkeerd.' : `Het formulier is nog niet compleet. ${bad.length} velden vragen nog aandacht; ze zijn rood gemarkeerd.`;
+    bad[0].focus();
+  }, true);
+}

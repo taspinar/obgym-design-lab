@@ -112,7 +112,7 @@ for (const c of CONCEPTS) {
         expect(html).not.toMatch(/wa\.me|href="tel:|href="mailto:|hotmail/i);
       }
       expect(await page.locator('img:not([alt])').count()).toBe(0);
-      await expect(page.locator(LIVE.includes(c) ? '[data-demo="aanmelden"]' : '[data-demo="whatsapp"]').first()).toBeAttached();
+      if (!LIVE.includes(c)) await expect(page.locator('[data-demo="whatsapp"]').first()).toBeAttached();
       // Design Lab-strook met weg terug naar de gallery
       await expect(page.locator('.oblab-bar .oblab-back')).toBeVisible();
       await expect(page.locator('.oblab-bar')).toContainText(/niet de officiële website|Experimenteel/i);
@@ -130,8 +130,9 @@ for (const c of CONCEPTS) {
     });
 
     test('demo-laag: demoknop opent uitleg en verstuurt niets', async ({ page }) => {
+      test.skip(LIVE.includes(c), 'echte links; de demolaag zit hier alleen nog op het aanmeldformulier');
       await page.goto(url);
-      const btn = page.locator(LIVE.includes(c) ? '[data-demo="aanmelden"]:visible' : '[data-demo="whatsapp"]:visible').first();
+      const btn = page.locator('[data-demo="whatsapp"]:visible').first();
       await btn.scrollIntoViewIfNeeded();
       await btn.click();
       await expect(page.locator('dialog.oblab-dialog')).toBeVisible();
@@ -219,6 +220,8 @@ test.describe('anime: testomgeving en losse intro', () => {
     await expect(page.locator('#jeugdfonds a[href^="https://jeugdfondssportencultuur.nl/"]')).toHaveCount(1);
     await expect(page.locator('#sponsoren .sponsors > li')).toHaveCount(5);
     await expect(page.locator('#sponsoren .sponsors img')).toHaveCount(2);
+    await expect(page.locator('a[href="./lid-worden/"]').first()).toBeAttached();
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
     for (const f of ['algemene-voorwaarden-ob-gym.pdf', 'ob-gym-inschrijfformulier.pdf']) {
       const r = await page.request.get(new URL(await page.locator(`footer a[href$="${f}"]`).getAttribute('href'), page.url()).href);
       expect(r.status(), f).toBe(200);
@@ -234,6 +237,80 @@ test.describe('anime: testomgeving en losse intro', () => {
     await page.keyboard.press('Escape');
     await expect(dlg).toBeHidden();
     expect(problems).toEqual([]);
+  });
+
+  for (const [slug, scenes] of [['personal-training', 3], ['sponsoren', 4], ['lid-worden', 3]]) {
+    test(`ontwerp 14, pagina ${slug}: laadt zonder fouten, met straal, voortgang en getekende Omar`, async ({ page }) => {
+      const problems = watch(page);
+      await page.setViewportSize(VIEWPORTS.desktop);
+      await page.goto(`concepts/cinematic-anime/${slug}/`);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('.nav a[aria-current="page"]')).toHaveCount(1);
+      await expect(page.locator('main [data-scene]')).toHaveCount(scenes);
+      await expect(page.locator('.oblab-bar')).toContainText(/niet de officiële website|Experimenteel/i);
+      await scrollThrough(page);
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await expect(page.locator('.beam.is-built')).toHaveCount(1);
+      await expect(page.locator('.beam-nodes .node.on')).toHaveCount(scenes);
+      await expect(page.locator('.tl-ticks i')).toHaveCount(scenes);
+      await expect(page.locator('.mini.ready')).toHaveCount(1);
+      expect(await page.evaluate(() => [...document.querySelectorAll('.head, [data-rise]')].filter(e => !e.classList.contains('in')).length)).toBe(0);
+      // elke link naar de startpagina of een andere pagina van het ontwerp bestaat
+      const hrefs = await page.locator('a[href^="../"]').evaluateAll(as => [...new Set(as.map(a => a.href.split('#')[0]))]);
+      for (const h of hrefs) expect((await page.request.get(h)).status(), h).toBe(200);
+      const broken = await page.evaluate(() => [...document.images].filter(i => i.complete && i.naturalWidth === 0).map(i => i.src));
+      expect(broken).toEqual([]);
+      expect(problems).toEqual([]);
+    });
+    for (const [name, vp] of Object.entries(VIEWPORTS)) {
+      test(`ontwerp 14, pagina ${slug}: geen horizontale scroll (${name})`, async ({ page }) => {
+        await page.setViewportSize(vp);
+        await page.goto(`concepts/cinematic-anime/${slug}/`);
+        await scrollThrough(page);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+      });
+    }
+  }
+
+  test('ontwerp 14: aanmeldformulier controleert de invoer en verstuurt niets', async ({ page }) => {
+    const sent = [];
+    page.on('request', r => { if (r.method() !== 'GET') sent.push(r.url()); });
+    await page.goto('concepts/cinematic-anime/lid-worden/');
+    const form = page.locator('form[data-signup]');
+    await expect(form.locator('[data-guard]')).toBeHidden();
+    await form.locator('button[type="submit"]').click();
+    await expect(form.locator('[data-form-error]')).toContainText('velden vragen nog aandacht');
+    await expect(page.locator('dialog.oblab-dialog')).toHaveCount(0);
+    // voor een kind: andere teksten en de ouder of verzorger tekent mee
+    await form.getByText('Mijn kind').click();
+    await expect(form.locator('[data-guard]')).toBeVisible();
+    await expect(form.locator('legend').nth(1)).toHaveText('Gegevens van je kind');
+    await expect(form.locator('[name="naam_ouder_verzorger"]')).toHaveAttribute('required', '');
+    for (const [n, v] of Object.entries({ voornaam: 'Test', achternaam: 'Persoon', geboortedatum: '2016-05-04', adres: 'Teststraat 1', postcode: '1234 AB', woonplaats: 'Nootdorp', telefoon: '0600000000', email: 'test@example.com', naam_ouder_verzorger: 'Test Ouder', handtekening_ouder: 'Test Ouder', naam_lid: 'Test Persoon', handtekening: 'Test Ouder' })) await form.locator(`[name="${n}"]`).fill(v);
+    await form.locator('[name="abonnement"]').selectOption({ index: 2 });
+    await form.locator('[name="startdatum"]').fill(await form.locator('[name="startdatum"]').getAttribute('min'));
+    for (const n of ['gezondheid_verklaring', 'akkoord_huisregels', 'akkoord_algemene_voorwaarden']) await form.locator(`[name="${n}"]`).check();
+    await form.locator('button[type="submit"]').click();
+    await expect(form.locator('[data-form-error]')).toBeHidden();
+    await expect(page.locator('dialog.oblab-dialog')).toBeVisible();
+    await expect(page.locator('dialog.oblab-dialog')).toContainText('niet verstuurd');
+    expect(page.url()).toContain('lid-worden');
+    expect(sent).toEqual([]);
+  });
+
+  test('ontwerp 14: de agenda voor personal training laadt pas na een klik', async ({ page }) => {
+    await page.route('https://calendly.com/**', r => r.fulfill({ contentType: 'text/html', body: '<p>agenda</p>' }));
+    const ext = [];
+    page.on('request', r => { if (r.url().includes('calendly')) ext.push(r.url()); });
+    await page.goto('concepts/cinematic-anime/personal-training/');
+    await scrollThrough(page);
+    expect(ext).toEqual([]);
+    await page.locator('a[data-embed]').click();
+    const frame = page.locator('iframe.agenda-frame');
+    await expect(frame).toHaveAttribute('src', /^https:\/\/calendly\.com\/ob-gym\/60min/);
+    await expect(frame).toHaveAttribute('title', 'Boek een personal training sessie');
+    expect(page.url()).toContain('personal-training');
   });
 
   test('ontwerp 14: op de tekentafel toont één combinatie in twaalf beelden, die samen in één scherm passen', async ({ page }) => {

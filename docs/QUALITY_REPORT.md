@@ -317,3 +317,16 @@ Op verzoek groeit ontwerp 14 van ontwerp naar definitieve versie. Deze stap beva
 Nog niet gedaan: online aanmeldformulier, agenda voor personal training, zoekmachine-instellingen (noindex blijft staan) en de indeling in pagina's. "Online lid worden" is daarom nog een demoknop.
 
 Controle: 223 Playwright-tests lokaal geslaagd in Chromium, waaronder een nieuwe test voor pakketten, sponsoren, huisregels en pdf's. Tarieven, sponsoren, voettekst, huisregels en het Jeugdfonds-blok bekeken op 1440 en 390 px breed; geen horizontale scroll, geen consolefouten. De echte links zijn op adres gecontroleerd, niet aangeklikt.
+
+## Aanvulling: ontwerp 14 in vier pagina's
+
+Ontwerp 14 bestaat nu uit een startpagina en drie losse pagina's: `lid-worden/`, `personal-training/` en `sponsoren/`. De startpagina houdt het lange verhaal; personal training en sponsoren staan daar nog kort, met een verwijzing.
+
+- Lid worden: het volledige aanmeldformulier van de site (mezelf of mijn kind, ouder of verzorger bij minderjarigen, datumgrenzen, eigen foutmelding). Het verstuurt niets: de demolaag vangt het versturen af en dat staat boven het formulier.
+- Personal training: volledige teksten, prijs en vorm, en de agenda van Calendly. Die laadt pas na een klik; zonder JavaScript opent de link in een nieuw tabblad.
+- Sponsoren: logo's, redenen om te sponsoren, WhatsApp en e-mail.
+- Animaties op de losse pagina's: de lichtstraal met een knoop per onderdeel, de voortgangsbalk, de titelkaarten, de opkomende blokken en één getekende Omar per pagina (teep, jab, welkom; vanaf 900 px breed). Het script werkt nu ook zonder hero.
+- Zoekmachines: canonieke adressen naar obgym.nl en de gegevens voor zoekmachines staan klaar; noindex blijft staan zolang de site op github.io draait.
+- Kop en voettekst staan in elk van de vier bestanden; een wijziging in menu of voettekst moet dus op vier plekken.
+
+Controle: 239 Playwright-tests lokaal geslaagd in Chromium, 1 bewust overgeslagen (de demoknop-test geldt niet meer voor ontwerp 14). Nieuw: per losse pagina laden zonder fouten, straal, voortgang, getekende Omar, werkende onderlinge links en geen horizontale scroll op vier schermmaten; het formulier (controle, kindvariant, niets verstuurd); de agenda (geen verzoek naar Calendly vóór de klik, in de test onderschept). De drie pagina's zijn bekeken op 1440 px; op 390 px alleen Lid worden. De echte agenda van Calendly is niet geopend.
