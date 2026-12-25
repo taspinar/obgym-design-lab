@@ -397,7 +397,7 @@ function mini(fig, sprites) {
   return m;
 }
 
-/* ───────── beeld voor beeld: één combinatie in twaalf beelden, getekend als werktekening ─────────
+/* ───────── op de tekentafel: één combinatie in twaalf beelden, getekend als werktekening ─────────
    Teep, jab, middle kick, jab, high kick. Per techniek alleen de beelden die iets nieuws laten zien,
    uit meerdere spritesheets achter elkaar: [animatie, frame]. */
 const STRIP = [
@@ -542,7 +542,7 @@ async function startOmar() {
   $$('[data-mini]').forEach(fig => lazy(fig, () => mini(fig, sprites)));
   const strip = $('[data-strip]');
   if (strip) lazy(strip.closest('section'), () =>   // het blok zelf is nog verborgen en zou nooit in beeld komen
-    buildStrip(strip, sprites).catch(err => console.warn('[cinematic] beeld voor beeld niet geladen', err)));
+    buildStrip(strip, sprites).catch(err => console.warn('[cinematic] op de tekentafel niet geladen', err)));
 
   window.obCinematic.actor = actor; window.obCinematic.director = director; window.obCinematic.effects = fx;
 }

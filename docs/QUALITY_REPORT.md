@@ -293,3 +293,10 @@ Ontwerp 14 is aangepast aan de teksten en lettertypen van de officiële website;
 - Bekeken op 1440x900, 1280x720, 900x1100 en 390x844: geen horizontale overloop, geen
   consolefouten. Vanaf 720 px breed passen de drie rijen onder de vaste kop in één scherm;
   op een telefoon staan de beelden in twee kolommen en zes rijen en moet je scrollen.
+
+### Aanvulling: "Op de tekentafel" als extra onderaan
+
+- Playwright, lokaal in Chromium, na de wijziging gedraaid: 222 geslaagd, 0 mislukt.
+- De sectie staat na de sponsoren, is hernoemd en staat niet meer in het menu; de secties
+  ertussen zijn opnieuw genummerd. Bekeken op 1440 px (de sectie zelf en de overgang van
+  filosofie naar aanbod, waar hij eerst stond); op 390 px alleen op overloop en fouten gemeten.

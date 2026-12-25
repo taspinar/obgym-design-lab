@@ -203,27 +203,27 @@ for (const c of CONCEPTS) {
 }
 
 test.describe('anime: testomgeving en losse intro', () => {
-  test('ontwerp 14: beeld voor beeld toont één combinatie in twaalf beelden, die samen in één scherm passen', async ({ page }) => {
+  test('ontwerp 14: op de tekentafel toont één combinatie in twaalf beelden, die samen in één scherm passen', async ({ page }) => {
     const problems = watch(page);
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('concepts/cinematic-anime/');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
-    await page.locator('#techniek').scrollIntoViewIfNeeded();
-    const frames = page.locator('#techniek .frames > li');
+    await page.locator('#tekentafel').scrollIntoViewIfNeeded();
+    const frames = page.locator('#tekentafel .frames > li');
     await expect(frames).toHaveCount(12);
-    await expect(page.locator('#techniek figcaption')).toHaveCount(0);
-    await expect(page.locator('#techniek button')).toHaveCount(0);
-    await expect(page.locator('#techniek svg.dw')).toHaveCount(12);
-    await expect(page.locator('#techniek .is-hit')).toHaveCount(5);
-    await expect(page.locator('#techniek .dw-hit')).toHaveCount(5);
-    await expect(page.locator('#techniek .dw-title').last()).toHaveText(/High kick\s*Blad 12\/12/i);
-    const grid = await page.locator('#techniek .frames').evaluate(el => {
+    await expect(page.locator('#tekentafel figcaption')).toHaveCount(0);
+    await expect(page.locator('#tekentafel button')).toHaveCount(0);
+    await expect(page.locator('#tekentafel svg.dw')).toHaveCount(12);
+    await expect(page.locator('#tekentafel .is-hit')).toHaveCount(5);
+    await expect(page.locator('#tekentafel .dw-hit')).toHaveCount(5);
+    await expect(page.locator('#tekentafel .dw-title').last()).toHaveText(/High kick\s*Blad 12\/12/i);
+    const grid = await page.locator('#tekentafel .frames').evaluate(el => {
       const r = el.getBoundingClientRect();
       return { h: r.height, cols: getComputedStyle(el).gridTemplateColumns.split(' ').length };
     });
     expect(grid.cols).toBe(4);
     expect(grid.h).toBeLessThanOrEqual(800 - 96);
-    expect(await page.locator('#techniek canvas').first().evaluate(c => c.toDataURL().length)).toBeGreaterThan(2000);
+    expect(await page.locator('#tekentafel canvas').first().evaluate(c => c.toDataURL().length)).toBeGreaterThan(2000);
     expect(problems).toEqual([]);
   });
 
