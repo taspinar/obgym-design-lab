@@ -300,3 +300,20 @@ Ontwerp 14 is aangepast aan de teksten en lettertypen van de officiële website;
 - De sectie staat na de sponsoren, is hernoemd en staat niet meer in het menu; de secties
   ertussen zijn opnieuw genummerd. Bekeken op 1440 px (de sectie zelf en de overgang van
   filosofie naar aanbod, waar hij eerst stond); op 390 px alleen op overloop en fouten gemeten.
+
+## Aanvulling: ontwerp 14 neemt inhoud en links van de officiële site over
+
+Op verzoek groeit ontwerp 14 van ontwerp naar definitieve versie. Deze stap bevat alles wat niet afhangt van de keuze voor losse pagina's.
+
+- Tarieven: vier pakketkaarten met kenmerken en een eigen WhatsApp-knop, personal training als eigen blok, "maandelijks opzegbaar" in inleiding, kaarten en FAQ.
+- Jeugdfonds: links "Vraag het via WhatsApp" en "Meer over het Jeugdfonds".
+- Personal training en "Over kickboksen": volledige teksten van de site.
+- Sponsoren: logo's van HB Telecom en BNS, links naar jidai.nl en bnsnetwerk.nl, de twee ontbrekende zinnen, "Stuur een e-mail".
+- Huisregels: alle zes onderdelen in een venster, te openen bij de proefles en in de voettekst.
+- Pdf's: algemene voorwaarden en inschrijfformulier met huisregels in `site/assets/docs/`, gelinkt in de voettekst. Beide zijn gelezen: lege formulieren en voorwaarden, geen persoonsgegevens.
+- Voettekst: volledig menu, contactgegevens, copyrightregel.
+- Echte links: WhatsApp (met de vooraf ingevulde berichten van de site), bellen, route, Instagram en e-mail. Dit geldt alleen voor ontwerp 14; de andere vijftien ontwerpen houden de demolaag.
+
+Nog niet gedaan: online aanmeldformulier, agenda voor personal training, zoekmachine-instellingen (noindex blijft staan) en de indeling in pagina's. "Online lid worden" is daarom nog een demoknop.
+
+Controle: 223 Playwright-tests lokaal geslaagd in Chromium, waaronder een nieuwe test voor pakketten, sponsoren, huisregels en pdf's. Tarieven, sponsoren, voettekst, huisregels en het Jeugdfonds-blok bekeken op 1440 en 390 px breed; geen horizontale scroll, geen consolefouten. De echte links zijn op adres gecontroleerd, niet aangeklikt.

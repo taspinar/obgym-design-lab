@@ -556,3 +556,12 @@ onReducedMotionChange(v => {
   if (director) { if (reduce) { director.stop(); actor.pose('idle', 0); minis.forEach(m => m.still()); } else if (!state.paused) director.start(); }
   rebuild();
 });
+
+/* ── Huisregels en jaartal ── */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-open]');
+  const d = b && document.getElementById(b.dataset.open);
+  if (d && d.showModal) d.showModal();
+  else if (e.target.matches('dialog.rules')) e.target.close();   // klik naast het venster sluit
+});
+document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
