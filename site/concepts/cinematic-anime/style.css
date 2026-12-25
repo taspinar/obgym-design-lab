@@ -518,10 +518,12 @@ a.sp:hover { border-color: var(--hi); }
 /* op de losse pagina's staat Omar los in de sectie: geen eigen vak, alleen het licht achter hem */
 .page-top .mini-stage { background: none; border: 0; }
 .page-top .mini-stage::after { display: none; }
+/* op de losse pagina's staat Omar rechts van de titel en kijkt hij ernaar: gespiegeld */
+.page-top .mini-stage { transform: scaleX(-1); }
 /* Omar bij de titel: op een breed scherm in de kolom ernaast, op een smal scherm half achter de titel */
 .title-row { position: relative; }
 .page-top .head-split > .mini { display: none; }
-.page-top .mini-title { position: absolute; z-index: -1; right: -4px; bottom: -58px; width: 156px; max-width: none; margin: 0; }
+.page-top .mini-title { position: absolute; z-index: -1; right: 30px; bottom: -58px; width: 156px; max-width: none; margin: 0; }
 .page-top .mini-title .mini-stage { aspect-ratio: 1 / 1; }
 .page-top .mini-title.mini-welcome { width: 128px; right: 6px; }
 .page-top .mini-title.mini-welcome .mini-stage { aspect-ratio: 4 / 5; }
