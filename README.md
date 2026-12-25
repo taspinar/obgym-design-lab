@@ -14,7 +14,7 @@ Taspinar samen met ChatGPT (07–12), en één combineert vier daarvan (13).
 ## Bekijken
 | | |
 |---|---|
-| Design Gallery | https://taspinar.github.io/obgym-design-lab/ |
+| Design Gallery | https://taspinar.github.io/obgym-design-lab/overzicht/ (het hoofdadres stuurt door naar ontwerp 14) |
 | 01 De Ronde | https://taspinar.github.io/obgym-design-lab/concepts/concept-01/ |
 | 02 Slag voor Slag | https://taspinar.github.io/obgym-design-lab/concepts/concept-02/ |
 | 03 Jaarringen | https://taspinar.github.io/obgym-design-lab/concepts/concept-03/ |
@@ -64,7 +64,8 @@ pad lokaal al opvalt.
 ## Opbouw
 ```
 site/
-  index.html            Design Gallery
+  index.html            doorverwijzing naar ontwerp 14
+  overzicht/            Design Gallery
   gallery/              stijl, fonts en previews van de gallery
   shared/CONTENT.md     de feiten die alle zes versies gebruiken
   shared/lab.js         demo-laag: strook "experimenteel", demo-dialoog
