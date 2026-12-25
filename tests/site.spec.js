@@ -37,7 +37,7 @@ async function scrollThrough(page) {
 test.describe('gallery', () => {
   test('toont alle concepten, noindex en werkende links', async ({ page }) => {
     const problems = watch(page);
-    await page.goto('./');
+    await page.goto('overzicht/');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
     await expect(page.locator('h1')).toHaveCount(1);
     for (const c of CONCEPTS) await expect(page.locator(`a[href*="concepts/${c}/"]`).first()).toBeVisible();
@@ -48,10 +48,20 @@ test.describe('gallery', () => {
   for (const [name, vp] of Object.entries(VIEWPORTS)) {
     test(`geen horizontale scroll (${name})`, async ({ page }) => {
       await page.setViewportSize(vp);
-      await page.goto('./');
+      await page.goto('overzicht/');
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
     });
   }
+});
+
+test('het hoofdadres toont het overzicht niet en stuurt door naar ontwerp 14', async ({ page, request }) => {
+  const html = await (await request.get('./')).text();
+  expect(html).toMatch(/noindex/);
+  expect(html).not.toMatch(/overzicht|compare|anime-lab|gallery|design lab/i);
+  expect(html.match(/concepts\/[a-z0-9-]+\//g).every(m => m === 'concepts/cinematic-anime/')).toBe(true);
+  await page.goto('./');
+  await page.waitForURL(/concepts\/cinematic-anime\/$/);
+  await expect(page.locator('h1')).toHaveCount(1);
 });
 
 test.describe('vergelijken', () => {

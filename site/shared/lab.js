@@ -53,7 +53,7 @@
     el.className = 'oblab-bar';
     el.setAttribute('aria-label', 'Design Lab');
     el.innerHTML = `
-      <a class="oblab-back" href="${base.href}">← Design Gallery</a>
+      <a class="oblab-back" href="${base.href}overzicht/">← Design Gallery</a>
       <span class="oblab-note"><b>Experimenteel ontwerp ${idx + 1}/${CONCEPTS.length} · ${CONCEPTS[idx][1]}</b><span> — niet de officiële website van OB Gym</span></span>
       <span class="oblab-nav">
         <a href="${url(prev)}" aria-label="Vorig concept: ${prev[1]}">‹ <span>${prev[1]}</span></a>
