@@ -330,3 +330,11 @@ Ontwerp 14 bestaat nu uit een startpagina en drie losse pagina's: `lid-worden/`,
 - Kop en voettekst staan in elk van de vier bestanden; een wijziging in menu of voettekst moet dus op vier plekken.
 
 Controle: 239 Playwright-tests lokaal geslaagd in Chromium, 1 bewust overgeslagen (de demoknop-test geldt niet meer voor ontwerp 14). Nieuw: per losse pagina laden zonder fouten, straal, voortgang, getekende Omar, werkende onderlinge links en geen horizontale scroll op vier schermmaten; het formulier (controle, kindvariant, niets verstuurd); de agenda (geen verzoek naar Calendly vóór de klik, in de test onderschept). De drie pagina's zijn bekeken op 1440 px; op 390 px alleen Lid worden. De echte agenda van Calendly is niet geopend.
+
+## Aanvulling: ontwerp 14 zonder verwijzingen naar het Design Lab
+
+Op verzoek, om het aan Omar ter goedkeuring te laten zien, lijkt ontwerp 14 nu zoveel mogelijk op de definitieve versie. Op alle vier de pagina's zijn de Design Lab-strook, de regel "Experimenteel ontwerp" in de voettekst en de experimentele titels weg; titels en beschrijving zijn die van de officiële site. De pagina's laden `shared/lab.js` niet meer.
+
+Wat blijft: noindex, de melding bij het aanmeldformulier dat het nog niets verstuurt (het formulier toont na een geldige invoer zelf "niet verstuurd"), en het adres op github.io. De pagina is daardoor op het adres na niet meer van een echte site te onderscheiden, met werkende WhatsApp-, bel- en e-maillinks. Vanuit ontwerp 14 is er geen weg terug naar de gallery; de gallery linkt er nog wel naartoe.
+
+Controle: 239 Playwright-tests lokaal geslaagd, 1 overgeslagen. De tests controleren nu dat de vier pagina's geen strook en geen verwijzing naar het Design Lab bevatten en dat het formulier niets verstuurt en geen gegevens in het adres zet. Startpagina bekeken op 1440 px.

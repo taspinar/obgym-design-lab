@@ -587,7 +587,7 @@ const signup = $('[data-signup]');
 if (signup) {
   const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   const today = new Date(), el = n => signup.elements[n];
-  const guard = $('[data-guard]', signup), minor = $('[data-minor]', signup), err = $('[data-form-error]', signup);
+  const guard = $('[data-guard]', signup), minor = $('[data-minor]', signup), err = $('[data-form-error]', signup), done = $('[data-form-done]', signup);
   el('geboortedatum').max = iso(today);
   el('startdatum').min = iso(today);
   el('startdatum').max = iso(new Date(today.getFullYear() + 1, today.getMonth(), today.getDate()));
@@ -613,10 +613,10 @@ if (signup) {
   signup.addEventListener('submit', e => {
     const bad = $$(':invalid', signup).filter(n => n.matches('input, select, textarea') && !n.closest('[hidden]'));
     signup.classList.add('was-tried');
-    err.hidden = !bad.length;
-    if (!bad.length) return;
-    e.preventDefault(); e.stopImmediatePropagation();
+    e.preventDefault();   // er is nog geen server: er wordt niets verstuurd
+    err.hidden = !bad.length; done.hidden = !!bad.length;
+    if (!bad.length) { done.scrollIntoView({ block: 'center' }); return; }
     err.textContent = bad.length === 1 ? 'Het formulier is nog niet compleet. Eén veld vraagt nog aandacht; het is rood gemarkeerd.' : `Het formulier is nog niet compleet. ${bad.length} velden vragen nog aandacht; ze zijn rood gemarkeerd.`;
     bad[0].focus();
-  }, true);
+  });
 }

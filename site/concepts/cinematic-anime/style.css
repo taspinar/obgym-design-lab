@@ -558,6 +558,7 @@ a.sp:hover { border-color: var(--hi); }
 .choice span span { font-size: .875rem; color: var(--mute); }
 .check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
 .form .form-guard { padding: 20px; border: 1px solid var(--line-hi); background: rgb(255 255 255 / .03); }
+.form-done { padding: 14px 16px; border-left: 2px solid var(--beam); color: var(--hi); background: rgb(255 255 255 / .05); }
 .form-error { padding: 14px 16px; border: 1px solid var(--red-hi); color: var(--hi); background: rgb(225 29 46 / .12); }
 
 /* ── Huisregels ── */

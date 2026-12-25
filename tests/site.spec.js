@@ -114,8 +114,14 @@ for (const c of CONCEPTS) {
       expect(await page.locator('img:not([alt])').count()).toBe(0);
       if (!LIVE.includes(c)) await expect(page.locator('[data-demo="whatsapp"]').first()).toBeAttached();
       // Design Lab-strook met weg terug naar de gallery
-      await expect(page.locator('.oblab-bar .oblab-back')).toBeVisible();
-      await expect(page.locator('.oblab-bar')).toContainText(/niet de officiële website|Experimenteel/i);
+      if (LIVE.includes(c)) {
+        // ziet eruit als de definitieve site: geen strook, geen verwijzing naar het Design Lab
+        await expect(page.locator('.oblab-bar')).toHaveCount(0);
+        expect(html).not.toMatch(/lab\.js|experimenteel|design lab|cinematic anime/i);
+      } else {
+        await expect(page.locator('.oblab-bar .oblab-back')).toBeVisible();
+        await expect(page.locator('.oblab-bar')).toContainText(/niet de officiële website|Experimenteel/i);
+      }
     });
 
     test('afbeeldingen zijn geladen', async ({ page }) => {
@@ -248,7 +254,8 @@ test.describe('anime: testomgeving en losse intro', () => {
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('.nav a[aria-current="page"]')).toHaveCount(1);
       await expect(page.locator('main [data-scene]')).toHaveCount(scenes);
-      await expect(page.locator('.oblab-bar')).toContainText(/niet de officiële website|Experimenteel/i);
+      await expect(page.locator('.oblab-bar')).toHaveCount(0);
+      expect(await page.content()).not.toMatch(/lab\.js|experimenteel|design lab|cinematic anime/i);
       await scrollThrough(page);
       await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
       await expect(page.locator('.beam.is-built')).toHaveCount(1);
@@ -281,7 +288,7 @@ test.describe('anime: testomgeving en losse intro', () => {
     await expect(form.locator('[data-guard]')).toBeHidden();
     await form.locator('button[type="submit"]').click();
     await expect(form.locator('[data-form-error]')).toContainText('velden vragen nog aandacht');
-    await expect(page.locator('dialog.oblab-dialog')).toHaveCount(0);
+    await expect(form.locator('[data-form-done]')).toBeHidden();
     // voor een kind: andere teksten en de ouder of verzorger tekent mee
     await form.getByText('Mijn kind').click();
     await expect(form.locator('[data-guard]')).toBeVisible();
@@ -293,8 +300,9 @@ test.describe('anime: testomgeving en losse intro', () => {
     for (const n of ['gezondheid_verklaring', 'akkoord_huisregels', 'akkoord_algemene_voorwaarden']) await form.locator(`[name="${n}"]`).check();
     await form.locator('button[type="submit"]').click();
     await expect(form.locator('[data-form-error]')).toBeHidden();
-    await expect(page.locator('dialog.oblab-dialog')).toBeVisible();
-    await expect(page.locator('dialog.oblab-dialog')).toContainText('niet verstuurd');
+    await expect(form.locator('[data-form-done]')).toBeVisible();
+    await expect(form.locator('[data-form-done]')).toContainText('niet verstuurd');
+    expect(page.url()).not.toContain('?');
     expect(page.url()).toContain('lid-worden');
     expect(sent).toEqual([]);
   });
