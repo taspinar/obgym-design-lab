@@ -262,7 +262,7 @@ test.describe('anime: testomgeving en losse intro', () => {
       await expect(page.locator('.beam-nodes .node.on')).toHaveCount(scenes);
       await expect(page.locator('.tl-ticks i')).toHaveCount(scenes);
       await expect(page.locator('.mini.ready')).toHaveCount(1);
-      expect(await page.evaluate(() => [...document.querySelectorAll('.head, [data-rise]')].filter(e => !e.classList.contains('in')).length)).toBe(0);
+      expect(await page.evaluate(() => [...document.querySelectorAll('.head, [data-rise]')].filter(e => e.offsetParent && !e.classList.contains('in')).length)).toBe(0);   // de Omar voor het andere schermformaat is verborgen
       // elke link naar de startpagina of een andere pagina van het ontwerp bestaat
       const hrefs = await page.locator('a[href^="../"]').evaluateAll(as => [...new Set(as.map(a => a.href.split('#')[0]))]);
       for (const h of hrefs) expect((await page.request.get(h)).status(), h).toBe(200);
@@ -275,6 +275,9 @@ test.describe('anime: testomgeving en losse intro', () => {
         await page.setViewportSize(vp);
         await page.goto(`concepts/cinematic-anime/${slug}/`);
         await scrollThrough(page);
+        // één getekende Omar per pagina: naast de titel op een smal scherm, in de kolom ernaast op een breed
+        await expect(page.locator('.page-top .mini:visible')).toHaveCount(1);
+        await expect(page.locator(vp.width < 900 ? '.title-row .mini-title' : '.head-split > .mini')).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
       });
     }
