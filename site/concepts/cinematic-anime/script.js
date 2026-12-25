@@ -405,8 +405,8 @@ function mini(fig, sprites) {
    uit meerdere spritesheets achter elkaar: [animatie, frame]. */
 const STRIP = [
   ['teep', 0], ['teep', 1], ['teep', 2], ['jab', 2],
-  ['middlekick', 2], ['middlekick', 4], ['middlekick', 6], ['jab', 2],
-  ['highkick', 3], ['highkick', 4], ['highkick', 5], ['highkick', 7],
+  ['middlekick', 2], ['middlekick', 4], ['idle', 0, 'Rust'], ['jab', 2],
+  ['highkick', 3], ['highkick', 4], ['highkick', 5], ['highkick', 7, 'Rust'],   // derde waarde: eigen naam in het titelblok
 ];
 const STRIP_LABEL = 'Teep, jab, middle kick, jab, high kick';
 const NAME = { jab: 'Jab', teep: 'Teep', middlekick: 'Middle kick', highkick: 'High kick' };
@@ -489,17 +489,17 @@ async function buildStrip(root, sprites) {
   list.style.setProperty('--ratio', (box.w / box.h).toFixed(4));
   const part = ([name, f]) => ({ img: imgs[name], def: anims[name], f, shift: shiftOf(name) });
   list.textContent = '';
-  STRIP.forEach(([name, f], i) => {
-    const def = anims[name], hit = f === def.impact;
+  STRIP.forEach(([name, f, own], i) => {
+    const def = anims[name], hit = f === def.impact, label = own || NAME[name];
     const li = document.createElement('li'), fig = document.createElement('div'), canvas = document.createElement('canvas'), n = document.createElement('span'), tb = document.createElement('p');
     li.className = 'frame' + (hit ? ' is-hit' : '');
     fig.className = 'frame-box'; n.className = 'frame-n'; n.textContent = i + 1; n.setAttribute('aria-hidden', 'true');
     canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', `${STRIP_LABEL}: beeld ${i + 1} van ${STRIP.length}, ${NAME[name].toLowerCase()}`);
+    canvas.setAttribute('aria-label', `${STRIP_LABEL}: beeld ${i + 1} van ${STRIP.length}, ${label.toLowerCase()}`);
     canvas.style.aspectRatio = `${box.w} / ${box.h}`;
     paintFrame(canvas, part(STRIP[i]), box, i > 0 ? part(STRIP[i - 1]) : null);
     tb.className = 'dw-title'; tb.setAttribute('aria-hidden', 'true');
-    [['OB Gym', 'dw-org'], [NAME[name], ''], [`Blad ${i + 1}/${STRIP.length}`, '']].forEach(([t, c]) => { const sp = document.createElement('span'); sp.textContent = t; if (c) sp.className = c; tb.append(sp); });
+    [['OB Gym', 'dw-org'], [label, ''], [`Blad ${i + 1}/${STRIP.length}`, '']].forEach(([t, c]) => { const sp = document.createElement('span'); sp.textContent = t; if (c) sp.className = c; tb.append(sp); });
     fig.append(canvas, n, drawingOverlay(box, def, shiftOf(name), hit, `dw${i}`), tb);
     li.append(fig); list.append(li);
   });
