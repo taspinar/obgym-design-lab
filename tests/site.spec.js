@@ -6,6 +6,7 @@ const ROUND1 = ['concept-01', 'concept-02', 'concept-03', 'concept-04', 'concept
 const ROUND2 = ['art-of-movement', 'fight-blueprint', 'evolution-of-a-fighter', 'rhythm-of-the-fight', 'one-corner-one-family', 'beyond-impact', 'art-of-fighting'];
 const ROUND3 = ['cinematic-anime', 'manga', 'minimal-anime'];
 const BLUEPRINT = ['manga', 'minimal-anime']; // ontwerp 14 heeft de blauwdruk op verzoek niet meer
+const LIVE = ['cinematic-anime']; // groeit naar de definitieve versie: echte links, e-mailadres en voorwaarden van de site
 const CONCEPTS = [...ROUND1, ...ROUND2, ...ROUND3];
 const IDS = ['top', 'over', 'omar', 'aanbod', 'jeugd', 'volwassenen', 'personal-training', 'rooster', 'tarieven', 'ervaringen', 'proefles', 'contact'];
 const FACTS = ['Omar Bouaali', 'Train Hard. Fight Easy.', '18:00', '19:00', '20:30', '11:00', '12:00', '13:30', '€35', '€45', '€100', 'Achterom 1', '2631 KE', 'Jeugdfonds', 'Kamali Abali', 'Taoufik El Bojaddaini', 'Joesefien S.', 'Sander Blom', 'Boaz', 'Ahmet Taspinar'];
@@ -101,14 +102,26 @@ for (const c of CONCEPTS) {
       await expect(page.locator('footer')).not.toHaveCount(0);
       const text = (await page.locator('body').innerText()).replace(/\s+/g, ' ').toLowerCase();
       for (const f of FACTS) expect(text, `feit ontbreekt: ${f}`).toContain(f.toLowerCase());
-      expect(text).not.toContain('maandelijks opzegbaar');
       const html = await page.content();
-      expect(html).not.toMatch(/wa\.me|href="tel:|href="mailto:|hotmail/i);
+      if (LIVE.includes(c)) {
+        expect(text).toContain('maandelijks opzegbaar');
+        for (const h of ['https://wa.me/31643966286?text=', 'tel:+31643966286', 'mailto:ob-gym@hotmail.com', 'https://instagram.com/obgym.official', 'https://www.google.com/maps/search/']) await expect(page.locator(`a[href^="${h}"]`).first(), h).toBeAttached();
+        for (const a of await page.locator('a[target="_blank"]').all()) await expect(a).toHaveAttribute('rel', /noopener/);
+      } else {
+        expect(text).not.toContain('maandelijks opzegbaar');
+        expect(html).not.toMatch(/wa\.me|href="tel:|href="mailto:|hotmail/i);
+      }
       expect(await page.locator('img:not([alt])').count()).toBe(0);
-      await expect(page.locator('[data-demo="whatsapp"]').first()).toBeAttached();
+      if (!LIVE.includes(c)) await expect(page.locator('[data-demo="whatsapp"]').first()).toBeAttached();
       // Design Lab-strook met weg terug naar de gallery
-      await expect(page.locator('.oblab-bar .oblab-back')).toBeVisible();
-      await expect(page.locator('.oblab-bar')).toContainText(/niet de officiële website|Experimenteel/i);
+      if (LIVE.includes(c)) {
+        // ziet eruit als de definitieve site: geen strook, geen verwijzing naar het Design Lab
+        await expect(page.locator('.oblab-bar')).toHaveCount(0);
+        expect(html).not.toMatch(/lab\.js|experimenteel|design lab|cinematic anime/i);
+      } else {
+        await expect(page.locator('.oblab-bar .oblab-back')).toBeVisible();
+        await expect(page.locator('.oblab-bar')).toContainText(/niet de officiële website|Experimenteel/i);
+      }
     });
 
     test('afbeeldingen zijn geladen', async ({ page }) => {
@@ -122,7 +135,8 @@ for (const c of CONCEPTS) {
       expect(broken).toEqual([]);
     });
 
-    test('demo-laag: WhatsApp-knop opent uitleg en verstuurt niets', async ({ page }) => {
+    test('demo-laag: demoknop opent uitleg en verstuurt niets', async ({ page }) => {
+      test.skip(LIVE.includes(c), 'echte links; de demolaag zit hier alleen nog op het aanmeldformulier');
       await page.goto(url);
       const btn = page.locator('[data-demo="whatsapp"]:visible').first();
       await btn.scrollIntoViewIfNeeded();
@@ -138,10 +152,10 @@ for (const c of CONCEPTS) {
       await page.setViewportSize(VIEWPORTS.mobiel);
       await page.goto(url);
       await page.waitForTimeout(600);
-      const visible = await page.evaluate(() => [...document.querySelectorAll('[data-demo="whatsapp"]')].some(el => {
+      const visible = await page.evaluate(sel => [...document.querySelectorAll(sel)].some(el => {
         const r = el.getBoundingClientRect(); const s = getComputedStyle(el);
         return r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight && s.visibility !== 'hidden' && +s.opacity > 0.5;
-      }));
+      }), LIVE.includes(c) ? 'a[href^="https://wa.me/"]' : '[data-demo="whatsapp"]');
       expect(visible).toBe(true);
     });
 
@@ -203,6 +217,110 @@ for (const c of CONCEPTS) {
 }
 
 test.describe('anime: testomgeving en losse intro', () => {
+  test('ontwerp 14: pakketten, sponsoren, huisregels en documenten van de site', async ({ page }) => {
+    const problems = watch(page);
+    await page.goto('concepts/cinematic-anime/');
+    await expect(page.locator('#tarieven .pack')).toHaveCount(4);
+    await expect(page.locator('#tarieven .pack a[href^="https://wa.me/"]')).toHaveCount(4);
+    await expect(page.locator('#tarieven .pack.is-pick')).toContainText('Maandabonnement');
+    await expect(page.locator('#jeugdfonds a[href^="https://jeugdfondssportencultuur.nl/"]')).toHaveCount(1);
+    await expect(page.locator('#sponsoren .sponsors > li')).toHaveCount(5);
+    await expect(page.locator('#sponsoren .sponsors img')).toHaveCount(2);
+    await expect(page.locator('a[href="./lid-worden/"]').first()).toBeAttached();
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+    for (const f of ['algemene-voorwaarden-ob-gym.pdf', 'ob-gym-inschrijfformulier.pdf']) {
+      const r = await page.request.get(new URL(await page.locator(`footer a[href$="${f}"]`).getAttribute('href'), page.url()).href);
+      expect(r.status(), f).toBe(200);
+      expect(r.headers()['content-type'], f).toContain('pdf');
+    }
+    const open = page.locator('footer [data-open="huisregels"]');
+    await open.scrollIntoViewIfNeeded();
+    await open.click();
+    const dlg = page.locator('dialog#huisregels');
+    await expect(dlg).toBeVisible();
+    await expect(dlg.locator('h3')).toHaveCount(6);
+    await expect(dlg).toContainText('Geen buitenschoenen op de mat.');
+    await page.keyboard.press('Escape');
+    await expect(dlg).toBeHidden();
+    expect(problems).toEqual([]);
+  });
+
+  for (const [slug, scenes] of [['personal-training', 3], ['sponsoren', 4], ['lid-worden', 3]]) {
+    test(`ontwerp 14, pagina ${slug}: laadt zonder fouten, met straal, voortgang en getekende Omar`, async ({ page }) => {
+      const problems = watch(page);
+      await page.setViewportSize(VIEWPORTS.desktop);
+      await page.goto(`concepts/cinematic-anime/${slug}/`);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('.nav a[aria-current="page"]')).toHaveCount(1);
+      await expect(page.locator('main [data-scene]')).toHaveCount(scenes);
+      await expect(page.locator('.oblab-bar')).toHaveCount(0);
+      expect(await page.content()).not.toMatch(/lab\.js|experimenteel|design lab|cinematic anime/i);
+      await scrollThrough(page);
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await expect(page.locator('.beam.is-built')).toHaveCount(1);
+      await expect(page.locator('.beam-nodes .node.on')).toHaveCount(scenes);
+      await expect(page.locator('.tl-ticks i')).toHaveCount(scenes);
+      await expect(page.locator('.mini.ready')).toHaveCount(1);
+      expect(await page.evaluate(() => [...document.querySelectorAll('.head, [data-rise]')].filter(e => !e.classList.contains('in')).length)).toBe(0);
+      // elke link naar de startpagina of een andere pagina van het ontwerp bestaat
+      const hrefs = await page.locator('a[href^="../"]').evaluateAll(as => [...new Set(as.map(a => a.href.split('#')[0]))]);
+      for (const h of hrefs) expect((await page.request.get(h)).status(), h).toBe(200);
+      const broken = await page.evaluate(() => [...document.images].filter(i => i.complete && i.naturalWidth === 0).map(i => i.src));
+      expect(broken).toEqual([]);
+      expect(problems).toEqual([]);
+    });
+    for (const [name, vp] of Object.entries(VIEWPORTS)) {
+      test(`ontwerp 14, pagina ${slug}: geen horizontale scroll (${name})`, async ({ page }) => {
+        await page.setViewportSize(vp);
+        await page.goto(`concepts/cinematic-anime/${slug}/`);
+        await scrollThrough(page);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+      });
+    }
+  }
+
+  test('ontwerp 14: aanmeldformulier controleert de invoer en verstuurt niets', async ({ page }) => {
+    const sent = [];
+    page.on('request', r => { if (r.method() !== 'GET') sent.push(r.url()); });
+    await page.goto('concepts/cinematic-anime/lid-worden/');
+    const form = page.locator('form[data-signup]');
+    await expect(form.locator('[data-guard]')).toBeHidden();
+    await form.locator('button[type="submit"]').click();
+    await expect(form.locator('[data-form-error]')).toContainText('velden vragen nog aandacht');
+    await expect(form.locator('[data-form-done]')).toBeHidden();
+    // voor een kind: andere teksten en de ouder of verzorger tekent mee
+    await form.getByText('Mijn kind').click();
+    await expect(form.locator('[data-guard]')).toBeVisible();
+    await expect(form.locator('legend').nth(1)).toHaveText('Gegevens van je kind');
+    await expect(form.locator('[name="naam_ouder_verzorger"]')).toHaveAttribute('required', '');
+    for (const [n, v] of Object.entries({ voornaam: 'Test', achternaam: 'Persoon', geboortedatum: '2016-05-04', adres: 'Teststraat 1', postcode: '1234 AB', woonplaats: 'Nootdorp', telefoon: '0600000000', email: 'test@example.com', naam_ouder_verzorger: 'Test Ouder', handtekening_ouder: 'Test Ouder', naam_lid: 'Test Persoon', handtekening: 'Test Ouder' })) await form.locator(`[name="${n}"]`).fill(v);
+    await form.locator('[name="abonnement"]').selectOption({ index: 2 });
+    await form.locator('[name="startdatum"]').fill(await form.locator('[name="startdatum"]').getAttribute('min'));
+    for (const n of ['gezondheid_verklaring', 'akkoord_huisregels', 'akkoord_algemene_voorwaarden']) await form.locator(`[name="${n}"]`).check();
+    await form.locator('button[type="submit"]').click();
+    await expect(form.locator('[data-form-error]')).toBeHidden();
+    await expect(form.locator('[data-form-done]')).toBeVisible();
+    await expect(form.locator('[data-form-done]')).toContainText('niet verstuurd');
+    expect(page.url()).not.toContain('?');
+    expect(page.url()).toContain('lid-worden');
+    expect(sent).toEqual([]);
+  });
+
+  test('ontwerp 14: de agenda voor personal training laadt pas na een klik', async ({ page }) => {
+    await page.route('https://calendly.com/**', r => r.fulfill({ contentType: 'text/html', body: '<p>agenda</p>' }));
+    const ext = [];
+    page.on('request', r => { if (r.url().includes('calendly')) ext.push(r.url()); });
+    await page.goto('concepts/cinematic-anime/personal-training/');
+    await scrollThrough(page);
+    expect(ext).toEqual([]);
+    await page.locator('a[data-embed]').click();
+    const frame = page.locator('iframe.agenda-frame');
+    await expect(frame).toHaveAttribute('src', /^https:\/\/calendly\.com\/ob-gym\/60min/);
+    await expect(frame).toHaveAttribute('title', 'Boek een personal training sessie');
+    expect(page.url()).toContain('personal-training');
+  });
+
   test('ontwerp 14: op de tekentafel toont één combinatie in twaalf beelden, die samen in één scherm passen', async ({ page }) => {
     const problems = watch(page);
     await page.setViewportSize({ width: 1280, height: 800 });

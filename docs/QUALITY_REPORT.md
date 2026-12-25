@@ -300,3 +300,41 @@ Ontwerp 14 is aangepast aan de teksten en lettertypen van de officiële website;
 - De sectie staat na de sponsoren, is hernoemd en staat niet meer in het menu; de secties
   ertussen zijn opnieuw genummerd. Bekeken op 1440 px (de sectie zelf en de overgang van
   filosofie naar aanbod, waar hij eerst stond); op 390 px alleen op overloop en fouten gemeten.
+
+## Aanvulling: ontwerp 14 neemt inhoud en links van de officiële site over
+
+Op verzoek groeit ontwerp 14 van ontwerp naar definitieve versie. Deze stap bevat alles wat niet afhangt van de keuze voor losse pagina's.
+
+- Tarieven: vier pakketkaarten met kenmerken en een eigen WhatsApp-knop, personal training als eigen blok, "maandelijks opzegbaar" in inleiding, kaarten en FAQ.
+- Jeugdfonds: links "Vraag het via WhatsApp" en "Meer over het Jeugdfonds".
+- Personal training en "Over kickboksen": volledige teksten van de site.
+- Sponsoren: logo's van HB Telecom en BNS, links naar jidai.nl en bnsnetwerk.nl, de twee ontbrekende zinnen, "Stuur een e-mail".
+- Huisregels: alle zes onderdelen in een venster, te openen bij de proefles en in de voettekst.
+- Pdf's: algemene voorwaarden en inschrijfformulier met huisregels in `site/assets/docs/`, gelinkt in de voettekst. Beide zijn gelezen: lege formulieren en voorwaarden, geen persoonsgegevens.
+- Voettekst: volledig menu, contactgegevens, copyrightregel.
+- Echte links: WhatsApp (met de vooraf ingevulde berichten van de site), bellen, route, Instagram en e-mail. Dit geldt alleen voor ontwerp 14; de andere vijftien ontwerpen houden de demolaag.
+
+Nog niet gedaan: online aanmeldformulier, agenda voor personal training, zoekmachine-instellingen (noindex blijft staan) en de indeling in pagina's. "Online lid worden" is daarom nog een demoknop.
+
+Controle: 223 Playwright-tests lokaal geslaagd in Chromium, waaronder een nieuwe test voor pakketten, sponsoren, huisregels en pdf's. Tarieven, sponsoren, voettekst, huisregels en het Jeugdfonds-blok bekeken op 1440 en 390 px breed; geen horizontale scroll, geen consolefouten. De echte links zijn op adres gecontroleerd, niet aangeklikt.
+
+## Aanvulling: ontwerp 14 in vier pagina's
+
+Ontwerp 14 bestaat nu uit een startpagina en drie losse pagina's: `lid-worden/`, `personal-training/` en `sponsoren/`. De startpagina houdt het lange verhaal; personal training en sponsoren staan daar nog kort, met een verwijzing.
+
+- Lid worden: het volledige aanmeldformulier van de site (mezelf of mijn kind, ouder of verzorger bij minderjarigen, datumgrenzen, eigen foutmelding). Het verstuurt niets: de demolaag vangt het versturen af en dat staat boven het formulier.
+- Personal training: volledige teksten, prijs en vorm, en de agenda van Calendly. Die laadt pas na een klik; zonder JavaScript opent de link in een nieuw tabblad.
+- Sponsoren: logo's, redenen om te sponsoren, WhatsApp en e-mail.
+- Animaties op de losse pagina's: de lichtstraal met een knoop per onderdeel, de voortgangsbalk, de titelkaarten, de opkomende blokken en één getekende Omar per pagina (teep, jab, welkom; vanaf 900 px breed). Het script werkt nu ook zonder hero.
+- Zoekmachines: canonieke adressen naar obgym.nl en de gegevens voor zoekmachines staan klaar; noindex blijft staan zolang de site op github.io draait.
+- Kop en voettekst staan in elk van de vier bestanden; een wijziging in menu of voettekst moet dus op vier plekken.
+
+Controle: 239 Playwright-tests lokaal geslaagd in Chromium, 1 bewust overgeslagen (de demoknop-test geldt niet meer voor ontwerp 14). Nieuw: per losse pagina laden zonder fouten, straal, voortgang, getekende Omar, werkende onderlinge links en geen horizontale scroll op vier schermmaten; het formulier (controle, kindvariant, niets verstuurd); de agenda (geen verzoek naar Calendly vóór de klik, in de test onderschept). De drie pagina's zijn bekeken op 1440 px; op 390 px alleen Lid worden. De echte agenda van Calendly is niet geopend.
+
+## Aanvulling: ontwerp 14 zonder verwijzingen naar het Design Lab
+
+Op verzoek, om het aan Omar ter goedkeuring te laten zien, lijkt ontwerp 14 nu zoveel mogelijk op de definitieve versie. Op alle vier de pagina's zijn de Design Lab-strook, de regel "Experimenteel ontwerp" in de voettekst en de experimentele titels weg; titels en beschrijving zijn die van de officiële site. De pagina's laden `shared/lab.js` niet meer.
+
+Wat blijft: noindex, de melding bij het aanmeldformulier dat het nog niets verstuurt (het formulier toont na een geldige invoer zelf "niet verstuurd"), en het adres op github.io. De pagina is daardoor op het adres na niet meer van een echte site te onderscheiden, met werkende WhatsApp-, bel- en e-maillinks. Vanuit ontwerp 14 is er geen weg terug naar de gallery; de gallery linkt er nog wel naartoe.
+
+Controle: 239 Playwright-tests lokaal geslaagd, 1 overgeslagen. De tests controleren nu dat de vier pagina's geen strook en geen verwijzing naar het Design Lab bevatten en dat het formulier niets verstuurt en geen gegevens in het adres zet. Startpagina bekeken op 1440 px.
